@@ -1,304 +1,304 @@
-# 🎬 vMix Integration - Απλός Οδηγός
+# 🎬 vMix Integration - Simple Guide
 
-Σύνδεση του TimeCast Pro με το vMix για να δείχνεις τον χρονομετρητή στην εκπομπή σου!
-
----
-
-## 🤔 Τι Είναι το vMix;
-
-Το **vMix** είναι πρόγραμμα για live streaming και video production. Το TimeCast Pro μπορεί να στείλει τον χρονομετρητή στο vMix αυτόματα!
-
-**Παράδειγμα χρήσης:**
-- Έχεις conference με 10 ομιλητές
-- Κάθε ομιλητής έχει 15 λεπτά
-- Θέλεις να δείχνεις τον χρόνο που απομένει live στην οθόνη
-- Το TimeCast Pro στέλνει τον χρόνο στο vMix → φαίνεται στο stream!
+Connect TimeCast Pro to vMix to display your timer in your broadcast!
 
 ---
 
-## ✅ Προαπαιτούμενα (Τι Χρειάζεσαι)
+## 🤔 What is vMix?
 
-Πριν ξεκινήσεις, βεβαιώσου ότι έχεις:
+**vMix** is software for live streaming and video production. TimeCast Pro can send the timer to vMix automatically!
 
-✅ **TimeCast Pro** εγκατεστημένο και ανοιχτό  
-✅ **vMix** εγκατεστημένο (οποιαδήποτε έκδοση)  
-✅ **Ίδιος υπολογιστής** - και τα 2 προγράμματα στο ίδιο PC  
-   (ή διαφορετικοί υπολογιστές στο ίδιο δίκτυο)
+**Example use case:**
+- You have a conference with 10 speakers
+- Each speaker gets 15 minutes
+- You want to show the remaining time live on screen
+- TimeCast Pro sends the time to vMix → appears in your stream!
 
 ---
 
-## 🔧 Βήμα 1: Ενεργοποίηση vMix API
+## ✅ Prerequisites (What You Need)
 
-Πρώτα πρέπει να ενεργοποιήσεις το API στο vMix.
+Before starting, make sure you have:
 
-### Στο vMix:
+✅ **TimeCast Pro** installed and running
+✅ **vMix** installed (any version)
+✅ **Same computer** - both programs on the same PC
+   (or different computers on the same network)
 
-1. **Άνοιξε το vMix**
-2. **Κλικ στο "Settings"** (κάτω δεξιά, εικονίδιο γρανάζι ⚙️)
-3. **Πήγαινε στην καρτέλα "Web Controller"**
-4. **Τσέκαρε το κουτάκι: ✅ "Enable Web Controller"**
-5. **Κράτα σημειώσεις:**
-   - **Port Number:** (συνήθως `8088`)
-   - **IP Address:** (συνήθως `127.0.0.1` αν είναι στο ίδιο PC)
+---
 
-**Παράδειγμα:**
+## 🔧 Step 1: Enable vMix API
+
+First, you need to enable the API in vMix.
+
+### In vMix:
+
+1. **Open vMix**
+2. **Click "Settings"** (bottom right, gear icon ⚙️)
+3. **Go to "Web Controller" tab**
+4. **Check the box: ✅ "Enable Web Controller"**
+5. **Take notes:**
+   - **Port Number:** (usually `8088`)
+   - **IP Address:** (usually `127.0.0.1` if on same PC)
+
+**Example:**
 ```
 ✅ Enable Web Controller
 Port: 8088
 URL: http://127.0.0.1:8088
 ```
 
-6. **Κλικ "OK"** για να κλείσεις το Settings
+6. **Click "OK"** to close Settings
 
-🎉 **Το vMix API είναι τώρα ενεργό!**
-
----
-
-## 📊 Βήμα 2: Δημιουργία Title στο vMix
-
-Τώρα θα φτιάξουμε ένα "Title" (κείμενο) που θα δείχνει τον χρονομετρητή.
-
-### Στο vMix:
-
-1. **Κλικ "Add Input"** (κάτω αριστερά)
-2. **Διάλεξε "Title"**
-3. **Επίλεξε ένα template** (π.χ. "Ticker" ή οποιοδήποτε άλλο)
-4. **Κλικ "OK"**
-
-Τώρα έχεις ένα Title input!
-
-### Βρες το Όνομα του Title:
-
-1. **Δες τη λίστα των Inputs** (αριστερά στο vMix)
-2. **Βρες το Title που μόλις έφτιαξες**
-3. **Σημείωσε το όνομα** - π.χ. "Ticker.gtzip" ή "Title 1"
-
-**Σημαντικό:** Το TimeCast Pro θα στέλνει τον χρόνο σε αυτό το Title!
+🎉 **vMix API is now active!**
 
 ---
 
-## 🔌 Βήμα 3: Σύνδεση από το TimeCast Pro
+## 📊 Step 2: Create Title in vMix
 
-Τώρα θα συνδέσουμε το TimeCast Pro με το vMix.
+Now we'll create a "Title" (text overlay) that will display the timer.
 
-### Στο TimeCast Pro:
+### In vMix:
 
-1. **Άνοιξε το TimeCast Pro**
-2. **Μενού → View → vMix Integration Panel**
-   (Ή πάτα το κουμπί "vMix" στο interface)
+1. **Click "Add Input"** (bottom left)
+2. **Choose "Title"**
+3. **Select a template** (e.g., "Ticker" or any other)
+4. **Click "OK"**
 
-Θα δεις ένα παράθυρο με ρυθμίσεις vMix.
+You now have a Title input!
 
-### Ρύθμιση Σύνδεσης:
+### Find the Title Name:
+
+1. **Look at the Inputs list** (left side in vMix)
+2. **Find the Title you just created**
+3. **Note the name** - e.g., "Ticker.gtzip" or "Title 1"
+
+**Important:** TimeCast Pro will send the timer to this Title!
+
+---
+
+## 🔌 Step 3: Connect from TimeCast Pro
+
+Now we'll connect TimeCast Pro to vMix.
+
+### In TimeCast Pro:
+
+1. **Open TimeCast Pro**
+2. **Menu → View → vMix Integration Panel**
+   (Or click the "vMix" button in the interface)
+
+You'll see a window with vMix settings.
+
+### Connection Setup:
 
 **1. vMix IP Address:**
-   - Αν vMix στο **ίδιο PC**: γράψε `127.0.0.1`
-   - Αν vMix σε **άλλο PC**: γράψε το IP του (π.χ. `192.168.1.100`)
+   - If vMix on **same PC**: enter `127.0.0.1`
+   - If vMix on **another PC**: enter its IP (e.g., `192.168.1.100`)
 
 **2. vMix Port:**
-   - Γράψε το port που είδες στο vMix (συνήθως `8088`)
+   - Enter the port you saw in vMix (usually `8088`)
 
 **3. Timer Input Name:**
-   - Γράψε το **ακριβές όνομα** του Title (π.χ. "Ticker.gtzip")
-   - ⚠️ Πρέπει να είναι ακριβώς το ίδιο! Case-sensitive!
+   - Enter the **exact name** of the Title (e.g., "Ticker.gtzip")
+   - ⚠️ Must be exactly the same! Case-sensitive!
 
-**Παράδειγμα:**
+**Example:**
 ```
 vMix IP: 127.0.0.1
 vMix Port: 8088
 Timer Input: Ticker.gtzip
 ```
 
-**4. Κλικ "Connect" ή "Enable vMix Sync"**
+**4. Click "Connect" or "Enable vMix Sync"**
 
 ---
 
-## ✅ Βήμα 4: Έλεγχος Σύνδεσης
+## ✅ Step 4: Test the Connection
 
-Τώρα ας ελέγξουμε αν δουλεύει!
+Now let's check if it's working!
 
 ### Test:
 
-1. **Στο TimeCast Pro:**
-   - Ξεκίνα έναν χρονομετρητή (πάτα Play ▶️)
-   - Ο χρόνος αρχίζει να μετράει
+1. **In TimeCast Pro:**
+   - Start a timer (press Play ▶️)
+   - The time starts counting
 
-2. **Στο vMix:**
-   - Κάνε **Preview** το Title input (κλικ στο μάτι 👁️)
-   - Θα πρέπει να **βλέπεις τον χρόνο να αλλάζει!**
+2. **In vMix:**
+   - **Preview** the Title input (click the eye icon 👁️)
+   - You should **see the time changing!**
 
-**Αν δουλεύει:**
-- ✅ Βλέπεις τον χρόνο στο vMix Title
-- ✅ Ο χρόνος ενημερώνεται κάθε δευτερόλεπτο
-- ✅ Το χρώμα αλλάζει (πράσινο → κίτρινο → κόκκινο)
+**If it works:**
+- ✅ You see the timer in the vMix Title
+- ✅ The time updates every second
+- ✅ The color changes (green → yellow → red)
 
-**Αν ΔΕΝ δουλεύει:**
-- Δες το **[Troubleshooting vMix](#troubleshooting)** παρακάτω
-
----
-
-## 🎨 Βήμα 5: Προσαρμογή Εμφάνισης (Προαιρετικό)
-
-Μπορείς να αλλάξεις πώς φαίνεται ο χρονομετρητής στο vMix.
-
-### Στο vMix:
-
-1. **Δεξί κλικ στο Title input**
-2. **"Edit" ή "Open in Title Designer"**
-3. **Αλλαγές που μπορείς να κάνεις:**
-   - **Μέγεθος γραμματοσειράς**
-   - **Χρώμα κειμένου**
-   - **Θέση στην οθόνη** (drag & drop)
-   - **Background** (διαφανές ή με χρώμα)
-
-**Συμβουλή:** Χρησιμοποίησε μεγάλη γραμματοσειρά για καλύτερη ορατότητα!
+**If it DOESN'T work:**
+- See **[Troubleshooting vMix](#troubleshooting)** below
 
 ---
 
-## 🚀 Προχωρημένες Ρυθμίσεις
+## 🎨 Step 5: Customize Appearance (Optional)
+
+You can change how the timer looks in vMix.
+
+### In vMix:
+
+1. **Right-click the Title input**
+2. **"Edit" or "Open in Title Designer"**
+3. **Changes you can make:**
+   - **Font size**
+   - **Text color**
+   - **Position on screen** (drag & drop)
+   - **Background** (transparent or colored)
+
+**Tip:** Use a large font for better visibility!
+
+---
+
+## 🚀 Advanced Settings
 
 ### Tally Light Integration
 
-Το TimeCast Pro μπορεί να "ακούει" ποιο Input είναι live στο vMix!
+TimeCast Pro can "listen" to which Input is live in vMix!
 
-**Τι κάνει:**
-- Όταν βάλεις το Timer Input live → TimeCast Pro το ξέρει
-- Μπορεί να ξεκινήσει αυτόματα τον χρονομετρητή!
+**What it does:**
+- When you put the Timer Input live → TimeCast Pro knows
+- Can automatically start the timer!
 
-**Πώς ενεργοποιείται:**
+**How to enable:**
 1. **TimeCast Pro → vMix Integration Panel**
 2. **✅ Enable Tally Monitoring**
-3. **Γράψε το όνομα του Input** (π.χ. "Ticker.gtzip")
+3. **Enter the Input name** (e.g., "Ticker.gtzip")
 
-**Τώρα:**
-- Βάζεις το Input live στο vMix → χρονομετρητής ξεκινάει αυτόματα! ✨
+**Now:**
+- Put the Input live in vMix → timer starts automatically! ✨
 
 ---
 
 ### Multiple Timer Inputs
 
-Μπορείς να έχεις **2 διαφορετικά Titles** στο vMix:
-- **Title 1:** Χρονομετρητής με μεγάλα γράμματα
-- **Title 2:** Χρονομετρητής με μικρά γράμματα (για corner overlay)
+You can have **2 different Titles** in vMix:
+- **Title 1:** Timer with large font
+- **Title 2:** Timer with small font (for corner overlay)
 
-**Πώς:**
-1. Φτιάξε 2 Titles στο vMix
-2. Στο TimeCast Pro → γράψε το όνομα του πρώτου Title
-3. Το TimeCast Pro στέλνει τον χρόνο **και στα 2** αυτόματα!
+**How:**
+1. Create 2 Titles in vMix
+2. In TimeCast Pro → enter the name of the first Title
+3. TimeCast Pro sends the time to **both** automatically!
 
 ---
 
 ## ❌ Troubleshooting vMix
 
-### Πρόβλημα: "Connection Failed"
+### Problem: "Connection Failed"
 
-**Αιτία:** Το TimeCast Pro δεν μπορεί να συνδεθεί στο vMix.
+**Cause:** TimeCast Pro can't connect to vMix.
 
-**Λύσεις:**
+**Solutions:**
 
-1. **Έλεγξε αν το vMix API είναι ενεργό:**
+1. **Check if vMix API is enabled:**
    - vMix → Settings → Web Controller
-   - ✅ "Enable Web Controller" πρέπει να είναι τσεκαρισμένο
+   - ✅ "Enable Web Controller" must be checked
 
-2. **Έλεγξε το Port:**
-   - vMix → Settings → Web Controller → δες το Port
-   - TimeCast Pro → πρέπει να έχει το **ίδιο** port
+2. **Check the Port:**
+   - vMix → Settings → Web Controller → see the Port
+   - TimeCast Pro → must have the **same** port
 
-3. **Έλεγξε το Firewall:**
-   - Windows Firewall μπορεί να μπλοκάρει τη σύνδεση
-   - Κάνε **Allow** το vMix.exe και TimeCastPro.exe
+3. **Check Firewall:**
+   - Windows Firewall may block the connection
+   - **Allow** vMix.exe and TimeCastPro.exe
 
-4. **Test σύνδεση με browser:**
-   - Άνοιξε browser (Chrome/Edge)
-   - Πήγαινε στο: `http://127.0.0.1:8088`
-   - Αν βλέπεις το vMix Web Controller → η σύνδεση δουλεύει!
+4. **Test connection with browser:**
+   - Open browser (Chrome/Edge)
+   - Go to: `http://127.0.0.1:8088`
+   - If you see vMix Web Controller → connection works!
 
 ---
 
-### Πρόβλημα: "Timer not updating in vMix"
+### Problem: "Timer not updating in vMix"
 
-**Αιτία:** Λάθος όνομα Title ή το Title δεν υπάρχει.
+**Cause:** Wrong Title name or Title doesn't exist.
 
-**Λύσεις:**
+**Solutions:**
 
-1. **Έλεγξε το όνομα του Title:**
-   - vMix → δες τη λίστα Inputs
-   - Σημείωσε το **ακριβές** όνομα (με κεφαλαία/πεζά)
-   - TimeCast Pro → γράψε το **ίδιο ακριβώς** όνομα
+1. **Check the Title name:**
+   - vMix → look at the Inputs list
+   - Note the **exact** name (with capitals/lowercase)
+   - TimeCast Pro → enter the **exact same** name
 
-2. **Δοκίμασε με απλό Title:**
+2. **Try with simple Title:**
    - vMix → Add Input → Title
-   - Διάλεξε "Ticker" (απλό template)
-   - Όνομα: "Timer" (απλό όνομα)
+   - Choose "Ticker" (simple template)
+   - Name: "Timer" (simple name)
    - TimeCast Pro → Timer Input: "Timer"
 
-3. **Restart και τα 2 προγράμματα:**
-   - Κλείσε vMix
-   - Κλείσε TimeCast Pro
-   - Άνοιξε vMix πρώτα
-   - Μετά άνοιξε TimeCast Pro
-   - Δοκίμασε ξανά τη σύνδεση
+3. **Restart both programs:**
+   - Close vMix
+   - Close TimeCast Pro
+   - Open vMix first
+   - Then open TimeCast Pro
+   - Test connection again
 
 ---
 
-### Πρόβλημα: "Timer appears but doesn't change color"
+### Problem: "Timer appears but doesn't change color"
 
-**Αιτία:** Το Title template δεν υποστηρίζει dynamic colors.
+**Cause:** The Title template doesn't support dynamic colors.
 
-**Λύση:**
-- Χρησιμοποίησε διαφορετικό template
-- Ή άφησε το χρώμα σταθερό (white/black)
+**Solution:**
+- Use a different template
+- Or leave the color fixed (white/black)
 
 ---
 
 ## 💡 Tips & Best Practices
 
-### ✅ Καλές Πρακτικές
+### ✅ Good Practices
 
-**1. Χρησιμοποίησε απλά ονόματα:**
+**1. Use simple names:**
    - ❌ "My Super Cool Timer Title v2.gtzip"
-   - ✅ "Timer" ή "Clock"
+   - ✅ "Timer" or "Clock"
 
-**2. Test πριν το live:**
-   - Δοκίμασε τη σύνδεση πριν την εκπομπή
-   - Άνοιξε τα 2 προγράμματα 10 λεπτά πριν
+**2. Test before going live:**
+   - Test the connection before the broadcast
+   - Open both programs 10 minutes early
 
 **3. Backup Title:**
-   - Φτιάξε 2 Titles στο vMix
-   - Αν το ένα έχει πρόβλημα → χρησιμοποίησε το άλλο
+   - Create 2 Titles in vMix
+   - If one has issues → use the other
 
-**4. Static IP (για 2 PCs):**
-   - Αν vMix σε άλλο PC → βάλε static IP
-   - Αποφυγή αλλαγής IP addresses
+**4. Static IP (for 2 PCs):**
+   - If vMix on another PC → set static IP
+   - Prevents IP address changes
 
 ---
 
-## 🎥 Παράδειγμα Setup
+## 🎥 Example Setup
 
-**Σενάριο:** Conference με 10 ομιλητές, 15 λεπτά ο καθένας.
+**Scenario:** Conference with 10 speakers, 15 minutes each.
 
 **Setup:**
 
 1. **vMix:**
    - Input 1: Camera
    - Input 2: PowerPoint
-   - Input 3: Title "Timer" (χρονομετρητής)
-   - Overlay: Βάλε το "Timer" πάνω από την camera
+   - Input 3: Title "Timer" (countdown)
+   - Overlay: Place "Timer" over the camera
 
 2. **TimeCast Pro:**
-   - Import το schedule από Google Sheets
+   - Import schedule from Google Sheets
    - vMix Integration: ON
    - Timer Input: "Timer"
 
 3. **Live:**
-   - Ομιλητής ανεβαίνει → πάτα Play στο TimeCast
-   - Χρονομετρητής εμφανίζεται στο vMix
-   - Στα 12 λεπτά → γίνεται κίτρινος (warning)
-   - Στα 15 λεπτά → γίνεται κόκκινος (τέλος)
+   - Speaker comes on stage → press Play in TimeCast
+   - Timer appears in vMix
+   - At 12 minutes → turns yellow (warning)
+   - At 15 minutes → turns red (finished)
 
 ---
 
-## 📞 Χρειάζεσαι Βοήθεια;
+## 📞 Need Help?
 
 - **[Troubleshooting Guide](Troubleshooting)**
 - **[FAQ](FAQ)**
@@ -306,4 +306,4 @@ Timer Input: Ticker.gtzip
 
 ---
 
-**Επόμενο:** [Google Sheets Integration →](Google-Sheets-Integration)
+**Next:** [Google Sheets Integration →](Google-Sheets-Integration)

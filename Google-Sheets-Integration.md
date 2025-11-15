@@ -1,361 +1,361 @@
-# 📊 Εισαγωγή Εκδηλώσεων από Google Sheets
+# 📊 Import Events from Google Sheets
 
-Μάθετε πώς να εισάγετε αυτόματα το πρόγραμμα της εκδήλωσής σας από Google Sheets στο TimeCast Pro.
-
----
-
-## 🎯 Τι είναι το Google Sheets Integration;
-
-Το **Google Sheets Integration** σας επιτρέπει να:
-- 📋 Δημιουργήσετε το πρόγραμμα της εκδήλωσης σε Google Sheets
-- 🔄 Εισάγετε αυτόματα όλες τις ομιλίες στο TimeCast Pro
-- ⏱️ Ρυθμίσετε αυτόματα τους χρόνους για κάθε ομιλητή
-- ✅ Αποφύγετε την χειροκίνητη εισαγωγή δεδομένων
+Learn how to automatically import your event schedule from Google Sheets into TimeCast Pro.
 
 ---
 
-## 📝 Βήμα 1: Δημιουργία Google Sheet
+## 🎯 What is Google Sheets Integration?
 
-### Ανοίξτε νέο Google Sheet
-
-1. Πηγαίνετε στο [sheets.google.com](https://sheets.google.com)
-2. Κάντε κλικ στο **+ Νέο** (ή Blank)
-3. Δώστε όνομα: π.χ. "Πρόγραμμα Συνεδρίου 2025"
-
-### Δημιουργήστε τις στήλες
-
-Το Google Sheet πρέπει να έχει **ακριβώς** αυτές τις στήλες:
-
-| Στήλη | Τι περιέχει | Παράδειγμα |
-|-------|-------------|------------|
-| **A: Time** | Ώρα έναρξης | 09:00 |
-| **B: Duration** | Διάρκεια σε λεπτά | 30 |
-| **C: Speaker** | Όνομα ομιλητή | Γιάννης Παπαδόπουλος |
-| **D: Title** | Τίτλος ομιλίας | Τεχνητή Νοημοσύνη στην Εκπαίδευση |
-| **E: Company** | Εταιρεία | Πανεπιστήμιο Αθηνών |
-
-**Σημείωση:** Η πρώτη γραμμή (headers) πρέπει να περιέχει τα ονόματα των στηλών.
+**Google Sheets Integration** allows you to:
+- 📋 Create your event schedule in Google Sheets
+- 🔄 Automatically import all presentations into TimeCast Pro
+- ⏱️ Automatically set timers for each speaker
+- ✅ Avoid manual data entry
 
 ---
 
-## 📋 Βήμα 2: Συμπλήρωση Δεδομένων
+## 📝 Step 1: Create Google Sheet
 
-### Παράδειγμα Προγράμματος
+### Open new Google Sheet
+
+1. Go to [sheets.google.com](https://sheets.google.com)
+2. Click **+ New** (or Blank)
+3. Give it a name: e.g., "Conference Schedule 2025"
+
+### Create the columns
+
+The Google Sheet must have **exactly** these columns:
+
+| Column | Contains | Example |
+|--------|----------|---------|
+| **A: Time** | Start time | 09:00 |
+| **B: Duration** | Duration in minutes | 30 |
+| **C: Speaker** | Speaker name | John Smith |
+| **D: Title** | Presentation title | Artificial Intelligence in Education |
+| **E: Company** | Company name | University of Athens |
+
+**Note:** The first row (headers) must contain the column names.
+
+---
+
+## 📋 Step 2: Fill in Data
+
+### Example Schedule
 
 ```
-| Time  | Duration | Speaker              | Title                           | Company           |
-|-------|----------|----------------------|---------------------------------|-------------------|
-| 09:00 | 30       | Γιάννης Παπαδόπουλος | Τεχνητή Νοημοσύνη               | ΕΜΠ               |
-| 09:30 | 45       | Μαρία Κωνσταντίνου   | Cloud Computing                 | Microsoft         |
-| 10:15 | 15       | ΔΙΑΛΕΙΜΜΑ            | Καφές                           |                   |
-| 10:30 | 30       | Νίκος Αθανασίου      | Blockchain Technology           | IBM               |
+| Time  | Duration | Speaker        | Title                    | Company      |
+|-------|----------|----------------|--------------------------|--------------|
+| 09:00 | 30       | John Smith     | Artificial Intelligence  | MIT          |
+| 09:30 | 45       | Mary Johnson   | Cloud Computing          | Microsoft    |
+| 10:15 | 15       | BREAK          | Coffee Break             |              |
+| 10:30 | 30       | Nick Thompson  | Blockchain Technology    | IBM          |
 ```
 
-### Σημαντικά Σημεία
+### Important Points
 
-✅ **Χρόνος (Time)**:
-- Μορφή: `HH:MM` (24ωρη)
-- Παραδείγματα: `09:00`, `14:30`, `18:45`
+✅ **Time:**
+- Format: `HH:MM` (24-hour)
+- Examples: `09:00`, `14:30`, `18:45`
 
-✅ **Διάρκεια (Duration)**:
-- Μόνο αριθμός (λεπτά)
-- Παραδείγματα: `30`, `45`, `60`
+✅ **Duration:**
+- Numbers only (minutes)
+- Examples: `30`, `45`, `60`
 
-✅ **Ομιλητής (Speaker)**:
-- Πλήρες όνομα
-- Για διαλείμματα: `ΔΙΑΛΕΙΜΜΑ` ή `BREAK`
+✅ **Speaker:**
+- Full name
+- For breaks: `BREAK` or `PAUSE`
 
-✅ **Τίτλος (Title)**:
-- Τίτλος ομιλίας
-- Για διαλείμματα: `Καφές`, `Γεύμα`, κτλ.
+✅ **Title:**
+- Presentation title
+- For breaks: `Coffee`, `Lunch`, etc.
 
-✅ **Εταιρεία (Company)**:
-- Όνομα εταιρείας/οργανισμού
-- Μπορεί να μείνει κενό
+✅ **Company:**
+- Company/organization name
+- Can be empty
 
 ---
 
-## 🌐 Βήμα 3: Δημοσίευση του Google Sheet
+## 🌐 Step 3: Publish the Google Sheet
 
-### Κάντε το Sheet "Δημόσιο"
+### Make the Sheet "Public"
 
-1. Κάντε κλικ στο **File** → **Share** → **Publish to web**
-2. Στο παράθυρο που ανοίγει:
-   - **Link**: Επιλέξτε το φύλλο που θέλετε (π.χ. "Sheet1")
-   - **Format**: Επιλέξτε **Comma-separated values (.csv)**
-3. Κάντε κλικ στο **Publish**
-4. **Αντιγράψτε το URL** που εμφανίζεται
+1. Click **File** → **Share** → **Publish to web**
+2. In the dialog that opens:
+   - **Link**: Select the sheet you want (e.g., "Sheet1")
+   - **Format**: Select **Comma-separated values (.csv)**
+3. Click **Publish**
+4. **Copy the URL** that appears
 
-**Παράδειγμα URL:**
+**Example URL:**
 ```
 https://docs.google.com/spreadsheets/d/e/2PACX-1vQ.../pub?output=csv
 ```
 
-### Ρυθμίσεις Ιδιωτικότητας
+### Privacy Settings
 
-**Σημαντικό:** Το "Publish to web" κάνει το sheet **δημόσιο**. Μην συμπεριλάβετε ευαίσθητα δεδομένα!
+**Important:** "Publish to web" makes the sheet **public**. Don't include sensitive data!
 
 ---
 
-## 📥 Βήμα 4: Εισαγωγή στο TimeCast Pro
+## 📥 Step 4: Import into TimeCast Pro
 
-### Μέθοδος 1: Auto-Monitor (Αυτόματη Ενημέρωση)
+### Method 1: Auto-Monitor (Automatic Updates)
 
-1. **Ανοίξτε το TimeCast Pro**
+1. **Open TimeCast Pro**
 2. **Menu** → **File** → **Import from Google Sheets**
-3. **Επικολλήστε το URL** που αντιγράψατε
-4. **Ενεργοποιήστε "Auto-monitor"**:
+3. **Paste the URL** you copied
+4. **Enable "Auto-monitor"**:
    - ✅ Check the box **"Monitor for changes"**
    - Interval: `60 seconds` (default)
-5. **Κάντε κλικ "Import"**
+5. **Click "Import"**
 
-**Αποτέλεσμα:**
-- ✅ Όλες οι ομιλίες εισάγονται αυτόματα
-- ✅ Το TimeCast Pro ελέγχει για αλλαγές κάθε 60 δευτερόλεπτα
-- ✅ Αν αλλάξετε το Google Sheet → αυτόματη ενημέρωση!
+**Result:**
+- ✅ All presentations imported automatically
+- ✅ TimeCast Pro checks for changes every 60 seconds
+- ✅ If you change the Google Sheet → automatic update!
 
-### Μέθοδος 2: Μονοφορική Εισαγωγή
+### Method 2: One-Time Import
 
 1. **Menu** → **File** → **Import from Google Sheets**
-2. **Επικολλήστε το URL**
-3. **ΜΗΝ** ενεργοποιήσετε "Auto-monitor"
-4. **Κάντε κλικ "Import"**
+2. **Paste the URL**
+3. **DON'T** enable "Auto-monitor"
+4. **Click "Import"**
 
-**Αποτέλεσμα:**
-- ✅ Όλες οι ομιλίες εισάγονται μία φορά
-- ❌ Δεν γίνεται αυτόματη ενημέρωση
-- Για επανεισαγωγή: Ξαναπατήστε "Import"
+**Result:**
+- ✅ All presentations imported once
+- ❌ No automatic updates
+- To re-import: Click "Import" again
 
 ---
 
-## 🔄 Αυτόματη Ενημέρωση (Auto-Monitor)
+## 🔄 Auto-Monitor (Live Updates)
 
-### Πώς Λειτουργεί;
+### How Does It Work?
 
-Όταν ενεργοποιήσετε το **Auto-monitor**:
+When you enable **Auto-monitor**:
 
-1. **Κάθε 60 δευτερόλεπτα** (default):
-   - Το TimeCast Pro κατεβάζει το Google Sheet
-   - Ελέγχει για αλλαγές
-   - Αν βρει νέα δεδομένα → ενημερώνει αυτόματα
+1. **Every 60 seconds** (default):
+   - TimeCast Pro downloads the Google Sheet
+   - Checks for changes
+   - If it finds new data → updates automatically
 
-2. **Εμφάνιση Status**:
+2. **Status Display**:
    ```
    📡 Monitoring: https://docs.google.com/.../pub?output=csv
    🔄 Last check: 2 seconds ago
    ✅ Up to date
    ```
 
-3. **Τι συμβαίνει αν αλλάξετε το Sheet;**
-   - Προσθέσατε νέα ομιλία → Εμφανίζεται αυτόματα
-   - Αλλάξατε χρόνο → Ενημερώνεται αυτόματα
-   - Διαγράψατε ομιλία → Αφαιρείται αυτόματα
+3. **What happens if you change the Sheet?**
+   - Added new presentation → Appears automatically
+   - Changed time → Updates automatically
+   - Deleted presentation → Removed automatically
 
-### Πότε να χρησιμοποιήσετε Auto-Monitor;
+### When to Use Auto-Monitor?
 
-✅ **Χρησιμοποιήστε το όταν:**
-- Η εκδήλωση είναι σε εξέλιξη (live event)
-- Το πρόγραμμα μπορεί να αλλάξει
-- Πολλοί χρήστες επεξεργάζονται το Google Sheet
+✅ **Use it when:**
+- The event is in progress (live event)
+- The schedule may change
+- Multiple people are editing the Google Sheet
 
-❌ **ΜΗΝ το χρησιμοποιήσετε όταν:**
-- Το πρόγραμμα είναι οριστικό
-- Δεν έχετε σταθερό internet
-- Θέλετε να αποφύγετε αυτόματες αλλαγές
+❌ **DON'T use it when:**
+- The schedule is final
+- You don't have stable internet
+- You want to avoid automatic changes
 
 ---
 
-## ⚙️ Ρυθμίσεις
+## ⚙️ Settings
 
-### Αλλαγή Interval (Χρόνος Ελέγχου)
+### Change Interval (Check Time)
 
-**Default:** 60 δευτερόλεπτα
+**Default:** 60 seconds
 
-**Πώς να το αλλάξετε:**
+**How to change:**
 1. **Menu** → **Settings** → **Google Sheets**
-2. **Monitor Interval**: Επιλέξτε:
-   - `30 seconds` - Γρήγορες ενημερώσεις
-   - `60 seconds` - Κανονικό (προτεινόμενο)
-   - `120 seconds` - Αργό (λιγότερη χρήση internet)
-   - `300 seconds` - Πολύ αργό (5 λεπτά)
+2. **Monitor Interval**: Choose:
+   - `30 seconds` - Fast updates
+   - `60 seconds` - Normal (recommended)
+   - `120 seconds` - Slow (less internet usage)
+   - `300 seconds` - Very slow (5 minutes)
 
-**Σύσταση:** Χρησιμοποιήστε 60 δευτερόλεπτα για την καλύτερη ισορροπία.
+**Recommendation:** Use 60 seconds for the best balance.
 
-### Απενεργοποίηση Auto-Monitor
+### Disable Auto-Monitor
 
-**Μέθοδος 1: Από Settings**
+**Method 1: From Settings**
 1. **Menu** → **Settings** → **Google Sheets**
-2. **Κάντε κλικ "Stop Monitoring"**
+2. **Click "Stop Monitoring"**
 
-**Μέθοδος 2: Από Import Dialog**
+**Method 2: From Import Dialog**
 1. **File** → **Import from Google Sheets**
 2. **Uncheck "Monitor for changes"**
-3. **Κάντε κλικ "Import"**
+3. **Click "Import"**
 
 ---
 
-## ❌ Αντιμετώπιση Προβλημάτων
+## ❌ Troubleshooting
 
-### Σφάλμα: "Failed to fetch Google Sheet"
+### Error: "Failed to fetch Google Sheet"
 
-**Αιτία:** Το URL δεν είναι έγκυρο ή το sheet δεν είναι δημόσιο
+**Cause:** The URL is not valid or the sheet is not public
 
-**Λύση:**
-1. **Ελέγξτε το URL:**
-   - Πρέπει να τελειώνει σε `/pub?output=csv`
-   - Παράδειγμα: `https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv`
+**Solution:**
+1. **Check the URL:**
+   - Must end with `/pub?output=csv`
+   - Example: `https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv`
 
-2. **Ελέγξτε αν είναι δημόσιο:**
+2. **Check if it's public:**
    - Google Sheets → **File** → **Share** → **Publish to web**
-   - Βεβαιωθείτε ότι λέει **"Published to the web"**
+   - Make sure it says **"Published to the web"**
 
-3. **Δοκιμάστε το URL σε browser:**
-   - Αντιγράψτε το URL
-   - Ανοίξτε σε νέο tab
-   - Πρέπει να κατεβάσει ένα .csv αρχείο
+3. **Test the URL in browser:**
+   - Copy the URL
+   - Open in new tab
+   - Should download a .csv file
 
 ---
 
-### Σφάλμα: "Invalid CSV format"
+### Error: "Invalid CSV format"
 
-**Αιτία:** Το Google Sheet δεν έχει τις σωστές στήλες
+**Cause:** The Google Sheet doesn't have the correct columns
 
-**Λύση:**
-1. **Ελέγξτε τα headers (πρώτη γραμμή):**
+**Solution:**
+1. **Check the headers (first row):**
    ```
    Time | Duration | Speaker | Title | Company
    ```
-   - Πρέπει να είναι **ακριβώς** αυτά
-   - Πεζά/κεφαλαία δεν έχουν σημασία
+   - Must be **exactly** these
+   - Upper/lowercase doesn't matter
 
-2. **Ελέγξτε τα δεδομένα:**
-   - **Time**: Μορφή `HH:MM` (π.χ. `09:00`)
-   - **Duration**: Μόνο αριθμός (π.χ. `30`)
-   - **Speaker**: Κείμενο
-   - **Title**: Κείμενο
-   - **Company**: Κείμενο (μπορεί να είναι κενό)
-
----
-
-### Σφάλμα: "Auto-monitor stopped"
-
-**Αιτία:** Χάθηκε η σύνδεση με το internet ή το Google Sheet διαγράφηκε
-
-**Λύση:**
-1. **Ελέγξτε το internet:**
-   - Ανοίξτε browser → επισκεφθείτε [google.com](https://google.com)
-   - Αν φορτώνει → internet OK
-
-2. **Ελέγξτε το Google Sheet:**
-   - Ανοίξτε το URL του sheet σε browser
-   - Αν εμφανίζει "404 Not Found" → το sheet διαγράφηκε ή το URL άλλαξε
-
-3. **Επανεκκίνηση monitoring:**
-   - **File** → **Import from Google Sheets**
-   - Επικολλήστε το νέο URL
-   - Ενεργοποιήστε "Monitor for changes"
-   - Κάντε κλικ "Import"
+2. **Check the data:**
+   - **Time**: Format `HH:MM` (e.g., `09:00`)
+   - **Duration**: Numbers only (e.g., `30`)
+   - **Speaker**: Text
+   - **Title**: Text
+   - **Company**: Text (can be empty)
 
 ---
 
-### Πρόβλημα: "Οι αλλαγές δεν εμφανίζονται"
+### Error: "Auto-monitor stopped"
 
-**Αιτία:** Το Google Sheets cache ή το TimeCast Pro cache
+**Cause:** Lost internet connection or Google Sheet was deleted
 
-**Λύση:**
-1. **Περιμένετε 60 δευτερόλεπτα:**
-   - Το Auto-monitor ελέγχει κάθε 60 δευτερόλεπτα
-   - Οι αλλαγές θα εμφανιστούν στον επόμενο έλεγχο
+**Solution:**
+1. **Check internet:**
+   - Open browser → visit [google.com](https://google.com)
+   - If it loads → internet OK
 
-2. **Χειροκίνητη ανανέωση:**
+2. **Check Google Sheet:**
+   - Open the sheet URL in browser
+   - If shows "404 Not Found" → sheet was deleted or URL changed
+
+3. **Restart monitoring:**
    - **File** → **Import from Google Sheets**
-   - **Κάντε κλικ "Refresh Now"**
+   - Paste the new URL
+   - Enable "Monitor for changes"
+   - Click "Import"
 
-3. **Καθαρισμός cache:**
+---
+
+### Problem: "Changes not appearing"
+
+**Cause:** Google Sheets cache or TimeCast Pro cache
+
+**Solution:**
+1. **Wait 60 seconds:**
+   - Auto-monitor checks every 60 seconds
+   - Changes will appear at next check
+
+2. **Manual refresh:**
+   - **File** → **Import from Google Sheets**
+   - **Click "Refresh Now"**
+
+3. **Clear cache:**
    - Google Sheets → **File** → **Version history** → **See version history**
-   - Ελέγξτε αν η αλλαγή έγινε save
-   - Αν ναι, κάντε manual refresh στο TimeCast Pro
+   - Check if the change was saved
+   - If yes, do manual refresh in TimeCast Pro
 
 ---
 
-## 💡 Βέλτιστες Πρακτικές
+## 💡 Best Practices
 
-### Πριν την Εκδήλωση
+### Before the Event
 
-✅ **Δοκιμάστε το import 1-2 μέρες πριν:**
-- Δημιουργήστε test Google Sheet
-- Κάντε import στο TimeCast Pro
-- Ελέγξτε ότι όλα τα δεδομένα είναι σωστά
+✅ **Test the import 1-2 days before:**
+- Create test Google Sheet
+- Import into TimeCast Pro
+- Verify all data is correct
 
-✅ **Κάντε backup:**
+✅ **Make backup:**
 - **File** → **Export** → **Export to Excel**
-- Κρατήστε ένα offline αντίγραφο
+- Keep an offline copy
 
-✅ **Ελέγξτε το internet:**
-- Βεβαιωθείτε ότι έχετε σταθερή σύνδεση
-- Δοκιμάστε το Auto-monitor σε live συνθήκες
+✅ **Check internet:**
+- Make sure you have stable connection
+- Test Auto-monitor in live conditions
 
-### Κατά τη Διάρκεια της Εκδήλωσης
+### During the Event
 
-✅ **Χρησιμοποιήστε Auto-monitor:**
-- Ενεργοποιήστε το monitoring
-- Interval: 60 δευτερόλεπτα
+✅ **Use Auto-monitor:**
+- Enable monitoring
+- Interval: 60 seconds
 
-✅ **Κρατήστε το Google Sheet ανοιχτό:**
-- Ένας υπεύθυνος μπορεί να κάνει αλλαγές σε πραγματικό χρόνο
-- Οι αλλαγές εμφανίζονται αυτόματα στο TimeCast Pro
+✅ **Keep Google Sheet open:**
+- One person can make real-time changes
+- Changes appear automatically in TimeCast Pro
 
-✅ **Προσοχή στις αλλαγές:**
-- Μην διαγράφετε ομιλίες που είναι σε εξέλιξη
-- Μην αλλάζετε τα headers (Time, Duration, κτλ.)
+✅ **Careful with changes:**
+- Don't delete presentations that are in progress
+- Don't change headers (Time, Duration, etc.)
 
-### Μετά την Εκδήλωση
+### After the Event
 
-✅ **Απενεργοποιήστε το Auto-monitor:**
+✅ **Disable Auto-monitor:**
 - **Settings** → **Google Sheets** → **Stop Monitoring**
 
-✅ **Αποθηκεύστε το πρόγραμμα:**
+✅ **Save the schedule:**
 - **File** → **Export** → **Export to Excel**
-- Κρατήστε για αρχείο
+- Keep for archive
 
-✅ **Κάντε backup το Google Sheet:**
+✅ **Backup Google Sheet:**
 - **File** → **Download** → **Microsoft Excel (.xlsx)**
 
 ---
 
-## 📋 Παράδειγμα: Πλήρες Σενάριο Εκδήλωσης
+## 📋 Example: Full Event Scenario
 
-### Σενάριο: Συνέδριο Τεχνολογίας
+### Scenario: Technology Conference
 
-**Πρόγραμμα:**
-- **Διάρκεια:** 09:00 - 18:00
-- **Ομιλητές:** 12 ομιλίες
-- **Διαλείμματα:** 3 διαλείμματα
-- **Χρόνος ομιλίας:** 30-45 λεπτά
+**Schedule:**
+- **Duration:** 09:00 - 18:00
+- **Speakers:** 12 presentations
+- **Breaks:** 3 breaks
+- **Presentation time:** 30-45 minutes
 
-### Βήμα 1: Δημιουργία Google Sheet
+### Step 1: Create Google Sheet
 
 ```
-| Time  | Duration | Speaker              | Title                           | Company           |
-|-------|----------|----------------------|---------------------------------|-------------------|
-| 09:00 | 15       | ΕΝΑΡΞΗ               | Καλωσόρισμα                     | Οργανωτική Επιτροπή |
-| 09:15 | 45       | Γιάννης Παπαδόπουλος | Τεχνητή Νοημοσύνη στο 2025      | ΕΜΠ               |
-| 10:00 | 30       | Μαρία Κωνσταντίνου   | Cloud Computing Trends          | Microsoft         |
-| 10:30 | 30       | ΔΙΑΛΕΙΜΜΑ            | Καφές                           |                   |
-| 11:00 | 45       | Νίκος Αθανασίου      | Blockchain για Αρχάριους        | IBM               |
-| 11:45 | 45       | Ελένη Γεωργίου       | Κυβερνοασφάλεια                 | Cisco             |
-| 12:30 | 60       | ΔΙΑΛΕΙΜΜΑ            | Μεσημεριανό Διάλειμμα           |                   |
-| 13:30 | 30       | Κώστας Παναγιώτου    | 5G Networks                     | Vodafone          |
-| 14:00 | 30       | Σοφία Δημητρίου      | IoT Applications                | Siemens           |
-| 14:30 | 30       | ΔΙΑΛΕΙΜΜΑ            | Καφές                           |                   |
-| 15:00 | 45       | Ανδρέας Νικολάου     | Quantum Computing               | Google            |
-| 15:45 | 30       | Κατερίνα Μιχαήλ      | AR/VR στην Εκπαίδευση           | Meta              |
-| 16:15 | 45       | Δημήτρης Σταύρου     | Green Computing                 | Dell              |
-| 17:00 | 30       | Panel Discussion     | Το μέλλον της Τεχνολογίας       |                   |
-| 17:30 | 30       | ΚΛΕΙΣΙΜΟ             | Ερωτήσεις & Αποχαιρετισμός      | Οργανωτική Επιτροπή |
+| Time  | Duration | Speaker        | Title                    | Company      |
+|-------|----------|----------------|--------------------------|--------------|
+| 09:00 | 15       | OPENING        | Welcome                  | Organizing Committee |
+| 09:15 | 45       | John Smith     | AI in 2025               | MIT          |
+| 10:00 | 30       | Mary Johnson   | Cloud Computing Trends   | Microsoft    |
+| 10:30 | 30       | BREAK          | Coffee                   |              |
+| 11:00 | 45       | Nick Thompson  | Blockchain for Beginners | IBM          |
+| 11:45 | 45       | Helen George   | Cybersecurity            | Cisco        |
+| 12:30 | 60       | BREAK          | Lunch Break              |              |
+| 13:30 | 30       | Chris Parker   | 5G Networks              | Vodafone     |
+| 14:00 | 30       | Sophia Davis   | IoT Applications         | Siemens      |
+| 14:30 | 30       | BREAK          | Coffee                   |              |
+| 15:00 | 45       | Andrew Wilson  | Quantum Computing        | Google       |
+| 15:45 | 30       | Kate Mitchell  | AR/VR in Education       | Meta         |
+| 16:15 | 45       | David Stevens  | Green Computing          | Dell         |
+| 17:00 | 30       | Panel          | The Future of Technology |              |
+| 17:30 | 30       | CLOSING        | Q&A & Farewell           | Organizing Committee |
 ```
 
-### Βήμα 2: Publish to Web
+### Step 2: Publish to Web
 
 1. **File** → **Share** → **Publish to web**
 2. **Format:** CSV
@@ -364,44 +364,44 @@ https://docs.google.com/spreadsheets/d/e/2PACX-1vQ.../pub?output=csv
    https://docs.google.com/spreadsheets/d/e/2PACX-1vQxxx/pub?output=csv
    ```
 
-### Βήμα 3: Import στο TimeCast Pro
+### Step 3: Import into TimeCast Pro
 
 1. **File** → **Import from Google Sheets**
 2. **Paste URL**
 3. **✅ Enable "Monitor for changes"** (60 seconds interval)
 4. **Click "Import"**
 
-**Αποτέλεσμα:**
+**Result:**
 - ✅ 15 events imported
 - ✅ Timers automatically set
 - ✅ Auto-monitoring active
 - ✅ Ready for live event!
 
-### Βήμα 4: Κατά τη Διάρκεια της Εκδήλωσης
+### Step 4: During the Event
 
-**Σενάριο:** Ο Νίκος Αθανασίου καθυστέρησε, πρέπει να πάει στις 11:15 αντί για 11:00.
+**Scenario:** Nick Thompson is delayed, needs to go at 11:15 instead of 11:00.
 
-**Λύση:**
-1. Ανοίξτε το Google Sheet
-2. Αλλάξτε την ώρα: `11:00` → `11:15`
-3. **Περιμένετε 60 δευτερόλεπτα**
-4. Το TimeCast Pro ενημερώνεται αυτόματα!
+**Solution:**
+1. Open Google Sheet
+2. Change time: `11:00` → `11:15`
+3. **Wait 60 seconds**
+4. TimeCast Pro updates automatically!
 
 ---
 
-## 📞 Υποστήριξη
+## 📞 Support
 
-**Προβλήματα με το Google Sheets Import;**
+**Problems with Google Sheets Import?**
 - 📧 Email: support@timecast.eu
 - 📖 FAQ: [FAQ](FAQ)
 - 🐛 GitHub Issues: [Report Bug](https://github.com/OGRESTERGI/timecast-pro-releases/issues)
 
-**Συμπεριλάβετε στο μήνυμά σας:**
-- Το Google Sheets URL (αν είναι δημόσιο)
-- Screenshot του Google Sheet
-- Screenshot του error message
-- Έκδοση TimeCast Pro (Help → About)
+**Include in your message:**
+- The Google Sheets URL (if public)
+- Screenshot of Google Sheet
+- Screenshot of error message
+- TimeCast Pro version (Help → About)
 
 ---
 
-**Επόμενο:** [Troubleshooting →](Troubleshooting)
+**Next:** [Troubleshooting →](Troubleshooting)
