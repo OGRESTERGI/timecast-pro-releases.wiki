@@ -1,0 +1,722 @@
+# 📖 User Guide - TimeCast Pro
+
+Complete guide to using TimeCast Pro features.
+
+---
+
+## Table of Contents
+
+1. [Interface Overview](#interface-overview)
+2. [Timeline & Events](#timeline--events)
+3. [Timer Controls](#timer-controls)
+4. [Markers & Time Points](#markers--time-points)
+5. [Questions System](#questions-system)
+6. [vMix Integration](#vmix-integration)
+7. [Google Sheets Import](#google-sheets-import)
+8. [Display Options](#display-options)
+9. [Settings & Preferences](#settings--preferences)
+10. [Keyboard Shortcuts](#keyboard-shortcuts)
+
+---
+
+## Interface Overview
+
+### Main Window Layout
+
+```
+┌─────────────────────────────────────────┐
+│  📋 Menu Bar (File/Edit/View/Help)     │
+├─────────────────────────────────────────┤
+│  🎯 Event Info Panel                   │
+│  Speaker: John Doe                      │
+│  Title: Keynote Presentation            │
+│  Company: Tech Corp                     │
+├─────────────────────────────────────────┤
+│  ⏱️ Timer Display                      │
+│  [Large countdown: 00:30:00]            │
+├─────────────────────────────────────────┤
+│  📍 Timeline Bar                        │
+│  [Visual timeline with markers]         │
+├─────────────────────────────────────────┤
+│  ▶️ Playback Controls                  │
+│  [Play] [Pause] [Stop] [Reset]         │
+├─────────────────────────────────────────┤
+│  ❓ Questions Panel (collapsible)      │
+│  [Live question submissions]            │
+└─────────────────────────────────────────┘
+```
+
+### Key UI Elements
+
+**Event Info Panel:**
+- Shows current event details
+- Speaker name, title, company
+- Click to edit inline
+
+**Timer Display:**
+- Large digital countdown
+- Color changes based on time remaining:
+  - 🟢 Green: Normal time
+  - 🟡 Yellow: Warning (5 min left)
+  - 🔴 Red: Time expired
+
+**Timeline Bar:**
+- Visual representation of event duration
+- Markers show time points
+- Click to add markers
+- Drag markers to adjust time
+
+**Questions Panel:**
+- Toggle on/off with button
+- Real-time question submissions
+- Approve/deny controls
+- Auto-timer feature
+
+---
+
+## Timeline & Events
+
+### Creating Events
+
+**Method 1: Click Timeline**
+1. Click anywhere on timeline bar
+2. Marker appears at clicked position
+3. Adjust time by dragging marker
+
+**Method 2: Import from Google Sheets**
+1. **File** → **Import from Google Sheets**
+2. Paste CSV URL
+3. Click **Import**
+4. All events loaded automatically
+
+**Method 3: Manual Entry**
+1. Right-click timeline
+2. Select **"Add Event"**
+3. Fill in details:
+   - Time
+   - Speaker name
+   - Title
+   - Company
+   - Duration
+
+### Editing Events
+
+**Quick Edit:**
+- Click on event info panel
+- Type directly to edit
+- Press Enter to save
+
+**Full Edit Dialog:**
+- Right-click event on timeline
+- Select **"Edit Event"**
+- Modify all fields
+- Click **Save**
+
+### Deleting Events
+
+- Right-click event on timeline
+- Select **"Delete Event"**
+- Confirm deletion
+
+---
+
+## Timer Controls
+
+### Playback Buttons
+
+**▶️ Play:**
+- Starts countdown timer
+- Timer counts to next marker
+- Keyboard: **Space** or **Ctrl+Space**
+
+**⏸️ Pause:**
+- Pauses timer at current time
+- Resume with Play button
+- Keyboard: **Space** or **Ctrl+Space**
+
+**⏹️ Stop:**
+- Stops timer
+- Resets to event start time
+- Keyboard: **Ctrl+S**
+
+**🔄 Reset:**
+- Resets timer to selected event start
+- Doesn't stop timer if running
+
+### Timer Modes
+
+**Countdown Mode (Default):**
+- Counts down from start time
+- Shows time remaining
+- Example: 00:30:00 → 00:29:59 → ...
+
+**Clock Mode:**
+- Shows real-time clock
+- Syncs with system time
+- Toggle: **View** → **Clock Mode**
+
+---
+
+## Markers & Time Points
+
+### Marker Types
+
+**🟢 Start Marker (Green):**
+- Event start time
+- Automatically created
+- Cannot be deleted (can be moved)
+
+**🔵 Custom Marker (Blue):**
+- User-created time points
+- For notes, milestones
+- Example: "Q&A starts at 25:00"
+
+**🟡 Warning Marker (Yellow):**
+- Time warning (e.g., 5 min left)
+- Changes timer color to yellow
+- Common: 5 minutes before end
+
+**🔴 End Marker (Red):**
+- Event end time
+- Timer stops or resets here
+- Automatically created for each event
+
+### Adding Markers
+
+**Quick Add:**
+1. Click on timeline bar
+2. Marker appears at clicked position
+3. Drag to adjust time
+
+**Precise Add:**
+1. Right-click timeline
+2. Select **"Add Marker"**
+3. Enter exact time: `HH:MM:SS`
+4. Choose marker type (Start/Custom/Warning/End)
+5. Click **Add**
+
+### Editing Markers
+
+**Drag to Move:**
+- Click and drag marker left/right
+- Time updates in real-time
+
+**Precise Edit:**
+- Right-click marker
+- Select **"Edit Marker"**
+- Enter exact time
+- Click **Save**
+
+### Deleting Markers
+
+- Right-click marker
+- Select **"Delete Marker"**
+- Confirm deletion
+
+**Note:** Start markers cannot be deleted (only moved).
+
+---
+
+## Questions System
+
+### Enabling Questions
+
+**Activate API:**
+1. **Menu** → **Settings** → **Questions API**
+2. Click **"Enable API"**
+3. Port: 3000 (default)
+4. Click **"Save"**
+
+**Enable Acceptance:**
+- Toggle button in Questions panel
+- Green = Accepting questions
+- Red = Not accepting
+
+**Note:** Core Mode (free) cannot accept questions.
+
+### Receiving Questions
+
+**Automatic:**
+- Questions appear in real-time
+- No manual refresh needed
+- Sound notification (optional)
+
+**Question Display:**
+```
+┌─────────────────────────────────┐
+│ 👤 John Smith (john@email.com) │
+│ ❓ What is the pricing model?  │
+│                                 │
+│ [✅ Approve] [❌ Deny]          │
+│ ⏱️ Auto-timer: 2:30            │
+└─────────────────────────────────┘
+```
+
+### Managing Questions
+
+**Approve Question:**
+- Click **✅ Approve** button
+- Question highlighted in green
+- Auto-timer starts (if enabled)
+
+**Deny Question:**
+- Click **❌ Deny** button
+- Question removed from queue
+
+**Auto-Timer:**
+- Configurable duration (30s - 10min)
+- Countdown starts when approved
+- Visual indicator shows time remaining
+- Settings → Questions → Auto-timer duration
+
+### Archiving Questions
+
+**Manual Archive:**
+- Right-click question
+- Select **"Archive"**
+
+**Auto-Archive:**
+- After auto-timer expires
+- After event ends (optional)
+
+**View Archive:**
+- Click **"Show Archive"** button
+- View all archived questions
+- Export to Excel/PDF
+
+---
+
+## vMix Integration
+
+### Setup Connection
+
+**Requirements:**
+- vMix 24 or newer
+- Web Controller enabled in vMix
+- Same network (or same computer)
+
+**TimeCast Pro Settings:**
+1. **Menu** → **Settings** → **vMix**
+2. **IP Address:**
+   - Same computer: `127.0.0.1` or `localhost`
+   - Different computer: vMix machine IP (e.g., `192.168.1.100`)
+3. **Port:** 8088 (default)
+4. **Timer Input Number:** vMix input number (e.g., 5)
+5. Click **"Test Connection"**
+6. Should show **"✅ Connected"**
+
+**See:** [vMix Integration Guide](vMix-Integration) για detailed setup.
+
+### Synced Data
+
+**Automatically synced to vMix:**
+- ⏱️ Timer countdown
+- 👤 Speaker name
+- 🏢 Company name
+- 📋 Event title
+- 🎯 Next event info
+
+**vMix Title Input Setup:**
+1. Add Title input in vMix
+2. Configure Data Sources
+3. Map TimeCast variables:
+   - `Timer` → Headline
+   - `CurrentSpeaker` → Message
+   - `CurrentCompany` → Footer
+   - etc.
+
+### Tally Light Detection
+
+**What is Tally Light?**
+- Detects when vMix input is in Preview/Program
+- TimeCast Pro responds to input status
+- Automatic sync when input goes live
+
+**Enable Tally:**
+1. **Settings** → **vMix** → **Tally Light**
+2. ✅ Check **"Enable Tally Detection"**
+3. Select behavior:
+   - **Auto-start timer** when input goes to Program
+   - **Pause timer** when input goes to Preview
+   - **Stop timer** when input goes offline
+
+---
+
+## Google Sheets Import
+
+### Quick Import
+
+**One-Time Import:**
+1. **File** → **Import from Google Sheets**
+2. Paste public CSV URL
+3. Click **"Import"**
+4. Events loaded to timeline
+
+**Auto-Monitor (Live Updates):**
+1. **File** → **Import from Google Sheets**
+2. Paste public CSV URL
+3. ✅ Check **"Monitor for changes"**
+4. Interval: 60 seconds (recommended)
+5. Click **"Import"**
+6. Changes sync automatically every 60 seconds
+
+**See:** [Google Sheets Integration Guide](Google-Sheets-Integration) για detailed setup.
+
+### Required Sheet Format
+
+**Column Headers (Row 1):**
+```
+Time | Duration | Speaker | Title | Company
+```
+
+**Example Data:**
+```
+09:00 | 30 | John Doe   | Keynote        | Tech Corp
+09:30 | 45 | Jane Smith | Workshop       | Innovate LLC
+10:15 | 15 | BREAK      | Coffee Break   |
+```
+
+**Data Format:**
+- **Time:** `HH:MM` (24-hour, e.g., `09:00`, `14:30`)
+- **Duration:** Number in minutes (e.g., `30`, `45`)
+- **Speaker:** Text (e.g., `John Doe`)
+- **Title:** Text (e.g., `Keynote Presentation`)
+- **Company:** Text (optional, can be empty)
+
+---
+
+## Display Options
+
+### HDMI Timer Window
+
+**Purpose:**
+- External display for audience/speakers
+- Large countdown timer
+- Clean, minimal design
+- No controls visible
+
+**Enable:**
+- **View** → **Toggle HDMI Timer**
+- Or press **Ctrl+H**
+
+**Move to Display:**
+- Windows key + Shift + Left/Right arrows
+- Moves window between displays
+
+**Customize:**
+- **Settings** → **HDMI Timer**
+- Font size, color, background
+- Show/hide speaker name
+- Show/hide company
+
+### LCD Strip Display
+
+**Purpose:**
+- Small external display (e.g., 20x2 character LCD)
+- Shows timer and speaker
+- Physical hardware integration
+
+**Enable:**
+- **Settings** → **LCD Display**
+- ✅ Enable LCD Strip
+- Configure COM port, baud rate
+- Test connection
+
+**Note:** Requires compatible hardware. Core Mode (free) does not support LCD.
+
+### Full Screen Mode
+
+**Enable:**
+- Press **F11**
+- Or **View** → **Full Screen**
+
+**Exit:**
+- Press **F11** or **Esc**
+
+---
+
+## Settings & Preferences
+
+### General Settings
+
+**Language:**
+- English / Ελληνικά (Greek)
+- Restart required after change
+
+**Theme:**
+- Dark theme (default)
+- Light theme (future feature)
+
+**Startup:**
+- ✅ Auto-restore last session
+- ✅ Start maximized
+- ✅ Start with HDMI Timer
+
+### Timer Settings
+
+**Warning Times:**
+- Yellow warning: 5 minutes (default)
+- Red warning: 0 minutes (event end)
+- Customizable in Settings
+
+**Auto-Reset:**
+- ✅ Auto-reset after timer expires
+- ⏱️ Delay: 5 seconds (default)
+
+**Sound Alerts:**
+- ✅ Play sound at warning times
+- ✅ Play sound at timer end
+- Choose custom sound files
+
+### vMix Settings
+
+- IP Address
+- Port (default: 8088)
+- Timer Input Number
+- Tally Light behavior
+- Auto-reconnect on disconnect
+
+### Questions Settings
+
+- API Port (default: 3000)
+- Auto-timer duration (30s - 10min)
+- Auto-archive after expiry
+- Sound notifications
+
+### Google Sheets Settings
+
+- Auto-monitor interval (30-300 seconds)
+- Auto-import on startup
+- Conflict resolution (overwrite/merge)
+
+---
+
+## Keyboard Shortcuts
+
+### Playback Control
+
+| Shortcut | Action |
+|----------|--------|
+| **Space** | Play/Pause timer |
+| **Ctrl+Space** | Play/Pause timer (alternative) |
+| **Ctrl+S** | Stop timer |
+| **Ctrl+R** | Reset timer |
+
+### View Control
+
+| Shortcut | Action |
+|----------|--------|
+| **F11** | Toggle full screen |
+| **Ctrl+H** | Toggle HDMI Timer window |
+| **Ctrl+Up** | Move window up (multi-monitor) |
+| **Ctrl+Down** | Move window down (multi-monitor) |
+
+### File Operations
+
+| Shortcut | Action |
+|----------|--------|
+| **Ctrl+O** | Open session file |
+| **Ctrl+S** | Save session |
+| **Ctrl+Shift+O** | Import from Google Sheets |
+| **Ctrl+E** | Export to Excel |
+
+### Window Management
+
+| Shortcut | Action |
+|----------|--------|
+| **F12** | Open Developer Tools (password protected) |
+| **Esc** | Close current dialog |
+| **Ctrl+W** | Close current window |
+
+### Questions Panel
+
+| Shortcut | Action |
+|----------|--------|
+| **Ctrl+Q** | Toggle Questions panel |
+| **Ctrl+A** | Approve selected question |
+| **Ctrl+D** | Deny selected question |
+
+---
+
+## Advanced Features
+
+### Session Auto-Save
+
+**How it works:**
+- Auto-saves every 10 seconds
+- Saves to: `AppData/Roaming/TimeCast Pro/last-session.json`
+- Restored on next launch
+
+**What is saved:**
+- Timeline events
+- Markers
+- Timer state
+- Window positions
+- vMix settings
+
+### Manual Session Save
+
+**Save Session:**
+- **File** → **Save Session**
+- Or press **Ctrl+S**
+- Choose location and filename
+- Format: `.tcp` (TimeCast Pro session)
+
+**Load Session:**
+- **File** → **Open Session**
+- Or press **Ctrl+O**
+- Select `.tcp` file
+- All data restored
+
+### Export Options
+
+**Export to Excel:**
+- **File** → **Export** → **Export to Excel**
+- Includes full event timeline
+- Visual timeline chart
+- Speaker list with times
+
+**Export to PDF:**
+- **File** → **Export** → **Export to PDF**
+- Print-ready format
+- Professional layout
+- Includes timeline visualization
+
+---
+
+## Tips & Best Practices
+
+### Before Your Event
+
+✅ **Test everything 1-2 days before:**
+- Import schedule
+- Test vMix connection
+- Test HDMI Timer display
+- Verify internet connection
+
+✅ **Create backup:**
+- Export to Excel
+- Save session file
+- Keep offline copy
+
+✅ **Check license:**
+- Menu → Help → About
+- Verify license is active
+- Check expiration date
+
+### During Your Event
+
+✅ **Use Auto-monitor** (if Google Sheets):
+- Enable monitoring
+- 60-second interval
+- Real-time schedule updates
+
+✅ **Keep HDMI Timer visible:**
+- Separate display for speakers
+- Large, easy-to-read font
+
+✅ **Monitor questions:**
+- Enable acceptance
+- Use auto-timer feature
+- Archive after answering
+
+### After Your Event
+
+✅ **Export data:**
+- Save session file
+- Export to Excel for records
+- Archive questions
+
+✅ **Disable Auto-monitor:**
+- Stop Google Sheets monitoring
+- Saves bandwidth
+
+---
+
+## Common Workflows
+
+### Workflow 1: Conference with Google Sheets
+
+1. **Preparation:**
+   - Create Google Sheet with speaker schedule
+   - Publish to web (CSV format)
+   - Copy URL
+
+2. **Day of Event:**
+   - Open TimeCast Pro
+   - Import from Google Sheets
+   - Enable Auto-monitor (60s interval)
+   - Connect to vMix
+
+3. **During Event:**
+   - Monitor timeline
+   - Approve questions
+   - Let Auto-monitor sync changes
+
+4. **After Event:**
+   - Export to Excel
+   - Save session
+   - Disable Auto-monitor
+
+### Workflow 2: Small Event (Manual Setup)
+
+1. **Preparation:**
+   - Create events manually on timeline
+   - Add markers (start, warning, end)
+   - Save session
+
+2. **Day of Event:**
+   - Open TimeCast Pro
+   - Load saved session
+   - Connect HDMI Timer display
+
+3. **During Event:**
+   - Play/Pause timer as needed
+   - Monitor countdown
+
+4. **After Event:**
+   - Export to PDF for records
+
+### Workflow 3: Live Stream with vMix
+
+1. **Preparation:**
+   - Setup vMix Title input
+   - Configure Data Sources
+   - Map TimeCast variables
+
+2. **Day of Event:**
+   - Connect TimeCast Pro to vMix
+   - Enable Tally Light detection
+   - Import schedule
+
+3. **During Event:**
+   - Timer syncs to vMix automatically
+   - Tally detection auto-starts timer
+   - Speaker info shown in overlay
+
+4. **After Event:**
+   - Export event data
+   - Save session for future reference
+
+---
+
+## Need More Help?
+
+**📖 Documentation:**
+- [Getting Started](Getting-Started) - First-time setup
+- [License Activation](License-Activation) - Licensing guide
+- [vMix Integration](vMix-Integration) - vMix setup
+- [Google Sheets Integration](Google-Sheets-Integration) - Import schedules
+- [Troubleshooting](Troubleshooting) - Common issues
+- [FAQ](FAQ) - Frequently asked questions
+
+**📧 Support:**
+- Email: support@timecast.eu
+- Response time: 24-48 hours
+
+**🐛 Report Bugs:**
+- [GitHub Issues](https://github.com/OGRESTERGI/timecast-pro-releases/issues)
+
+---
+
+**© 2025 Sovereign Event Systems**
