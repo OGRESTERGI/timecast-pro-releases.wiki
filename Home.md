@@ -1,1 +1,72 @@
-Welcome to the timecast-pro-releases wiki!
+# 📚 TimeCast Pro - Knowledge Base
+
+Welcome to the **TimeCast Pro** documentation! This knowledge base will help you get started, configure features, and troubleshoot common issues.
+
+## 🚀 Quick Links
+
+- **[Getting Started](Getting-Started)** - Installation and first setup
+- **[License Activation](License-Activation)** - How to activate your license
+- **[vMix Integration](vMix-Integration)** - Connect with vMix
+- **[Google Sheets Integration](Google-Sheets-Integration)** - Import events from Google Sheets
+- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+- **[FAQ](FAQ)** - Frequently asked questions
+
+---
+
+## 📖 What is TimeCast Pro?
+
+**TimeCast Pro** is a professional conference timer system designed for live events, conferences, and broadcasts. It provides:
+
+✅ **Precision Timing** - Accurate countdown timers with markers
+✅ **vMix Integration** - Seamless integration with vMix production software
+✅ **Questions Management** - Real-time question submission and approval system
+✅ **Google Sheets Import** - Import event schedules directly
+✅ **Multi-Display Support** - Timer, LCD strips, and companion displays
+✅ **Bitfocus Companion** - Control via Stream Deck and other devices
+
+---
+
+## 🎯 Feature Overview
+
+| Feature | Description |
+|---------|-------------|
+| **Event Timeline** | Visual timeline with markers and events |
+| **Questions System** | Manage audience questions in real-time |
+| **vMix Sync** | Display timer in vMix overlays |
+| **Google Sheets** | Import speaker schedules |
+| **Companion Module** | Stream Deck integration |
+| **LCD Display** | External display support |
+| **Yeelight Control** | Smart bulb color alerts |
+
+---
+
+## 💳 Licensing
+
+TimeCast Pro uses an online licensing system with:
+
+- **30-day Trial** - Full features for evaluation
+- **7-day Grace Period** - Offline operation support
+- **Customer Portal** - Manage licenses at [timecast.eu/account](https://timecast.eu/account)
+
+See **[License Activation](License-Activation)** for details.
+
+---
+
+## 🆘 Need Help?
+
+- 📖 Browse the **[Troubleshooting](Troubleshooting)** guide
+- ❓ Check the **[FAQ](FAQ)** section
+- 📧 Contact support: **support@timecast.eu**
+- 🐛 Report bugs: [GitHub Issues](https://github.com/OGRESTERGI/timecast-pro-releases/issues)
+
+---
+
+## 📥 Download
+
+Get the latest version from the [Releases Page](https://github.com/OGRESTERGI/timecast-pro-releases/releases/latest).
+
+---
+
+**Version:** 6.17.0
+**Last Updated:** November 2025
+**© 2025 Sovereign Event Systems**
