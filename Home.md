@@ -4,11 +4,19 @@ Welcome to the **TimeCast Pro** documentation! This knowledge base will help you
 
 ## 🚀 Quick Links
 
+### Getting Started
 - **[Getting Started](Getting-Started)** - Installation and first setup
 - **[License Activation](License-Activation)** - How to activate your license
 - **[User Guide](User-Guide)** - Complete feature overview
+
+### Integrations
 - **[vMix Integration](vMix-Integration)** - Connect with vMix
 - **[Google Sheets Integration](Google-Sheets-Integration)** - Import events from Google Sheets
+- **[Questions System](Questions-System)** - Real-time audience questions
+- **[Companion Module](Companion-Module)** - Stream Deck control
+- **[Yeelight Integration](Yeelight-Integration)** - Smart bulb alerts
+
+### Support
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 - **[FAQ](FAQ)** - Frequently asked questions
 

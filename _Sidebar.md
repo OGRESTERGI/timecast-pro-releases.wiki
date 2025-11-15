@@ -4,11 +4,14 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [License Activation](License-Activation)
-
-### 📖 Documentation
 - [User Guide](User-Guide)
+
+### 🔗 Integrations
 - [vMix Integration](vMix-Integration)
 - [Google Sheets Integration](Google-Sheets-Integration)
+- [Questions System](Questions-System)
+- [Companion Module](Companion-Module)
+- [Yeelight Integration](Yeelight-Integration)
 
 ### 🆘 Support
 - [Troubleshooting](Troubleshooting)
