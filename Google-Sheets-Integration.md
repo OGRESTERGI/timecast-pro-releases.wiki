@@ -22,19 +22,38 @@ Learn how to automatically import your event schedule from Google Sheets into Ti
 2. Click **+ New** (or Blank)
 3. Give it a name: e.g., "Conference Schedule 2025"
 
+### Download Template (Recommended!)
+
+**The easiest way:** Download the ready-made template from TimeCast Pro!
+
+1. **Open TimeCast Pro**
+2. Go to **Settings** → **External Data** section
+3. Click **⬇️ Download Template**
+4. Save the `TimeCast-Template.xlsx` file
+5. Open it with **Excel** or upload to **Google Sheets**
+
+The template includes:
+- ✅ Correct column structure
+- ✅ Automatic Duration calculation formula
+- ✅ Example data
+- ✅ Ready to use!
+
+---
+
 ### Create the columns
 
-The Google Sheet must have **exactly** these columns:
+The Google Sheet must have **exactly** these 3 columns:
 
 | Column | Contains | Example |
 |--------|----------|---------|
 | **A: Time** | Start time | 09:00 |
-| **B: Duration** | Duration in minutes | 30 |
-| **C: Speaker** | Speaker name | John Smith |
-| **D: Title** | Presentation title | Artificial Intelligence in Education |
-| **E: Company** | Company name | University of Athens |
+| **B: Speaker/Title** | Speaker name or title | John Smith |
+| **C: Note** | Additional notes (optional) | Opening Keynote |
 
-**Note:** The first row (headers) must contain the column names.
+**Important:**
+- The first row must contain headers: `Time`, `Title` (or `Speaker`), `Note`
+- **Duration is AUTO-CALCULATED** by TimeCast Pro - you DON'T need a Duration column!
+- TimeCast Pro calculates duration based on time difference between events
 
 ---
 
@@ -43,34 +62,40 @@ The Google Sheet must have **exactly** these columns:
 ### Example Schedule
 
 ```
-| Time  | Duration | Speaker        | Title                    | Company      |
-|-------|----------|----------------|--------------------------|--------------|
-| 09:00 | 30       | John Smith     | Artificial Intelligence  | MIT          |
-| 09:30 | 45       | Mary Johnson   | Cloud Computing          | Microsoft    |
-| 10:15 | 15       | BREAK          | Coffee Break             |              |
-| 10:30 | 30       | Nick Thompson  | Blockchain Technology    | IBM          |
+| Time  | Speaker/Title       | Note                    |
+|-------|---------------------|-------------------------|
+| 09:00 | John Smith          | Opening Keynote - MIT   |
+| 09:30 | Mary Johnson        | Cloud Computing - MS    |
+| 10:15 | BREAK               | Coffee Break            |
+| 10:30 | Nick Thompson       | Blockchain - IBM        |
 ```
+
+### Automatic Duration Calculation
+
+**TimeCast Pro automatically calculates duration!**
+
+When you import this schedule:
+- John Smith: 09:00 → 09:30 = **30 minutes** (auto-calculated)
+- Mary Johnson: 09:30 → 10:15 = **45 minutes** (auto-calculated)
+- BREAK: 10:15 → 10:30 = **15 minutes** (auto-calculated)
+- Nick Thompson: 10:30 → next = **30 minutes** (default for last event)
+
+**You don't need to create any formulas or Duration column!**
 
 ### Important Points
 
 ✅ **Time:**
-- Format: `HH:MM` (24-hour)
+- Format: `HH:MM` (24-hour) - use colon (:) not period (.)
 - Examples: `09:00`, `14:30`, `18:45`
+- **Important:** Always use `:` separator (e.g., `13:30` not `13.30`)
 
-✅ **Duration:**
-- Numbers only (minutes)
-- Examples: `30`, `45`, `60`
-
-✅ **Speaker:**
-- Full name
+✅ **Speaker/Title:**
+- Speaker name or presentation title
 - For breaks: `BREAK` or `PAUSE`
 
-✅ **Title:**
-- Presentation title
-- For breaks: `Coffee`, `Lunch`, etc.
-
-✅ **Company:**
-- Company/organization name
+✅ **Note:**
+- Additional information
+- Company name, topic details, etc.
 - Can be empty
 
 ---
@@ -223,17 +248,20 @@ When you enable **Auto-monitor**:
 **Solution:**
 1. **Check the headers (first row):**
    ```
-   Time | Duration | Speaker | Title | Company
+   Time | Title | Note
    ```
-   - Must be **exactly** these
+   or
+   ```
+   Time | Speaker | Note
+   ```
+   - Must have exactly **3 columns**
    - Upper/lowercase doesn't matter
+   - **NO Duration column needed!**
 
 2. **Check the data:**
    - **Time**: Format `HH:MM` (e.g., `09:00`)
-   - **Duration**: Numbers only (e.g., `30`)
-   - **Speaker**: Text
-   - **Title**: Text
-   - **Company**: Text (can be empty)
+   - **Title/Speaker**: Text (speaker name or title)
+   - **Note**: Text (can be empty)
 
 ---
 
@@ -335,25 +363,34 @@ When you enable **Auto-monitor**:
 
 ### Step 1: Create Google Sheet
 
+**Option A: Download Template (Recommended)**
+1. Open TimeCast Pro → Settings → External Data
+2. Click **⬇️ Download Template**
+3. Upload to Google Sheets
+
+**Option B: Create from Scratch**
+
 ```
-| Time  | Duration | Speaker        | Title                    | Company      |
-|-------|----------|----------------|--------------------------|--------------|
-| 09:00 | 15       | OPENING        | Welcome                  | Organizing Committee |
-| 09:15 | 45       | John Smith     | AI in 2025               | MIT          |
-| 10:00 | 30       | Mary Johnson   | Cloud Computing Trends   | Microsoft    |
-| 10:30 | 30       | BREAK          | Coffee                   |              |
-| 11:00 | 45       | Nick Thompson  | Blockchain for Beginners | IBM          |
-| 11:45 | 45       | Helen George   | Cybersecurity            | Cisco        |
-| 12:30 | 60       | BREAK          | Lunch Break              |              |
-| 13:30 | 30       | Chris Parker   | 5G Networks              | Vodafone     |
-| 14:00 | 30       | Sophia Davis   | IoT Applications         | Siemens      |
-| 14:30 | 30       | BREAK          | Coffee                   |              |
-| 15:00 | 45       | Andrew Wilson  | Quantum Computing        | Google       |
-| 15:45 | 30       | Kate Mitchell  | AR/VR in Education       | Meta         |
-| 16:15 | 45       | David Stevens  | Green Computing          | Dell         |
-| 17:00 | 30       | Panel          | The Future of Technology |              |
-| 17:30 | 30       | CLOSING        | Q&A & Farewell           | Organizing Committee |
+| Time  | Speaker/Title  | Note                     |
+|-------|----------------|--------------------------|
+| 09:00 | OPENING        | Welcome (Organizing)     |
+| 09:15 | John Smith     | AI in 2025 - MIT         |
+| 10:00 | Mary Johnson   | Cloud Computing - MS     |
+| 10:30 | BREAK          | Coffee                   |
+| 11:00 | Nick Thompson  | Blockchain - IBM         |
+| 11:45 | Helen George   | Cybersecurity - Cisco    |
+| 12:30 | BREAK          | Lunch Break              |
+| 13:30 | Chris Parker   | 5G Networks - Vodafone   |
+| 14:00 | Sophia Davis   | IoT - Siemens            |
+| 14:30 | BREAK          | Coffee                   |
+| 15:00 | Andrew Wilson  | Quantum Computing        |
+| 15:45 | Kate Mitchell  | AR/VR in Education       |
+| 16:15 | David Stevens  | Green Computing - Dell   |
+| 17:00 | Panel          | The Future of Technology |
+| 17:30 | CLOSING        | Q&A & Farewell           |
 ```
+
+**Note:** Duration is auto-calculated by TimeCast Pro! Just enter Time and it calculates the rest.
 
 ### Step 2: Publish to Web
 

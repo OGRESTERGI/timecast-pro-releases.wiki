@@ -366,22 +366,25 @@ Complete guide to using TimeCast Pro features.
 
 **Column Headers (Row 1):**
 ```
-Time | Duration | Speaker | Title | Company
+Time | Title | Note
+```
+or
+```
+Time | Speaker | Note
 ```
 
 **Example Data:**
 ```
-09:00 | 30 | John Doe   | Keynote        | Tech Corp
-09:30 | 45 | Jane Smith | Workshop       | Innovate LLC
-10:15 | 15 | BREAK      | Coffee Break   |
+09:00 | John Doe     | Keynote - Tech Corp
+09:30 | Jane Smith   | Workshop - Innovate
+10:15 | BREAK        | Coffee Break
 ```
 
 **Data Format:**
-- **Time:** `HH:MM` (24-hour, e.g., `09:00`, `14:30`)
-- **Duration:** Number in minutes (e.g., `30`, `45`)
-- **Speaker:** Text (e.g., `John Doe`)
-- **Title:** Text (e.g., `Keynote Presentation`)
-- **Company:** Text (optional, can be empty)
+- **Time:** `HH:MM` (24-hour, e.g., `09:00`, `14:30`) - use `:` not `.`
+- **Title/Speaker:** Text (speaker name or title)
+- **Note:** Text (additional info, company, etc.)
+- **Duration:** Auto-calculated by TimeCast Pro (NO column needed!)
 
 ---
 
