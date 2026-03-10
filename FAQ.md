@@ -257,23 +257,80 @@ Both license types:
 - ✅ Approve/deny controls
 - ✅ Priority queue
 - ✅ Archive system
+- ✅ Remote QR voting (Pro license)
 
 **Setup:**
-- Menu → Settings → Questions API
-- Enable API (default port: 3000)
-- Share submission form URL with audience
+- Open the **Questions Admin** panel
+- Enable acceptance toggle (green)
+- Share local URL or QR code with audience
 - Approve/deny questions in real-time
+
+**See:** [Questions System Guide](Questions-System)
+
+---
+
+### Q: What is "Remote QR Voting" for Questions?
+
+**A:** With a Pro license, audience anywhere in the world can submit questions by scanning a QR code — no need to be on the same WiFi.
+
+**How it works:**
+- Questions are relayed through **timecast.eu** servers
+- A unique 8-character session code is created (e.g. `ZCYAHREW`)
+- Session is valid for **7 days**; generating a new QR invalidates the old one
+- The session survives app restarts automatically
+
+**Requirements:** Active Pro license.
 
 ---
 
 ### Q: Can I customize the question submission form?
 
-**A:** Not currently, but feature is planned for future release.
-
-**Current form includes:**
+**A:** The hosted submission form (both local and remote) includes:
 - Name field
-- Email field (optional)
+- Organization field (optional)
 - Question text area
+
+The form is mobile-friendly and works on any smartphone browser.
+
+---
+
+## 🗳️ Quiz / Poll System
+
+### Q: What is the Quiz / Poll System?
+
+**A:** A built-in live polling feature that lets you run real-time multiple-choice quizzes during your event.
+
+**Key features:**
+- Multiple-choice questions (up to 4+ options)
+- Live results display (animated bar chart)
+- Audience votes via QR code or URL
+- Countdown timer with +/- adjustment
+- Google Sheets import for questions
+- Remote voting relay via timecast.eu (Pro license)
+
+**See:** [Quiz / Poll System Guide](Quiz-System)
+
+---
+
+### Q: How is the Quiz mode different from the Questions mode?
+
+**A:**
+
+| | Questions Mode (B) | Quiz Mode (C) |
+|---|---|---|
+| **Purpose** | Audience Q&A management | Live multiple-choice polls |
+| **Admin panel** | Questions Admin | Quiz Admin |
+| **Audience interaction** | Submit free-text questions | Vote on predefined options |
+| **Results** | Shown to moderator only | Live results overlay for projection |
+| **Timer control** | Optional auto-timer | Built-in countdown with +/- |
+
+Both modes lock the conference timer controls and suppress the active marker highlight. They are mutually exclusive — enabling one automatically disables the other.
+
+---
+
+### Q: Does the quiz timer sync with Bitfocus Companion?
+
+**A:** Yes. The quiz countdown is reflected in the Companion timer variable and triggers the same warning/end colors (orange at warning threshold, red when expired) just like the conference timer.
 
 ---
 
@@ -566,4 +623,5 @@ C:\Users\YourName\AppData\Roaming\TimeCast Pro\
 
 ---
 
-**© 2025 Sovereign Event Systems**
+**Version:** 10.2.0 | **Last Updated:** March 2026
+**© 2026 Sovereign Event Systems**

@@ -12,7 +12,8 @@ Welcome to the **TimeCast Pro** documentation! This knowledge base will help you
 ### Integrations
 - **[vMix Integration](vMix-Integration)** - Connect with vMix
 - **[Google Sheets Integration](Google-Sheets-Integration)** - Import events from Google Sheets
-- **[Questions System](Questions-System)** - Real-time audience questions
+- **[Questions System](Questions-System)** - Real-time audience questions with remote QR voting
+- **[Quiz / Poll System](Quiz-System)** - Live audience polls with QR voting
 - **[Companion Module](Companion-Module)** - Stream Deck control
 - **[Yeelight Integration](Yeelight-Integration)** - Smart bulb alerts
 
@@ -40,7 +41,8 @@ Welcome to the **TimeCast Pro** documentation! This knowledge base will help you
 | Feature | Description |
 |---------|-------------|
 | **Event Timeline** | Visual timeline with markers and events |
-| **Questions System** | Manage audience questions in real-time |
+| **Questions System** | Manage audience questions with QR remote voting |
+| **Quiz / Poll System** | Live polls with audience voting via QR code |
 | **vMix Sync** | Display timer in vMix overlays |
 | **Google Sheets** | Import speaker schedules |
 | **Companion Module** | Stream Deck integration |
@@ -76,6 +78,6 @@ Get the latest version from the [Releases Page](https://github.com/OGRESTERGI/ti
 
 ---
 
-**Version:** 6.17.0
-**Last Updated:** November 2025
-**© 2025 Sovereign Event Systems**
+**Version:** 10.2.0
+**Last Updated:** March 2026
+**© 2026 Sovereign Event Systems**

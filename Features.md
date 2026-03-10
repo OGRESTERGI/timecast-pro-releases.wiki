@@ -53,16 +53,31 @@
 
 ### Marker System
 - **Create time markers** - Mark important moments in your event
+- **Speaker field** - Dedicated speaker name per marker (displayed before title everywhere)
 - **Source tracking** - See if markers came from Excel, Google Sheets, or manual entry
 - **Timeline visualization** - Visual representation of your event flow
-- **Active marker highlighting** - See current position in timeline
+- **Active marker highlighting** - See current position in timeline; red highlight suppressed during Questions/Quiz mode
+- **Armed marker preview** - Yellow PREVIEW row in Live Event Timeline shows next armed marker
 - **Export markers** - Save your timeline for future use
+- **Recall (Επαναφορά)** - Restore timeline from auto-backup with full speaker/duration data
 
 ### Questions Management
 - **Auto-timer** - Automatically track Q&A session duration
 - **Priority controls** - Manage question queue
 - **Real-time sync** - All clients see the same queue
 - **Accept/Deny toggle** - Control when questions are accepted
+- **Remote voting via QR** - Audience submits from any device via QR code (requires license)
+- **Session codes** - 8-character codes (e.g. `ZCYAHREW`), valid 7 days
+- **Mode isolation** - Questions mode locks conference timer controls for clean separation
+
+### Quiz / Poll System
+- **Live audience polls** - Create and run multiple-choice quizzes in real-time
+- **QR code voting** - Audience votes from any device via QR code (requires license)
+- **Results overlay** - Live results display (quiz-results page) for projection or streaming
+- **Timer with +/- controls** - Adjust quiz time while poll is running
+- **Google Sheets import** - Load quiz questions directly from a Google Sheet
+- **Accept/Deny toggle** - Control when voting is open
+- **Mode isolation** - Quiz mode locks conference timer controls for clean separation
 
 ### Session Auto-Save
 - **Automatic state preservation** - Like vMix's session continuity
@@ -114,6 +129,25 @@
 
 ---
 
+## 3-Mode Operation System
+
+TimeCast Pro operates in three mutually exclusive modes:
+
+| Mode | Description | Timer Controls |
+|------|-------------|----------------|
+| **Mode A – Conference Timer** | Normal operation with markers timeline | ✅ Full control |
+| **Mode B – Questions Mode** | Questions Accepted; audience Q&A session active | 🔒 Locked (unless "Managed by Administrator") |
+| **Mode C – Quiz Mode** | Quizzes Accepted; live poll active | 🔒 Locked |
+
+**Key behaviors:**
+- Entering Mode B or C clears the active (red) marker highlight — markers can be freely edited
+- Returning to Mode A restores the previously active marker
+- Buttons (Play/Pause, Reset, Next Event) are grayed out in B/C unless manually enabled
+- SET ACTIVE button is disabled while timer is running (safety lock)
+- Start/Pause button is disabled when viewing a different marker than the active one
+
+---
+
 ## Editions Comparison
 
 | Feature | TimeCast Core (Free) | TimeCast Pro |
@@ -121,6 +155,7 @@
 | Basic Timer | ✅ | ✅ |
 | Custom Colors | ❌ | ✅ |
 | Markers | ❌ | ✅ |
+| Speaker Field | ❌ | ✅ |
 | Google Sheets | ❌ | ✅ |
 | vMix Integration | ❌ | ✅ |
 | Companion Module | ❌ | ✅ |
@@ -129,6 +164,8 @@
 | Language Selection | English only | ✅ |
 | PDF Export | ❌ | ✅ |
 | Questions Manager | ❌ | ✅ |
+| Quiz / Poll System | ❌ | ✅ |
+| Remote QR Voting | ❌ | ✅ |
 
 ---
 
@@ -142,3 +179,7 @@
 ---
 
 For detailed setup instructions, see [Installation](Installation) and [User Guide](User-Guide).
+
+---
+
+**Version:** 10.2.0 | **Last Updated:** March 2026

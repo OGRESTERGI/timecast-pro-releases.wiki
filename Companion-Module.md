@@ -34,7 +34,7 @@ The **TimeCast Pro Companion Module** allows you to control TimeCast Pro using:
 
 **Supported Version:**
 - Companion v3.0 or newer required
-- TimeCast Pro module: v1.3.0 (latest)
+- TimeCast Pro module: v1.3.45 (latest)
 
 ### Step 2: Download TimeCast Pro Module
 
@@ -172,8 +172,26 @@ The **TimeCast Pro Companion Module** allows you to control TimeCast Pro using:
 - Example: "5 questions"
 
 **Questions Accepted:**
-- Button turns **green** when accepting questions
-- Button turns **red** when not accepting
+- Button shows **green PNG icon** when accepting questions
+- Button shows **red PNG icon** when not accepting
+- Button shows **yellow "Request!" icon** when someone tries to submit while closed (3-second flash)
+
+### Quiz Feedback
+
+**Quizzes Accepted:**
+- Button shows **green PNG icon** when quiz voting is open
+- Button shows **red PNG icon** when voting is closed
+- Button shows **yellow "Request!" icon** when someone tries to vote while closed (3-second flash)
+
+### Timer Mode Feedbacks (v8.7.0+)
+
+**Reset Button Mode:**
+- `reset_is_reset` — Normal reset mode (blue)
+- `reset_is_set_active` — Armed marker can be set as active (green)
+- `reset_is_set_active_disabled` — SET ACTIVE locked while timer is running (gray)
+
+**Start/Pause Button:**
+- `start_pause_disabled` — Button disabled when viewing a different marker than the active one
 
 ---
 
@@ -523,7 +541,15 @@ The **TimeCast Pro Companion Module** allows you to control TimeCast Pro using:
 
 ## 📋 Module Version History
 
-### v1.3.0 (Latest)
+### v1.3.45 (Latest)
+- ✅ PNG icon feedbacks for Questions/Quizzes (Accepted/Denied/Request!)
+- ✅ Quiz mode feedbacks (`quizzes_accepted`, `quizzes_denied`, `quiz_notification`)
+- ✅ Timer mode feedbacks (`reset_is_set_active`, `reset_is_disabled`, `start_pause_disabled`)
+- ✅ New variables: `reset_button_mode`, `start_pause_enabled`
+- ✅ Warning/End colors for quiz and questions timers (not just conference timer)
+- ✅ Armed marker title shows speaker name via `armed_marker_title` variable
+
+### v1.3.0
 - ✅ Added questions management actions
 - ✅ Added auto-timer variables
 - ✅ Improved connection stability

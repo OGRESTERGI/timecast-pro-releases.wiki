@@ -10,6 +10,7 @@
 - [vMix Integration](vMix-Integration)
 - [Google Sheets Integration](Google-Sheets-Integration)
 - [Questions System](Questions-System)
+- [Quiz / Poll System](Quiz-System)
 - [Companion Module](Companion-Module)
 - [Yeelight Integration](Yeelight-Integration)
 
@@ -26,5 +27,5 @@
 
 ---
 
-**Version:** 6.17.0
-**© 2025 Sovereign Event Systems**
+**Version:** 10.2.0
+**© 2026 Sovereign Event Systems**

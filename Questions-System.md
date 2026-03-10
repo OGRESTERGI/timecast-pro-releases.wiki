@@ -10,12 +10,14 @@ The **Questions System** allows audience members to submit questions in real-tim
 
 ### Key Features
 
-✅ **Real-time Submission** - Audience submits via web form
+✅ **Real-time Submission** - Audience submits via web form (local network) or QR code (internet)
 ✅ **Auto-Timer** - Configurable countdown per question
 ✅ **Approve/Deny Controls** - Moderator approval workflow
 ✅ **Priority Queue** - Reorder questions by importance
 ✅ **Archive System** - Keep history of all questions
 ✅ **Multi-Client Sync** - Multiple moderators can manage questions
+✅ **Remote QR Voting** - Audience worldwide submits questions via QR (requires Pro license)
+✅ **Mode Isolation** - Questions mode cleanly separates from conference timer (Mode B)
 
 ---
 
@@ -326,6 +328,46 @@ The **Archive** stores all handled questions:
 1. Click **"Clear Archive"** button
 2. Confirm deletion
 3. All archived questions removed
+
+---
+
+## 🌐 Remote Voting via QR Code
+
+### Overview
+
+With a **Pro license**, you can enable **Remote Voting** — audience members worldwide can submit questions by scanning a QR code, without needing to be on the same WiFi network.
+
+**How it works:**
+- Questions are relayed through the **timecast.eu** relay server
+- A unique **Session Code** (8 uppercase characters, e.g. `ZCYAHREW`) is generated
+- The QR code links to a hosted submission form at `timecast.eu/vote/ZCYAHREW`
+- Sessions remain active for **7 days** or until a new QR is generated
+
+### Setup
+
+1. Open **Questions Admin** panel
+2. Select **"🌐 Remote Voting QR"** mode (requires license)
+3. Click **"Generate New QR"**
+4. Display the QR code on screen for your audience
+5. Enable acceptance toggle (green) to start receiving questions
+
+**Session persistence:**
+- The QR session survives app restarts and window closes
+- Only expires after 7 days or when you generate a new QR
+- Expiry countdown shown: "Expires 3d 8h 12m"
+
+### Requirements
+
+- ✅ Pro license (remote voting disabled in Core/Trial-expired mode)
+- ✅ Internet connection on the TimeCast Pro computer
+- ❌ No firewall configuration needed (outbound relay)
+
+### Auto-fallback to Local Mode
+
+If no license is present or the relay is unavailable:
+- System automatically falls back to **Local mode**
+- Audience uses the local network URL instead
+- No manual intervention required
 
 ---
 
