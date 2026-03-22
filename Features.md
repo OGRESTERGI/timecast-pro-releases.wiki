@@ -122,7 +122,7 @@
 - **Dynamic switching** - Change language without restart
 
 ### Developer Tools
-- **F12 DevTools** - Password protected (code: 9090)
+- **F12 DevTools** - Password protected access
 - **Console logging** - Detailed operation logs
 - **Error handling** - Enterprise-grade error management
 - **Git integration** - Version control built-in
@@ -182,4 +182,4 @@ For detailed setup instructions, see [Installation](Installation) and [User Guid
 
 ---
 
-**Version:** 10.2.0 | **Last Updated:** March 2026
+**Version:** 11.2.0 | **Last Updated:** March 2026
