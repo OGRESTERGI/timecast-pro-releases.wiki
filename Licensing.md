@@ -24,9 +24,11 @@ TimeCast Pro uses a **subscription-based licensing model** with machine-based ac
 - **Updates**: Included during subscription
 - **Support**: Email support included
 
-### Core Mode (Free)
-- **Duration**: Forever free
+### Core Mode (Post-Trial Fallback)
+- **Availability**: Only after 30-day trial expires without license activation
+- **Duration**: Free forever once activated
 - **Features**: Basic timer only
+- **How to access**: When trial expires → Grace Period dialog → Choose "Continue with Core Mode"
 - Limited functionality:
   - No markers
   - No settings customization
@@ -34,6 +36,7 @@ TimeCast Pro uses a **subscription-based licensing model** with machine-based ac
   - English only
   - No Companion module
   - No Yeelight control
+- **Note**: Core Mode is NOT a separate download — it's a restricted mode within the same application
 
 ---
 
@@ -142,10 +145,10 @@ Same process - deactivate (if possible) then reactivate. Hardware fingerprint ma
 Currently Windows only. Mac version planned for future.
 
 ### What happens when license expires?
-App enters Core Mode (free). Your settings and data are preserved. Renew to restore Pro features.
+App enters Core Mode (restricted). Your settings and data are preserved. Renew license to restore full Pro features.
 
 ### Can I get a refund?
-Yes! 30-day money-back guarantee. Contact support@timecast.eu.
+TimeCast Pro offers a **30-day free trial** with all features unlocked, so you can fully evaluate the software before purchasing. Because of this generous trial period, refunds are not available. If you have any issues, contact support@timecast.eu for assistance.
 
 ### Is there a lifetime license?
 Currently only annual subscriptions. Contact support for special requests.

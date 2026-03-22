@@ -27,5 +27,5 @@
 
 ---
 
-**Version:** 10.2.0
+**Version:** 12.0.0
 **© 2026 Sovereign Event Systems**

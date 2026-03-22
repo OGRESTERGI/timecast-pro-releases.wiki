@@ -52,9 +52,9 @@ Run TimeCast Pro → Right-click taskbar icon → Pin to taskbar
 - **No registration** needed
 
 ### After Trial
-Choose one of:
-- **Purchase License** - Continue with all features
-- **Core Mode** - Free, limited features
+When your 30-day trial expires, a grace period dialog appears with two options:
+- **Activate License** - Enter your license key to continue with all features
+- **Continue with Core Mode** - Free but restricted (basic timer only, no markers, no settings, English only)
 
 ---
 

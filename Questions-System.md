@@ -46,7 +46,7 @@ The **Questions System** allows audience members to submit questions in real-tim
 - 🟢 **Green (Accepting)**: New questions will appear
 - 🔴 **Red (Denied)**: Questions blocked
 
-**Note:** Core Mode (free version) cannot accept questions.
+**Note:** Core Mode (post-trial restricted mode) cannot accept questions. Activate a license to enable this feature.
 
 ### Step 3: Share Submission Form
 
@@ -358,7 +358,7 @@ With a **Pro license**, you can enable **Remote Voting** — audience members wo
 
 ### Requirements
 
-- ✅ Pro license (remote voting disabled in Core/Trial-expired mode)
+- ✅ Active Pro license (remote voting disabled in Core Mode)
 - ✅ Internet connection on the TimeCast Pro computer
 - ❌ No firewall configuration needed (outbound relay)
 

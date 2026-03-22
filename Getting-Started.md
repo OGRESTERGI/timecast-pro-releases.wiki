@@ -10,10 +10,10 @@ This guide will help you install and configure TimeCast Pro for the first time.
 1. Visit the [Releases Page](https://github.com/OGRESTERGI/timecast-pro-releases/releases/latest)
 2. Download **TimeCast Pro ConferenceTimer-vX.X.X.exe** (latest version)
 
-### Installation
-1. Run the downloaded `.exe` file
-2. Follow the installation wizard
-3. Launch **TimeCast Pro** from Desktop or Start Menu
+### Run
+1. Double-click the downloaded `.exe` file — **no installation needed** (portable app)
+2. TimeCast Pro starts immediately
+3. Optionally create a desktop shortcut (right-click → Send to → Desktop)
 
 **System Requirements:**
 - Windows 10/11 (64-bit)
@@ -27,10 +27,9 @@ This guide will help you install and configure TimeCast Pro for the first time.
 On first launch, you'll see the trial/activation dialog.
 
 ### Option A: Start Trial (30 Days)
-1. Click **"Start Trial"**
-2. Enter your email address
-3. Trial begins immediately
-4. Full features available for 30 days
+1. Trial begins **automatically** on first launch
+2. No registration or email required
+3. Full features available for 30 days
 
 ### Option B: Activate License
 1. Click **"Activate License"**
@@ -147,7 +146,7 @@ A: Yes! After initial activation, you can use it offline for 7 days (grace perio
 A: One license = one computer at a time. You can deactivate and move to another PC.
 
 **Q: What happens after trial expires?**
-A: You get a 5-minute grace period, then the app enters "Core Mode" with limited features. Purchase a license to unlock full features.
+A: You get a 5-minute grace period, then you choose: **Activate License** (full features) or **Continue with Core Mode** (restricted basic timer). Core Mode is not a separate product — it's a fallback option within the same app.
 
 **Q: Can I test vMix integration during trial?**
 A: Yes! All features are available during the 30-day trial.

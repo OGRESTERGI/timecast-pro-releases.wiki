@@ -19,16 +19,17 @@ Quick answers to common questions about TimeCast Pro.
 
 ### Q: What happens after trial expires?
 
-**A:** You get a **5-minute grace period**, then the app enters **Core Mode**.
+**A:** You get a **5-minute grace period**, then you must choose how to continue.
 
 **Grace Period (5 minutes):**
 - All features still work
 - Dialog appears: "Trial Expired"
-- Options:
-  - ✅ **Activate License** - Enter license key
-  - 🟣 **Continue with Core Mode** - Limited features
+- Two options:
+  - ✅ **Activate License** - Enter license key → full Pro features restored
+  - 🟣 **Continue with Core Mode** - Restricted fallback mode
 
-**Core Mode (Free Forever):**
+**Core Mode (available only after trial expires):**
+- This is NOT a separate product — it's a restricted mode within the same application
 - ⚠️ Limited functionality:
   - ❌ No marker creation
   - ❌ No settings changes
@@ -37,6 +38,7 @@ Quick answers to common questions about TimeCast Pro.
   - ❌ No LCD strip display
   - ❌ English only
   - ✅ Basic timer functionality
+- You can activate a license key at any time to restore full Pro features
 
 ---
 
@@ -406,7 +408,7 @@ C:\Users\YourName\AppData\Roaming\TimeCast Pro\
 - Select: **Ελληνικά** or **English**
 - Restart application
 
-**Note:** Core Mode (free) is English only.
+**Note:** Core Mode (post-trial fallback) is English only.
 
 ---
 
@@ -623,5 +625,5 @@ C:\Users\YourName\AppData\Roaming\TimeCast Pro\
 
 ---
 
-**Version:** 10.2.0 | **Last Updated:** March 2026
+**Version:** 12.0.0 | **Last Updated:** March 2026
 **© 2026 Sovereign Event Systems**

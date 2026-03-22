@@ -156,7 +156,10 @@ Manage all your licenses at: **[timecast.eu/account](https://timecast.eu/account
 - Activate with license key
 - Full features restored
 
-**Option 2: Core Mode (Free Forever)**
+**Option 2: Continue with Core Mode**
+- This is a restricted fallback mode, NOT a separate product
+- Available only after the 30-day trial expires
+- You can activate a license at any time to restore full features
 - ⚠️ Limited functionality:
   - ❌ No marker creation
   - ❌ No settings changes

@@ -162,8 +162,8 @@ Common issues and solutions for TimeCast Pro.
 
 2. **Check license status**:
    - Menu → **Help** → **About TimeCast Pro**
-   - If "Core Mode" → activate license
-   - Core Mode has restricted functionality
+   - If "Core Mode" → trial has expired, activate license to restore features
+   - Core Mode is a post-trial restricted fallback
 
 3. **Reload the app**:
    - Menu → **View** → **Reload** (or Ctrl+R)
@@ -444,7 +444,7 @@ Common issues and solutions for TimeCast Pro.
 1. **Enable questions acceptance**:
    - Look for toggle button in Questions panel
    - Click to enable (should turn green)
-   - Core Mode: Feature disabled (upgrade to Pro)
+   - Core Mode (post-trial): Feature disabled — activate license to enable
 
 2. **Check API settings**:
    - Menu → **Settings** → **Questions API**
@@ -578,8 +578,8 @@ Common issues and solutions for TimeCast Pro.
 
 1. **Check license status**:
    - Menu → **Help** → **About TimeCast Pro**
-   - Core Mode: Import/Export disabled
-   - Activate license to enable
+   - Core Mode (post-trial): Import/Export disabled
+   - Activate license to restore full functionality
 
 2. **Check file permissions**:
    - Try saving to Documents folder

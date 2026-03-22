@@ -232,7 +232,7 @@ Complete guide to using TimeCast Pro features.
 - Green = Accepting questions
 - Red = Not accepting
 
-**Note:** Core Mode (free) cannot accept questions.
+**Note:** Core Mode (post-trial restricted mode) cannot accept questions.
 
 ### Receiving Questions
 
@@ -425,7 +425,7 @@ Time | Speaker | Note
 - Configure COM port, baud rate
 - Test connection
 
-**Note:** Requires compatible hardware. Core Mode (free) does not support LCD.
+**Note:** Requires compatible hardware. Core Mode (post-trial) does not support LCD.
 
 ### Full Screen Mode
 

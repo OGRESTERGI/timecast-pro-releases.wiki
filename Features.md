@@ -150,7 +150,9 @@ TimeCast Pro operates in three mutually exclusive modes:
 
 ## Editions Comparison
 
-| Feature | TimeCast Core (Free) | TimeCast Pro |
+> **Note:** Core Mode is not a separate product. It is a restricted fallback mode that becomes available only after the 30-day trial expires without license activation. There is only ONE application to download.
+
+| Feature | Core Mode (post-trial) | TimeCast Pro |
 |---------|---------------------|--------------|
 | Basic Timer | ✅ | ✅ |
 | Custom Colors | ❌ | ✅ |
@@ -182,4 +184,4 @@ For detailed setup instructions, see [Installation](Installation) and [User Guid
 
 ---
 
-**Version:** 11.2.0 | **Last Updated:** March 2026
+**Version:** 12.0.0 | **Last Updated:** March 2026
