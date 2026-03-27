@@ -16,7 +16,7 @@ The **Questions System** allows audience members to submit questions in real-tim
 ✅ **Priority Queue** - Reorder questions by importance
 ✅ **Archive System** - Keep history of all questions
 ✅ **Multi-Client Sync** - Multiple moderators can manage questions
-✅ **Remote QR Voting** - Audience worldwide submits questions via QR (requires Pro license)
+✅ **Remote QR Voting** - Audience worldwide submits questions via QR (available during 30-day trial and with Pro license)
 ✅ **Mode Isolation** - Questions mode cleanly separates from conference timer (Mode B)
 
 ---
@@ -43,10 +43,10 @@ The **Questions System** allows audience members to submit questions in real-tim
 3. Click to enable (turns green)
 
 **Status:**
-- 🟢 **Green (Accepting)**: New questions will appear
-- 🔴 **Red (Denied)**: Questions blocked
+- 🟢 **Green (Accepting)**: New questions are being collected and shown to moderators
+- 🔴 **Red (Denied)**: Questions still arrive but are not displayed to moderators
 
-**Note:** Core Mode (post-trial restricted mode) cannot accept questions. Activate a license to enable this feature.
+**Note:** Audience submissions always reach the server regardless of the acceptance toggle — the toggle controls the moderator's view only. Core Mode (post-trial restricted mode) cannot accept questions. Activate a license to enable this feature.
 
 ### Step 3: Share Submission Form
 
@@ -335,7 +335,7 @@ The **Archive** stores all handled questions:
 
 ### Overview
 
-With a **Pro license**, you can enable **Remote Voting** — audience members worldwide can submit questions by scanning a QR code, without needing to be on the same WiFi network.
+During the **30-day trial** or with a **Pro license**, you can enable **Remote Voting** — audience members worldwide can submit questions by scanning a QR code, without needing to be on the same WiFi network.
 
 **How it works:**
 - Questions are relayed through the **timecast.eu** relay server
@@ -346,10 +346,10 @@ With a **Pro license**, you can enable **Remote Voting** — audience members wo
 ### Setup
 
 1. Open **Questions Admin** panel
-2. Select **"🌐 Remote Voting QR"** mode (requires license)
+2. Select **"🌐 Remote Voting QR"** mode
 3. Click **"Generate New QR"**
 4. Display the QR code on screen for your audience
-5. Enable acceptance toggle (green) to start receiving questions
+5. Enable acceptance toggle (green) so moderators can see incoming questions
 
 **Session persistence:**
 - The QR session survives app restarts and window closes
@@ -358,13 +358,13 @@ With a **Pro license**, you can enable **Remote Voting** — audience members wo
 
 ### Requirements
 
-- ✅ Active Pro license (remote voting disabled in Core Mode)
+- ✅ Active 30-day trial **or** Pro license (remote voting disabled only in Core Mode)
 - ✅ Internet connection on the TimeCast Pro computer
 - ❌ No firewall configuration needed (outbound relay)
 
 ### Auto-fallback to Local Mode
 
-If no license is present or the relay is unavailable:
+If neither trial nor license is present (Core Mode), or the relay is unavailable:
 - System automatically falls back to **Local mode**
 - Audience uses the local network URL instead
 - No manual intervention required
@@ -515,8 +515,8 @@ Content-Type: application/json
 
 **Causes:**
 - API not enabled
-- Questions acceptance disabled
 - Network connection issue
+- Acceptance toggle is red (questions arrive but are hidden from moderator view)
 
 **Solutions:**
 1. **Check API status:**
@@ -524,14 +524,15 @@ Content-Type: application/json
    - Status should be 🟢 Green
 
 2. **Check acceptance toggle:**
-   - Questions Panel → Toggle should be green
+   - Questions Panel → Toggle should be green (to show incoming questions to moderators)
    - Core Mode: Feature disabled (upgrade needed)
+   - Note: Questions are always received by the server — the toggle only controls moderator visibility
 
 3. **Test submission:**
    - Open browser
    - Visit: `http://localhost:3000/submit`
    - Submit test question
-   - Should appear in panel
+   - Should appear in panel (if acceptance toggle is green)
 
 ---
 

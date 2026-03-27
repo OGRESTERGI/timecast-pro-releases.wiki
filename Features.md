@@ -65,14 +65,14 @@
 - **Auto-timer** - Automatically track Q&A session duration
 - **Priority controls** - Manage question queue
 - **Real-time sync** - All clients see the same queue
-- **Accept/Deny toggle** - Control when questions are accepted
-- **Remote voting via QR** - Audience submits from any device via QR code (requires license)
+- **Accept/Deny toggle** - Control when questions are shown to moderators (questions always arrive in queue regardless)
+- **Remote voting via QR** - Audience submits from any device via QR code (available during trial & with Pro license)
 - **Session codes** - 8-character codes (e.g. `ZCYAHREW`), valid 7 days
 - **Mode isolation** - Questions mode locks conference timer controls for clean separation
 
 ### Quiz / Poll System
 - **Live audience polls** - Create and run multiple-choice quizzes in real-time
-- **QR code voting** - Audience votes from any device via QR code (requires license)
+- **QR code voting** - Audience votes from any device via QR code (available during trial & with Pro license)
 - **Results overlay** - Live results display (quiz-results page) for projection or streaming
 - **Timer with +/- controls** - Adjust quiz time while poll is running
 - **Google Sheets import** - Load quiz questions directly from a Google Sheet
@@ -167,7 +167,7 @@ TimeCast Pro operates in three mutually exclusive modes:
 | PDF Export | ❌ | ✅ |
 | Questions Manager | ❌ | ✅ |
 | Quiz / Poll System | ❌ | ✅ |
-| Remote QR Voting | ❌ | ✅ |
+| Remote QR Voting | ❌ | ✅ (+ during trial) |
 
 ---
 
@@ -184,4 +184,4 @@ For detailed setup instructions, see [Installation](Installation) and [User Guid
 
 ---
 
-**Version:** 12.0.0 | **Last Updated:** March 2026
+**Version:** 12.5.0 | **Last Updated:** March 2026

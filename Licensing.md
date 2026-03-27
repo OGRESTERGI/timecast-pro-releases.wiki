@@ -10,7 +10,7 @@ TimeCast Pro uses a **subscription-based licensing model** with machine-based ac
 
 ### Trial License
 - **Duration**: 30 days
-- **Features**: All Pro features unlocked
+- **Features**: All Pro features unlocked — including Remote QR Voting for Questions and Quiz
 - **Activation**: Automatic on first run
 - **No registration** required
 - **No credit card** needed

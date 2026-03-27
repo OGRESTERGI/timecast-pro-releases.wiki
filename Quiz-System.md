@@ -17,7 +17,7 @@ The **Quiz / Poll System** lets you run real-time multiple-choice polls during y
 ✅ **Google Sheets Import** - Load quiz questions from a spreadsheet
 ✅ **Accept/Deny Toggle** - Control when voting is open
 ✅ **Mode Isolation** - Quiz mode cleanly separates from conference timer (Mode C)
-✅ **Remote QR Voting** - Internet-based voting relay via timecast.eu (requires Pro license)
+✅ **Remote QR Voting** - Internet-based voting relay via timecast.eu (available during trial & with Pro license)
 
 ---
 
@@ -48,7 +48,7 @@ http://[YOUR-IP]:3000/quiz
 ```
 - Audience must be on the same WiFi/LAN
 
-**Remote QR Mode (Pro license required):**
+**Remote QR Mode (available during trial or with Pro license):**
 - Click **"🌐 Remote Voting QR"**
 - Click **"Generate New QR"**
 - Display the QR on screen
@@ -103,7 +103,7 @@ During an active quiz, the timer can be adjusted without stopping the poll:
 
 ### How it Works
 
-With a **Pro license**, voting is relayed through **timecast.eu** so anyone with internet access can participate:
+During the **30-day trial** or with a **Pro license**, voting is relayed through **timecast.eu** so anyone with internet access can participate:
 
 1. Click **"Generate New QR"** in Quiz Admin
 2. A unique **Session Code** is created (e.g., `ZCYAHREW`)
@@ -117,9 +117,9 @@ With a **Pro license**, voting is relayed through **timecast.eu** so anyone with
 - Sessions survive app restarts — no need to regenerate
 - Expiry countdown shown in admin: "Expires 3d 8h 12m"
 
-### Without License
+### Without Trial or License (Core Mode)
 
-If no Pro license is present:
+If the app is in Core Mode (post-trial, no license):
 - Remote QR mode is automatically disabled
 - System falls back to **local network mode**
 - Local URL is shown instead of QR code
@@ -172,7 +172,7 @@ When the poll ends (Quizzes Denied):
 ### QR code not working
 
 1. Generate a new QR (click "Generate New QR")
-2. Verify license is active (Settings → License)
+2. Verify you are in trial period or have an active license (Settings → License)
 3. Check that the session hasn't expired (7-day limit)
 
 ### Results page not updating
@@ -193,4 +193,4 @@ When the poll ends (Quizzes Denied):
 
 **Next:** [Questions System →](Questions-System)
 
-**Version:** 12.0.0 | **Last Updated:** March 2026
+**Version:** 12.5.0 | **Last Updated:** March 2026
