@@ -625,5 +625,5 @@ C:\Users\YourName\AppData\Roaming\TimeCast Pro\
 
 ---
 
-**Version:** 12.0.0 | **Last Updated:** March 2026
+**Version:** 12.5.0 | **Last Updated:** March 2026
 **© 2026 Sovereign Event Systems**
