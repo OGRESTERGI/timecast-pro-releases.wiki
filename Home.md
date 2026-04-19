@@ -33,6 +33,7 @@ Welcome to the **TimeCast Pro** documentation! This knowledge base will help you
 ✅ **Google Sheets Import** - Import event schedules directly
 ✅ **Multi-Display Support** - Timer, LCD strips, and companion displays
 ✅ **Bitfocus Companion** - Control via Stream Deck and other devices
+✅ **SpeakerTabs** - Live electronic speaker name plates with photos
 
 ---
 
@@ -48,6 +49,7 @@ Welcome to the **TimeCast Pro** documentation! This knowledge base will help you
 | **Companion Module** | Stream Deck integration |
 | **LCD Display** | External display support |
 | **Yeelight Control** | Smart bulb color alerts |
+| **SpeakerTabs** | Live speaker name plates with photos, synced to timeline |
 
 ---
 
@@ -78,6 +80,6 @@ Get the latest version from the [Releases Page](https://github.com/OGRESTERGI/ti
 
 ---
 
-**Version:** 12.5.0
-**Last Updated:** March 2026
+**Version:** 12.12.4
+**Last Updated:** April 2026
 **© 2026 Sovereign Event Systems**

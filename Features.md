@@ -171,6 +171,56 @@ TimeCast Pro operates in three mutually exclusive modes:
 
 ---
 
+## SpeakerTabs
+
+SpeakerTabs is an integrated module that provides **live electronic speaker name plates** for conference tables, synced in real-time with the TimeCast Pro timeline.
+
+### Display Features
+- **Speaker name & title** - Large, readable display for each table position
+- **Speaker photos** - Full-screen headshot display per seat
+- **Logo display** - Conference logo shown in standby (fit-to-screen)
+- **Photo lightbox** - Click any photo to enlarge (drag-aware: drag doesn't trigger lightbox)
+
+### Roster & Seat Management
+- **Speaker roster** - Manage all speakers with name, title, and photo
+- **Seat assignment** - Assign speakers to physical seat positions
+- **Color customization** - Per-seat color picker for name plate backgrounds
+- **Meeting load** - Import a meeting configuration; seats auto-link to roster speakers by name
+
+### Photo Management
+- **Photo upload** - Per-speaker headshot upload (JPG)
+- **Live sync** - Photos update instantly across all connected displays via WebSocket
+- **Timeline integration** - Speaker photos appear inside timeline markers on admin panel
+- **Export/Import** - Photos included in configuration JSON backup (base64)
+- **Migration** - Automatic photo re-linking on meeting load
+
+### Timeline Synchronization
+- **Auto-advance** - SpeakerTabs display updates automatically when markers change
+- **Stable marker IDs** - Permanent IDs ensure correct photo ↔ marker mapping after restart
+- **Recall support** - Full photo restore after timeline Recall (⏮️)
+
+### Access URLs (shared port 3000)
+- **Control panel**: `http://localhost:3000/speakertabs-control`
+- **Display overlay**: `http://localhost:3000/speakertabs-overlay`
+
+---
+
+## HDMI Split (Dual Window)
+
+TimeCast Pro supports a **dual-window display** architecture for conference and broadcast environments:
+
+| Window | Purpose | Controls |
+|--------|---------|---------|
+| **Admin Monitor** | Timer controls, operator view | Full admin UI |
+| **Public Display** | Clean timer output for projection/screen | Header only, no controls |
+
+- **Monitor selector** - Choose which physical monitor each window appears on
+- **Session persistence** - Monitor selections saved and restored on restart
+- **Clean shutdown** - Both windows close properly on app exit
+- **Recall/Import** - Window layout restored along with timeline data
+
+---
+
 ## Performance
 
 - **v8CacheOptions** - 15-20% faster startup
@@ -184,4 +234,4 @@ For detailed setup instructions, see [Installation](Installation) and [User Guid
 
 ---
 
-**Version:** 12.5.0 | **Last Updated:** March 2026
+**Version:** 12.12.4 | **Last Updated:** April 2026
