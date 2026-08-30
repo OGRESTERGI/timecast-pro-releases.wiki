@@ -143,9 +143,36 @@ TimeCast Pro operates in three mutually exclusive modes:
 **Key behaviors:**
 - Entering Mode B or C clears the active (red) marker highlight — markers can be freely edited
 - Returning to Mode A restores the previously active marker
-- Buttons (Play/Pause, Reset, Next Event) are grayed out in B/C unless manually enabled
-- SET ACTIVE button is disabled while timer is running (safety lock)
-- Start/Pause button is disabled when viewing a different marker than the active one
+
+### Why a button is greyed out
+
+Nothing is disabled arbitrarily — each lock prevents a specific mistake during a live event.
+
+**In Questions Mode**, the behaviour depends on the *Managed by Administrator* setting:
+
+| Button | Questions Mode (auto-timer) | Questions Mode (Managed by Administrator) |
+|--------|------------------------------|--------------------------------------------|
+| **Start / Pause** | 🔒 Locked — the question's own timer is driving | ✅ You control the timer |
+| **Reset (⏮)** | 🔒 Locked | ✅ Available |
+| **± time buttons** | 🔒 Locked | ✅ Available |
+| **Next Event** | 🔒 Locked | 🔒 **Still locked** — the timeline must not advance mid-question |
+
+In **Quiz Mode**, and while a quiz results overlay is on screen, the timer controls
+keep whatever state they had — the quiz drives the display until it is closed.
+
+**In normal operation:**
+
+| Situation | What you see | Why |
+|-----------|--------------|-----|
+| Viewing the marker that is running | **⏮ Reset** | Restart this speaker's time |
+| A marker is armed, timer stopped | **🟡 SET ACTIVE** (gold) | Make that marker the running one |
+| Timer running, no locked marker | **SET ACTIVE** greyed | You cannot switch marker mid-run — pause or reset first |
+| Timer running, viewing a *different* marker | **🔴 GO TO ACTIVE** (red) | Jump back to the marker actually running |
+| Viewing a different marker than the running one | **Start/Pause** greyed | Stops you starting the wrong speaker's timer |
+
+That last pair is the important one: while the timer runs, browsing the timeline is
+safe, but you cannot start a different marker by accident. Press **GO TO ACTIVE** to
+return to the running one.
 
 ---
 
