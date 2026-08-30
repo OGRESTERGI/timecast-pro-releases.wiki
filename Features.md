@@ -208,17 +208,22 @@ SpeakerTabs is an integrated module that provides **live electronic speaker name
 
 ## Spin Wheel
 
-An on-screen prize wheel for **giveaways, raffles and picking someone at random** during
-the event. It runs on its own display page and is driven from the admin panel.
+A **numbered** prize wheel for raffles and giveaways. You enter how many participants
+there are and the wheel builds itself from the numbers **1 to N** - each attendee holds
+a matching number (badge, ticket or seat). It runs on its own display page and is driven
+from the settings panel on that page.
 
 ### Features
-- **Custom entries** - Type in names or prizes, or import a list
-- **Images per slice** - Attach an image to each entry
-- **Winners list** - Every draw is recorded in a side panel
-- **Celebration** - Confetti and applause when a winner is picked
+- **Participants** - Set the count (2-500); the wheel fills with 1..N
+- **Remove #** - Take a specific number out before spinning (someone left the room)
+- **Center image** - One image in the middle of the wheel, e.g. your event or sponsor logo
+- **Spin duration** - Adjustable from 3 to 15 seconds
+- **Winners list** - Every drawn number is kept in a side panel
+- **Celebration** - Confetti and applause on each win
 - **Standby mode** - Animated emoji rain between draws, with a searchable emoji picker
 - **Realistic spin** - The pointer bounces off each peg as the wheel slows down
 - **Synced** - All open displays show the same wheel and the same result
+- **Reset** - Clears the winners and puts every number back on the wheel
 
 ### Access URL (shared port 3000)
 - **Display**: `http://localhost:3000/spin-wheel-display.html`
@@ -227,12 +232,16 @@ the event. It runs on its own display page and is driven from the admin panel.
 
 ## Sponsor Wall
 
-A dedicated display for **rotating sponsor logos**, useful during breaks and before the
-event starts.
+A **continuously scrolling strip of sponsor logos**, useful during breaks and before the
+event starts. It can run full-screen or as an overlay inside vMix.
 
 ### Features
-- **Logo rotation** - Cycle through sponsor logos with configurable timing
-- **Tiers** - Group sponsors (e.g. gold / silver / bronze) with different sizes
+- **Scrolling strip** - Horizontal or vertical, with adjustable speed, gap and faded edges
+- **Logo management** - Upload logos and drag them to reorder
+- **Sizing** - Set a common logo height, or normalise all logos to the same width/height
+- **Watch folder** - Point it at a folder and new logos are picked up automatically
+- **Text items** - Mix text messages in with the logos, with their own font, size and colour
+- **Placement** - Position the strip at the top, centre or bottom, over a custom background
 - **Separate control and overlay pages** - Operate from one screen, project the other
 - **QR access** - Both pages reachable by QR code from the admin panel
 - **Import/Export** - Save and reload a full sponsor set between events
