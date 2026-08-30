@@ -6,7 +6,8 @@
 - **Customizable colors** - Full RGB color picker for text, background, and warning colors
 - **Multiple fonts** - Choose from system fonts or custom typography
 - **Scalable size** - Adjust font size with + / - buttons
-- **Count modes** - Count up or count down
+- **Countdown with overtime** - Counts down, then keeps running past zero in a
+  pulsing overtime state (there is no count-up / stopwatch mode)
 - **Warning thresholds** - Visual alerts when time is running out
 - **Full-screen HDMI output** - Dedicated timer window for presentation displays
 
