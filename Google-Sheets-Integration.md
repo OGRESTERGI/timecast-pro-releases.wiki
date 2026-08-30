@@ -38,20 +38,44 @@ The template includes:
 - ✅ Example data
 - ✅ Ready to use!
 
+### ⏰ How to change the times in the template
+
+In the downloaded Excel file the **Time column is a formula and is locked** - that is
+deliberate. If you typed a time straight into it you would erase the formula and the
+automatic scheduling would stop working.
+
+There are two ways to change times:
+
+| You want to... | Do this |
+|----------------|---------|
+| **Move the whole day** (e.g. start an hour later) | Edit cell **A3** (Start Time). Every marker shifts together. |
+| **Change one single marker** | Type the new time in the **✏️ Set Custom Time** column for that row. |
+
+The **Duration** column is also a formula - it works out each marker's length from the
+gap to the next one, so you never fill it in yourself.
+
+> 💡 The sheet is protected without a password. You *can* unlock it from
+> **Review → Unprotect Sheet**, but anything you type over a formula is gone for good.
+
 ---
 
 ### Create the columns
 
-The Google Sheet must have **exactly** these 3 columns:
+TimeCast Pro reads these columns, in this order:
 
-| Column | Contains | Example |
-|--------|----------|---------|
-| **A: Time** | Start time | 09:00 |
-| **B: Speaker/Title** | Speaker name or title | John Smith |
-| **C: Note** | Additional notes (optional) | Opening Keynote |
+| Column | Contains | Required | Example |
+|--------|----------|----------|---------|
+| **A: Time** | Start time | ✅ Yes | 09:00 |
+| **B: Speaker** | Speaker name | Optional | John Smith |
+| **C: Title** | Presentation title | ✅ Yes | Opening Keynote |
+| **D: Note** | Additional notes | Optional | Main hall |
+| **E: Duration** | Leave empty - calculated automatically | - | |
+| **F: Section** | Groups markers into sections | Optional | Morning Session |
 
 **Important:**
-- The first row must contain headers: `Time`, `Title` (or `Speaker`), `Note`
+- The first row must contain the headers: `Time`, `Speaker`, `Title`, `Note`, `Duration`, `Section`
+- A row is imported only if it has **both a Time and a Title** (column C)
+- Speaker and Title are **separate columns** - the speaker is shown first, then the title
 - **Duration is AUTO-CALCULATED** by TimeCast Pro - you DON'T need a Duration column!
 - TimeCast Pro calculates duration based on time difference between events
 
@@ -62,12 +86,12 @@ The Google Sheet must have **exactly** these 3 columns:
 ### Example Schedule
 
 ```
-| Time  | Speaker/Title       | Note                    |
-|-------|---------------------|-------------------------|
-| 09:00 | John Smith          | Opening Keynote - MIT   |
-| 09:30 | Mary Johnson        | Cloud Computing - MS    |
-| 10:15 | BREAK               | Coffee Break            |
-| 10:30 | Nick Thompson       | Blockchain - IBM        |
+| Time  | Speaker        | Title              | Note        |
+|-------|----------------|--------------------|-------------|
+| 09:00 | John Smith     | Opening Keynote    | MIT         |
+| 09:30 | Mary Johnson   | Cloud Computing    | Microsoft   |
+| 10:15 |                | BREAK              | Coffee      |
+| 10:30 | Nick Thompson  | Blockchain         | IBM         |
 ```
 
 ### Automatic Duration Calculation
@@ -89,8 +113,12 @@ When you import this schedule:
 - Examples: `09:00`, `14:30`, `18:45`
 - **Important:** Always use `:` separator (e.g., `13:30` not `13.30`)
 
-✅ **Speaker/Title:**
-- Speaker name or presentation title
+✅ **Speaker** (column B):
+- The speaker's name - shown before the title everywhere in the app
+- Leave it empty for breaks and other non-speaker entries
+
+✅ **Title** (column C):
+- The presentation title. **Required** - a row without it is skipped
 - For breaks: `BREAK` or `PAUSE`
 
 ✅ **Note:**
@@ -371,15 +399,15 @@ When you enable **Auto-monitor**:
 **Option B: Create from Scratch**
 
 ```
-| Time  | Speaker/Title  | Note                     |
-|-------|----------------|--------------------------|
-| 09:00 | OPENING        | Welcome (Organizing)     |
-| 09:15 | John Smith     | AI in 2025 - MIT         |
-| 10:00 | Mary Johnson   | Cloud Computing - MS     |
-| 10:30 | BREAK          | Coffee                   |
-| 11:00 | Nick Thompson  | Blockchain - IBM         |
-| 11:45 | Helen George   | Cybersecurity - Cisco    |
-| 12:30 | BREAK          | Lunch Break              |
+| Time  | Speaker        | Title            | Note         |
+|-------|----------------|------------------|--------------|
+| 09:00 |                | OPENING          | Welcome      |
+| 09:15 | John Smith     | AI in 2025       | MIT          |
+| 10:00 | Mary Johnson   | Cloud Computing  | Microsoft    |
+| 10:30 |                | BREAK            | Coffee       |
+| 11:00 | Nick Thompson  | Blockchain       | IBM          |
+| 11:45 | Helen George   | Cybersecurity    | Cisco        |
+| 12:30 |                | BREAK            | Lunch Break  |
 | 13:30 | Chris Parker   | 5G Networks - Vodafone   |
 | 14:00 | Sophia Davis   | IoT - Siemens            |
 | 14:30 | BREAK          | Coffee                   |

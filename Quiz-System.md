@@ -193,4 +193,4 @@ When the poll ends (Quizzes Denied):
 
 **Next:** [Questions System →](Questions-System)
 
-**Version:** 12.5.0 | **Last Updated:** March 2026
+**Version:** 12.13.1 | **Last Updated:** August 2026

@@ -34,6 +34,9 @@ Welcome to the **TimeCast Pro** documentation! This knowledge base will help you
 ✅ **Multi-Display Support** - Timer, LCD strips, and companion displays
 ✅ **Bitfocus Companion** - Control via Stream Deck and other devices
 ✅ **SpeakerTabs** - Live electronic speaker name plates with photos
+✅ **Quiz / Polls** - Quiz, Poll, Rating and Word Cloud modes with QR voting
+✅ **Spin Wheel** - Prize draws and random selection on a dedicated display
+✅ **Sponsor Wall** - Rotating sponsor logos on their own screen
 
 ---
 
@@ -50,6 +53,9 @@ Welcome to the **TimeCast Pro** documentation! This knowledge base will help you
 | **LCD Display** | External display support |
 | **Yeelight Control** | Smart bulb color alerts |
 | **SpeakerTabs** | Live speaker name plates with photos, synced to timeline |
+| **Spin Wheel** | Prize draws and random picks, with winners list and celebration |
+| **Sponsor Wall** | Rotating sponsor logos on a dedicated display page |
+| **Connected Devices** | Live list of every screen, phone and tablet in the system |
 
 ---
 
@@ -80,6 +86,6 @@ Get the latest version from the [Releases Page](https://github.com/OGRESTERGI/ti
 
 ---
 
-**Version:** 12.12.4
-**Last Updated:** April 2026
+**Version:** 12.13.1
+**Last Updated:** August 2026
 **© 2026 Sovereign Event Systems**

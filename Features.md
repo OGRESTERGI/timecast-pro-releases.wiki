@@ -205,6 +205,50 @@ SpeakerTabs is an integrated module that provides **live electronic speaker name
 
 ---
 
+
+## Spin Wheel
+
+An on-screen prize wheel for **giveaways, raffles and picking someone at random** during
+the event. It runs on its own display page and is driven from the admin panel.
+
+### Features
+- **Custom entries** - Type in names or prizes, or import a list
+- **Images per slice** - Attach an image to each entry
+- **Winners list** - Every draw is recorded in a side panel
+- **Celebration** - Confetti and applause when a winner is picked
+- **Standby mode** - Animated emoji rain between draws, with a searchable emoji picker
+- **Realistic spin** - The pointer bounces off each peg as the wheel slows down
+- **Synced** - All open displays show the same wheel and the same result
+
+### Access URL (shared port 3000)
+- **Display**: `http://localhost:3000/spin-wheel-display.html`
+
+---
+
+## Sponsor Wall
+
+A dedicated display for **rotating sponsor logos**, useful during breaks and before the
+event starts.
+
+### Features
+- **Logo rotation** - Cycle through sponsor logos with configurable timing
+- **Tiers** - Group sponsors (e.g. gold / silver / bronze) with different sizes
+- **Separate control and overlay pages** - Operate from one screen, project the other
+- **QR access** - Both pages reachable by QR code from the admin panel
+- **Import/Export** - Save and reload a full sponsor set between events
+
+### Access URLs (shared port 3000)
+- **Control panel**: `http://localhost:3000/sponsor-control.html`
+- **Display overlay**: `http://localhost:3000/sponsor-overlay.html`
+
+---
+
+## Connected Devices
+
+A live list of **every screen, phone and tablet** currently connected to TimeCast Pro,
+grouped by role - timer displays, public displays, quiz voters and question authors.
+Useful for confirming before a session that every screen in the room is actually online.
+
 ## HDMI Split (Dual Window)
 
 TimeCast Pro supports a **dual-window display** architecture for conference and broadcast environments:
@@ -234,4 +278,4 @@ For detailed setup instructions, see [Installation](Installation) and [User Guid
 
 ---
 
-**Version:** 12.12.4 | **Last Updated:** April 2026
+**Version:** 12.13.1 | **Last Updated:** August 2026
