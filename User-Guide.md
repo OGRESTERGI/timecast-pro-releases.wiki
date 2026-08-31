@@ -546,8 +546,8 @@ Time | Speaker | Note
 ### Session Auto-Save
 
 **How it works:**
-- Auto-saves every 10 seconds
-- Saves to: `AppData/Roaming/TimeCast Pro/last-session.json`
+- Auto-saves every 30 seconds
+- Saves to: `%AppData%\sovereign-event-timer\timer-auto-save.json`
 - Restored on next launch
 
 **What is saved:**

@@ -344,19 +344,43 @@ Both modes lock the conference timer controls and suppress the active marker hig
 
 **Location:**
 ```
-C:\Users\YourName\AppData\Roaming\TimeCast Pro\
+C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 ```
+Shortcut: press `Win + R`, paste `%AppData%\sovereign-event-timer` and press Enter.
 
 **Files:**
-- `config.json` - Application settings
-- `trial.json` - Trial status (persistent)
+- `timer-auto-save.json` - Your current session (events, timer state)
+- `trial.json` - Trial status (persistent — do not delete)
 - `grace-period.json` - Grace period state (session)
 - `core-mode.json` - Core mode state (session)
 - `.license_cache.json` - Cached license data
+- `speakertabs-state.json` / `sponsor-state.json` - SpeakerTabs and Sponsor Wall setup
+- `logs\` - One log file per session
 
 **Backup:**
 - Copy entire folder to backup settings
 - Restore by copying folder back
+
+---
+
+### Q: The app crashed — how do I report it?
+
+**A:** Reopen TimeCast Pro and use Menu → **Help** → **📧 Send Error Report**.
+
+TimeCast Pro writes a detailed log for every session. If a session ends unexpectedly, its log is marked as crashed and the error report attaches it automatically — including an **older** crash, not only the most recent one. You do not need to find or attach any files yourself.
+
+To look at the logs yourself, use Menu → **Help** → **🗂️ Open Session Logs**. When a crash was detected at startup, that entry instead reads **⚠️ Previous Session Crashed — Open Log**.
+
+**Location:**
+```
+C:\Users\YourName\AppData\Roaming\sovereign-event-timer\logs\
+```
+
+Files named `session-....log` closed normally. Files ending in `-CRASHED.log` are the ones support needs. The timestamp in the file name is **UTC**, not local time — in Greece that is 3 hours behind in summer, 2 in winter.
+
+The last 3 normal and the last 3 crashed sessions are kept, counted separately, so ordinary use never overwrites a crash report.
+
+See the [Troubleshooting guide](Troubleshooting) for the full explanation.
 
 ---
 
@@ -438,7 +462,7 @@ C:\Users\YourName\AppData\Roaming\TimeCast Pro\
 
 **Location:**
 ```
-C:\Users\YourName\AppData\Roaming\TimeCast Pro\
+C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 ```
 
 **Complete removal:**
@@ -453,11 +477,11 @@ C:\Users\YourName\AppData\Roaming\TimeCast Pro\
 
 **Steps:**
 1. Close TimeCast Pro
-2. Navigate to: `C:\Users\YourName\AppData\Roaming\TimeCast Pro\`
-3. Delete `config.json`
+2. Press `Win + R`, paste `%AppData%\sovereign-event-timer` and press Enter
+3. Delete `timer-auto-save.json`
 4. Restart application
 
-**Warning:** This resets all settings but preserves license activation.
+**Warning:** This clears the saved session but preserves license activation. Do **not** delete `trial.json` — it tracks your trial and is not a settings file.
 
 ---
 
@@ -625,5 +649,5 @@ C:\Users\YourName\AppData\Roaming\TimeCast Pro\
 
 ---
 
-**Version:** 12.13.1 | **Last Updated:** August 2026
+**Version:** 12.14.0 | **Last Updated:** August 2026
 **© 2026 Sovereign Event Systems**

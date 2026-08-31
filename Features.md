@@ -302,6 +302,23 @@ TimeCast Pro supports a **dual-window display** architecture for conference and 
 
 ---
 
+## Diagnostics & Crash Reporting
+
+TimeCast Pro records a **separate, detailed log for every session**, so a problem can be
+investigated even when the app closed without showing an error.
+
+- **One log per session** - Written continuously, so it survives an unexpected shutdown
+- **Automatic crash detection** - A session that did not close cleanly is marked `-CRASHED` on the next start
+- **Freeze detection** - "Not Responding" states and failed internal processes are recorded
+- **Memory tracking** - A reading every 30 seconds, which distinguishes a gradual leak from a one-off crash
+- **One-click reporting** - Help → 📧 Send Error Report attaches the relevant logs automatically, including an older crash rather than only the most recent one
+- **Separate retention** - Crashed and normal sessions are kept independently, so ordinary use never overwrites a crash report
+
+Menu → Help → 🗂️ **Open Session Logs** opens the folder
+(`%AppData%\sovereign-event-timer\logs\`). See [Troubleshooting](Troubleshooting) for details.
+
+---
+
 ## Performance
 
 - **v8CacheOptions** - 15-20% faster startup
@@ -315,4 +332,4 @@ For detailed setup instructions, see [Installation](Installation) and [User Guid
 
 ---
 
-**Version:** 12.13.1 | **Last Updated:** August 2026
+**Version:** 12.14.0 | **Last Updated:** August 2026

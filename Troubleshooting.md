@@ -526,7 +526,7 @@ Common issues and solutions for TimeCast Pro.
 3. **Clear cache**:
    - Close application
    - Delete `Code Cache` folder (auto-regenerates)
-   - Location: AppData/Roaming/TimeCast Pro/
+   - Location: `%AppData%\sovereign-event-timer\`
 
 ---
 
@@ -547,13 +547,15 @@ Common issues and solutions for TimeCast Pro.
 
 1. **Check file permissions**:
    - AppData folder must be writable
-   - Location: `C:\Users\YourName\AppData\Roaming\TimeCast Pro\`
+   - Location: `C:\Users\YourName\AppData\Roaming\sovereign-event-timer\`
+   - Shortcut: press `Win + R`, paste `%AppData%\sovereign-event-timer` and press Enter
 
-2. **Delete config file**:
+2. **Reset the saved session state**:
    - Close TimeCast Pro
-   - Navigate to: `AppData\Roaming\TimeCast Pro\`
-   - Delete `config.json`
-   - Reopen app (creates new config)
+   - Press `Win + R`, paste `%AppData%\sovereign-event-timer` and press Enter
+   - Delete `timer-auto-save.json`
+   - Reopen app (starts from a clean session)
+   - ⚠️ Do **not** delete `trial.json` — it is not a settings file
 
 3. **Run as Administrator** (temporary test):
    - Right-click TimeCast Pro
@@ -592,18 +594,71 @@ Common issues and solutions for TimeCast Pro.
 
 ---
 
+## 💥 App Crashed, Froze, or Closed Unexpectedly
+
+TimeCast Pro keeps a **detailed log of every session**, so a crash is never lost — even if the app disappeared without showing any error message.
+
+### The one-click way to report it
+
+1. Reopen TimeCast Pro
+2. Menu → **Help** → **📧 Send Error Report**
+
+The report automatically includes the log of the session that crashed, along with your version and system details. You do not need to find or attach any files yourself.
+
+> **Tip:** It also attaches an **older** crash, not only the most recent one. So if the app crashed yesterday and you only think to report it today, the useful log is still sent.
+
+### Finding the log files yourself
+
+Menu → **Help** → **🗂️ Open Session Logs** opens the folder directly.
+
+If a crash was detected when the app started, that same menu entry instead reads **⚠️ Previous Session Crashed — Open Log** and takes you straight to the file that matters.
+
+**Folder location:**
+```
+C:\Users\YourName\AppData\Roaming\sovereign-event-timer\logs\
+```
+Shortcut: press `Win + R`, paste `%AppData%\sovereign-event-timer\logs` and press Enter.
+
+**What the file names mean:**
+
+| File name | Meaning |
+|---|---|
+| `session-2026-08-31T15-19-21.log` | A session that closed normally |
+| `session-2026-08-31T15-19-21-CRASHED.log` | A session that ended unexpectedly — **this is the one to send** |
+
+⚠️ **The timestamp in the file name is UTC**, not your local time. In Greece that is 3 hours behind local time in summer (2 hours in winter), so a session you started at 18:19 appears as `T15-19`.
+
+**How many are kept:** the last 3 normal sessions and the last 3 crashed sessions, counted separately. A run of ordinary sessions will never push out your crash report.
+
+### What is recorded
+
+- Every action and error from the session, with timestamps
+- Application freezes ("Not Responding") and unexpected shutdowns of internal processes
+- A memory reading every 30 seconds, which is what lets support tell a gradual memory leak apart from a one-off crash
+
+Repeated identical messages are collapsed to keep the file small, and are marked with a count of how many were suppressed. **Errors are never filtered out.**
+
+### If the app freezes rather than closes
+
+A frozen window ("Not Responding") is recorded too. Wait about 30 seconds first — a large Google Sheets import or a slow network call can block the window temporarily and then recover on its own. If it does not recover, close it from Task Manager and send an error report on the next start: the freeze will be in the log.
+
+---
+
 ## 🆘 Get More Help
 
 **Still having issues?**
 
 📧 **Email Support:** support@timecast.eu
 
-**Include in your email:**
+**Fastest route: use Help → 📧 Send Error Report inside the app.** It sends your version, system details and the session logs automatically, so you do not have to collect anything by hand.
+
+**If you email us instead, include:**
 - TimeCast Pro version (Help → About)
 - Operating System version
 - Description of problem
 - Screenshots (if applicable)
 - Error messages (exact text)
+- The session log file (see the crash section above)
 
 📖 **Check other guides:**
 - [Getting Started](Getting-Started)
