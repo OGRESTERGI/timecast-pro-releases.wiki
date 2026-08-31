@@ -555,7 +555,7 @@ Common issues and solutions for TimeCast Pro.
    - Press `Win + R`, paste `%AppData%\sovereign-event-timer` and press Enter
    - Delete `timer-auto-save.json`
    - Reopen app (starts from a clean session)
-   - ⚠️ Do **not** delete `trial.json` — it is not a settings file
+   - Leave the other files in the folder untouched
 
 3. **Run as Administrator** (temporary test):
    - Right-click TimeCast Pro

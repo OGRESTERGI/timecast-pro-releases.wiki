@@ -350,7 +350,7 @@ Shortcut: press `Win + R`, paste `%AppData%\sovereign-event-timer` and press Ent
 
 **Files:**
 - `timer-auto-save.json` - Your current session (events, timer state)
-- `trial.json` - Trial status (persistent — do not delete)
+- `trial.json` - Trial status
 - `grace-period.json` - Grace period state (session)
 - `core-mode.json` - Core mode state (session)
 - `.license_cache.json` - Cached license data
@@ -481,7 +481,7 @@ C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 3. Delete `timer-auto-save.json`
 4. Restart application
 
-**Warning:** This clears the saved session but preserves license activation. Do **not** delete `trial.json` — it tracks your trial and is not a settings file.
+**Warning:** This clears the saved session but preserves license activation. Delete only `timer-auto-save.json` — the other files in the folder are not settings.
 
 ---
 
