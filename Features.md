@@ -332,4 +332,4 @@ For detailed setup instructions, see [Installation](Installation) and [User Guid
 
 ---
 
-**Version:** 12.14.0 | **Last Updated:** August 2026
+**Version:** 12.14.1 | **Last Updated:** September 2026

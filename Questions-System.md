@@ -324,6 +324,16 @@ The **Archive** stores all handled questions:
    - 📋 CSV (.csv)
    - 📑 PDF (.pdf)
 
+**Upvotes in exports:** the *Upvotes* column counts **every** vote a question received — both
+from people on your local WiFi and from those who scanned the QR code. It matches the number
+shown on screen in Questions Admin.
+
+> ℹ️ **Before v12.14.1** the exported reports counted only votes cast from the local network.
+> Votes from QR participants were missing, so a question voted entirely from phones could be
+> exported as `0`. The figure on screen was always correct — only the reports were affected.
+> If you kept reports from an earlier version, re-export them from this version to get the
+> real numbers.
+
 **Clear Archive:**
 1. Click **"Clear Archive"** button
 2. Confirm deletion
@@ -350,6 +360,13 @@ During the **30-day trial** or with a **Pro license**, you can enable **Remote V
 3. Click **"Generate New QR"**
 4. Display the QR code on screen for your audience
 5. Enable acceptance toggle (green) so moderators can see incoming questions
+
+> ⚠️ **"Generate New QR" starts a completely fresh session.** It **deletes all existing
+> questions** and invalidates the previous QR code — anyone still holding the old code can
+> no longer submit. The app asks you to confirm before doing this.
+>
+> Use it between sessions or events, not to "refresh" a QR that is already working. A working
+> QR needs no refreshing: it stays valid for 7 days and survives app restarts.
 
 **Session persistence:**
 - The QR session survives app restarts and window closes
