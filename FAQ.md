@@ -649,5 +649,5 @@ C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 
 ---
 
-**Version:** 12.14.1 | **Last Updated:** September 2026
+**Version:** 12.14.3 | **Last Updated:** September 2026
 **© 2026 Sovereign Event Systems**

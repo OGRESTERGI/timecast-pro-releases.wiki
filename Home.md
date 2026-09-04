@@ -86,6 +86,6 @@ Get the latest version from the [Releases Page](https://github.com/OGRESTERGI/ti
 
 ---
 
-**Version:** 12.14.1
-**Last Updated:** August 2026
+**Version:** 12.14.3
+**Last Updated:** September 2026
 **© 2026 Sovereign Event Systems**
