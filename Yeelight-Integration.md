@@ -8,7 +8,7 @@ Complete guide to using Yeelight smart bulbs as visual timer alerts with TimeCas
 
 **Yeelight Integration** turns your smart bulbs into visual countdown indicators:
 - 🟢 **Green** - Normal time remaining
-- 🟡 **Yellow** - Warning (5 minutes left)
+- 🟡 **Yellow** - Warning — the warning threshold (default: last **1 minute** — set in the **Warning (sec)** field)
 - 🔴 **Red** - Time expired
 - ⚫ **Off** - Timer stopped
 
@@ -140,7 +140,7 @@ Complete guide to using Yeelight smart bulbs as visual timer alerts with TimeCas
 | Timer State | Color | Brightness | When |
 |-------------|-------|------------|------|
 | **Normal** | 🟢 Green | 100% | Timer running normally |
-| **Warning** | 🟡 Yellow | 100% | 5 minutes remaining |
+| **Warning** | 🟡 Yellow | 100% | Warning threshold reached (default: last minute) |
 | **Expired** | 🔴 Red | 100% | Time's up |
 | **Stopped** | ⚫ Off | 0% | Timer stopped |
 
@@ -158,8 +158,7 @@ Complete guide to using Yeelight smart bulbs as visual timer alerts with TimeCas
 
 3. **Warning Color:**
    - Default: Yellow (`#FFFF00`)
-   - Warning Time: 5 minutes (default)
-   - Can change to 1, 2, 3, 5, or 10 minutes
+   - Warning Time: follows the timer's **Warning (sec)** setting (default 60 seconds) — there is no separate Yeelight setting
 
 4. **Expired Color:**
    - Default: Red (`#FF0000`)
@@ -186,7 +185,7 @@ Stopped: Off
 
 **How it works:**
 - Timer starts → Green
-- 5 minutes left → Yellow
+- Warning threshold reached (default: last minute) → Yellow
 - Time expires → Red (flashing)
 - Timer stops → Off
 

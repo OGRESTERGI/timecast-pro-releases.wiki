@@ -151,7 +151,7 @@ The **TimeCast Pro Companion Module** allows you to control TimeCast Pro using:
 - Button turns **red** when timer is stopped
 
 **Timer Warning:**
-- Button turns **yellow** at warning time (5 min left)
+- Button turns **yellow** at the warning threshold (default: last **1 minute** — set in the **Warning (sec)** field)
 - Button turns **red** when timer expired
 
 ### Event Feedback
@@ -253,7 +253,7 @@ The **TimeCast Pro Companion Module** allows you to control TimeCast Pro using:
 1. **Text:** `⏱️\n$(timecast:timer)`
 2. **Feedback:**
    - Normal → Green background
-   - Warning (5 min) → Yellow background
+   - Warning threshold reached (default: last minute) → Yellow background
    - Expired → Red background
 
 **Behavior:**

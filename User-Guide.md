@@ -57,7 +57,7 @@ Complete guide to using TimeCast Pro features.
 - Large digital countdown
 - Color changes based on time remaining:
   - 🟢 Green: Normal time
-  - 🟡 Yellow: Warning (5 min left)
+  - 🟡 Yellow: Warning — the warning threshold (default: last **1 minute** — set in the **Warning (sec)** field)
   - 🔴 Red: Time expired
 
 **Timeline Bar:**
@@ -458,9 +458,9 @@ Time | Speaker | Note
 ### Timer Settings
 
 **Warning Times:**
-- Yellow warning: 5 minutes (default)
-- Red warning: 0 minutes (event end)
-- Customizable in Settings
+- Yellow warning: **60 seconds** before the end (default)
+- Red: 0 (event end) and overtime
+- Change it in the **Warning (sec)** field of the admin panel (e.g. `300` for a 5-minute warning)
 
 **Auto-Reset:**
 - ✅ Auto-reset after timer expires
