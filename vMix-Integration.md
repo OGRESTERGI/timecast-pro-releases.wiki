@@ -1,300 +1,231 @@
-# 🎬 vMix Integration - Simple Guide
+# 🎬 vMix Integration
 
-Connect TimeCast Pro to vMix to display your timer in your broadcast!
-
----
-
-## 🤔 What is vMix?
-
-**vMix** is software for live streaming and video production. TimeCast Pro can send the timer to vMix automatically!
-
-**Example use case:**
-- You have a conference with 10 speakers
-- Each speaker gets 15 minutes
-- You want to show the remaining time live on screen
-- TimeCast Pro sends the time to vMix → appears in your stream!
+Show the TimeCast Pro timer inside your vMix production — as a ready-made title with colours
+and speaker messages, or as plain text.
 
 ---
 
-## ✅ Prerequisites (What You Need)
+## 🤔 How it works (read this first)
 
-Before starting, make sure you have:
+TimeCast Pro does **not** push anything into vMix. It is the other way round:
+**vMix reads the timer from TimeCast** through a vMix **Data Source**, once per second.
 
-✅ **TimeCast Pro** installed and running
-✅ **vMix** installed (any version)
-✅ **Same computer** - both programs on the same PC
-   (or different computers on the same network)
+That means:
+- You do **not** need to type an input name into TimeCast.
+- You do **not** need the vMix Web Controller / API to show the timer.
+  (The API is only used for the optional *vMix → TimeCast* features further down.)
 
----
+There are two ways to feed the timer to vMix. Pick one:
 
-## 🔧 Step 1: Enable vMix API
-
-First, you need to enable the API in vMix.
-
-### In vMix:
-
-1. **Open vMix**
-2. **Click "Settings"** (bottom right, gear icon ⚙️)
-3. **Go to "Web Controller" tab**
-4. **Check the box: ✅ "Enable Web Controller"**
-5. **Take notes:**
-   - **Port Number:** (usually `8088`)
-   - **IP Address:** (usually `127.0.0.1` if on same PC)
-
-**Example:**
-```
-✅ Enable Web Controller
-Port: 8088
-URL: http://127.0.0.1:8088
-```
-
-6. **Click "OK"** to close Settings
-
-🎉 **vMix API is now active!**
+| | ⭐ Ready-made title (CSV) | Timer API URL |
+|---|---|---|
+| What vMix shows | Event title, time, status, speaker message | The time only |
+| Time colour | White → orange → red, automatically | One fixed colour |
+| vMix on the **same** computer | ✅ | ✅ |
+| vMix on **another** computer | ❌ (it reads a local file) | ✅ (works over the network) |
+| Available from | **v12.14.13** | all versions |
 
 ---
 
-## 📊 Step 2: Create Title in vMix
+## ⭐ Method 1 — Ready-made TimeCast title (recommended)
 
-Now we'll create a "Title" (text overlay) that will display the timer.
+*Requires TimeCast Pro **v12.14.13 or later**, with vMix on the same computer.*
 
-### In vMix:
+TimeCast Pro writes two things into **`Documents\TimeCast Pro\`**:
+- **`TimeCast Timer.gtzip`** — a ready-made vMix title. You never have to open the Title Designer.
+- **`vmix-display.csv`** — the live data, updated every second.
 
-1. **Click "Add Input"** (bottom left)
-2. **Choose "Title"**
-3. **Select a template** (e.g., "Ticker" or any other)
-4. **Click "OK"**
+The exact folder is also shown in TimeCast Pro under **Help → System Status**.
 
-You now have a Title input!
+💡 **Inside the app there is an illustrated version of these steps:**
+**⚙️ Settings → vMix tab → "App → vMix" → "📖 Colored timer with message (CSV): step-by-step guide"**.
 
-### Find the Title Name:
+### Step 1 — Add the title to vMix
 
-1. **Look at the Inputs list** (left side in vMix)
-2. **Find the Title you just created**
-3. **Note the name** - e.g., "Ticker.gtzip" or "Title 1"
+**Add Input → Title → Browse** → select **`TimeCast Timer.gtzip`** → **Open → OK**.
 
-**Important:** TimeCast Pro will send the timer to this Title!
+![Add Input, Title, Browse to TimeCast Timer.gtzip](images/vmix/01-add-input-title-browse.png)
 
----
+### Step 2 — Open the Title Editor
 
-## 🔌 Step 3: Connect from TimeCast Pro
+**Right-click** the new input → **Title Editor**.
 
-Now we'll connect TimeCast Pro to vMix.
+![Right-click the input, then Title Editor](images/vmix/02-right-click-title-editor.png)
 
-### In TimeCast Pro:
+ℹ️ At this point the input shows `00:00` and placeholder text. That is normal — no data is
+connected yet.
 
-1. **Open TimeCast Pro**
-2. **Menu → View → vMix Integration Panel**
-   (Or click the "vMix" button in the interface)
+### Step 3 — Add the CSV as a data source
 
-You'll see a window with vMix settings.
+**Data Source → Manage → (+) → Excel/CSV → Settings**.
 
-### Connection Setup:
+![Data Sources window with an Excel/CSV source](images/vmix/03-data-sources-add-excel-csv.png)
 
-**1. vMix IP Address:**
-   - If vMix on **same PC**: enter `127.0.0.1`
-   - If vMix on **another PC**: enter its IP (e.g., `192.168.1.100`)
+In this window:
+- **Update data every 1000 Milliseconds** — leave it at **1000**. A higher value makes vMix lag
+  behind the timer.
+- The **pause button (⏸)** next to it stops vMix from reading the file. If it is pressed, the
+  **time freezes** while everything else still looks fine — the most common cause of
+  "the clock is stuck in vMix".
+- After Step 4 you come back here. This window does not close by itself — close it, then do Step 5.
 
-**2. vMix Port:**
-   - Enter the port you saw in vMix (usually `8088`)
+### Step 4 — Point it at the file, and tick the box
 
-**3. Timer Input Name:**
-   - Enter the **exact name** of the Title (e.g., "Ticker.gtzip")
-   - ⚠️ Must be exactly the same! Case-sensitive!
+**Browse** → select **`vmix-display.csv`** (in `Documents\TimeCast Pro\`).
 
-**Example:**
-```
-vMix IP: 127.0.0.1
-vMix Port: 8088
-Timer Input: Ticker.gtzip
-```
+- ☑️ **Use first row as column names** — **required**
+- ☐ **Convert rows to columns** — leave **unticked**
 
-**4. Click "Connect" or "Enable vMix Sync"**
+Then **OK**.
 
----
+![Edit Data Source with Use first row as column names ticked](images/vmix/04-data-source-settings-first-row.png)
 
-## ✅ Step 4: Test the Connection
+🔴 **This checkbox is the single most important setting.** Without it vMix treats the header row
+as data, and every field in the title gets the wrong value (see *Troubleshooting* below).
 
-Now let's check if it's working!
+### Step 5 — Connect every field at once
 
-### Test:
+Back in the Title Editor's **Data Source** window, set:
 
-1. **In TimeCast Pro:**
-   - Start a timer (press Play ▶️)
-   - The time starts counting
+| Setting | Value |
+|---|---|
+| Data Source | Excel/CSV |
+| Table | Sheet1 |
+| Column | **Auto** |
+| Row | Selected |
+| Format | `{0}` |
 
-2. **In vMix:**
-   - **Preview** the Title input (click the eye icon 👁️)
-   - You should **see the time changing!**
+Tick ☑️ **Apply to all Fields in this Title**, then **OK**.
 
-**If it works:**
-- ✅ You see the timer in the vMix Title
-- ✅ The time updates every second
-- ✅ The color changes (green → yellow → red)
+![Data Source window with Column Auto and Apply to all Fields ticked](images/vmix/05-title-editor-data-source-auto-apply-all.png)
 
-**If it DOESN'T work:**
-- See **[Troubleshooting vMix](#troubleshooting)** below
+✅ **How you know it worked:** the **Preview** box shows a real value, e.g. `ΤΕΛΟΣ ΧΡΟΝΟΥ` or
+`▶️ ΕΚΤΕΛΕΣΗ`. If Preview is empty, or shows a column name such as `Status`, go back to Step 4.
 
----
+Why one click is enough: every text field in the title has exactly the same name as a column in
+the file, so **Auto** matches them all.
 
-## 🎨 Step 5: Customize Appearance (Optional)
+### What the title shows
 
-You can change how the timer looks in vMix.
+| Field | Content |
+|---|---|
+| **Title** | The event title from TimeCast |
+| **Time** | Remaining time — **white** normally, **orange** below the warning threshold, **red** when time is up / overtime |
+| **Status** | `▶️ ΕΚΤΕΛΕΣΗ` (running) · `⏸️ ΠΑΥΣΗ` (paused) · `⏹️ ΕΤΟΙΜΟ` (reset, not started) · `⚠️ ΠΡΟΣΟΧΗ - ΛΙΓΟΣ ΧΡΟΝΟΣ` · `🚨 ΤΕΛΟΣ ΧΡΟΝΟΥ 🚨` |
+| **Message** | The message you send to the speaker (wraps onto several lines, and shrinks to fit if it is very long) |
 
-### In vMix:
+ℹ️ The status texts are currently always in Greek, whatever the app language.
 
-1. **Right-click the Title input**
-2. **"Edit" or "Open in Title Designer"**
-3. **Changes you can make:**
-   - **Font size**
-   - **Text color**
-   - **Position on screen** (drag & drop)
-   - **Background** (transparent or colored)
+The colour change needs **no vMix API**: the title holds three time fields in the same spot
+(white, orange, red) and the file fills only one of them at a time.
 
-**Tip:** Use a large font for better visibility!
+The CSV has more columns you can use in your own titles: `TimeLong` (`00:14:33`), `Progress`
+(a text progress bar), `Percent`, `Overtime` (seconds over time).
 
----
+### Customising the title
 
-## 🚀 Advanced Settings
+You can change colours, fonts and positions in the vMix Title Designer. TimeCast Pro copies
+`TimeCast Timer.gtzip` **only if it is missing**, so your changes are never overwritten.
 
-### Tally Light Integration
-
-TimeCast Pro can "listen" to which Input is live in vMix!
-
-**What it does:**
-- When you put the Timer Input live → TimeCast Pro knows
-- Can automatically start the timer!
-
-**How to enable:**
-1. **TimeCast Pro → vMix Integration Panel**
-2. **✅ Enable Tally Monitoring**
-3. **Enter the Input name** (e.g., "Ticker.gtzip")
-
-**Now:**
-- Put the Input live in vMix → timer starts automatically! ✨
+⚠️ vMix keeps a title in memory. If you replace the `.gtzip` file on disk, an input that is
+already open does **not** change — remove the input and add it again (Steps 1-5).
 
 ---
 
-### Multiple Timer Inputs
+## 🌐 Method 2 — Timer API URL (time only, works across the network)
 
-You can have **2 different Titles** in vMix:
-- **Title 1:** Timer with large font
-- **Title 2:** Timer with small font (for corner overlay)
+Use this when vMix runs on a **different computer**, or when you only need the numbers.
 
-**How:**
-1. Create 2 Titles in vMix
-2. In TimeCast Pro → enter the name of the first Title
-3. TimeCast Pro sends the time to **both** automatically!
+1. In TimeCast Pro: **⚙️ Settings → vMix tab → "App → vMix (Timer Export)"**.
+   Copy the **Timer API URL** shown there. It looks like:
+   `http://192.168.1.50:3000/api/timer/text`
+2. In vMix: **Add Input → Title** → choose any title with a text field.
+3. **Right-click** the input → **Title Editor → Data Source → Manage**.
+4. **(+) → Text** → paste the URL → **OK**, then close the next window.
+5. In the Data Source window choose the **Text** source → **OK**.
 
----
+The URL returns only the time, e.g. `14:33`, or `+1:05` when the speaker is in overtime.
+While a Questions or Quiz timer is running, it shows that timer instead of the main one.
 
-## ❌ Troubleshooting vMix
-
-### Problem: "Connection Failed"
-
-**Cause:** TimeCast Pro can't connect to vMix.
-
-**Solutions:**
-
-1. **Check if vMix API is enabled:**
-   - vMix → Settings → Web Controller
-   - ✅ "Enable Web Controller" must be checked
-
-2. **Check the Port:**
-   - vMix → Settings → Web Controller → see the Port
-   - TimeCast Pro → must have the **same** port
-
-3. **Check Firewall:**
-   - Windows Firewall may block the connection
-   - **Allow** vMix.exe and TimeCastPro.exe
-
-4. **Test connection with browser:**
-   - Open browser (Chrome/Edge)
-   - Go to: `http://127.0.0.1:8088`
-   - If you see vMix Web Controller → connection works!
+Tips:
+- Both computers must be on the **same network**, and Windows Firewall on the TimeCast PC must
+  allow port **3000**.
+- Test the URL in a browser on the vMix computer first — you should see the time as plain text.
 
 ---
 
-### Problem: "Timer not updating in vMix"
+## 🔁 Optional: vMix → TimeCast Pro
 
-**Cause:** Wrong Title name or Title doesn't exist.
+These features go the other way: TimeCast reads from vMix. They **do** need the vMix Web API.
 
-**Solutions:**
+**Enable the vMix API:** vMix → **Settings → Web Controller** → ✅ **Enable Web Controller**
+(default port **8088**).
 
-1. **Check the Title name:**
-   - vMix → look at the Inputs list
-   - Note the **exact** name (with capitals/lowercase)
-   - TimeCast Pro → enter the **exact same** name
+**Connect TimeCast:** **⚙️ Settings → vMix tab → "vMix → App (Video Timer)"** → enter the vMix
+computer's **Host** (IP) and **Port** → **📡 Apply IP**. Or press **🔍 Auto-Discover** to find vMix
+on the network.
 
-2. **Try with simple Title:**
-   - vMix → Add Input → Title
-   - Choose "Ticker" (simple template)
-   - Name: "Timer" (simple name)
-   - TimeCast Pro → Timer Input: "Timer"
+### Video Timer
 
-3. **Restart both programs:**
-   - Close vMix
-   - Close TimeCast Pro
-   - Open vMix first
-   - Then open TimeCast Pro
-   - Test connection again
+When a video plays in vMix, TimeCast Pro can show its **remaining time** as a second timer.
+Turn it on with ✅ **Enable vMix Video Timer**.
 
----
+### Tally (is the timer on air?)
 
-### Problem: "Timer appears but doesn't change color"
+TimeCast Pro watches whether your timer input is on **Program** (live) or **Preview** in vMix and
+shows it in its status strip.
 
-**Cause:** The Title template doesn't support dynamic colors.
+To know which vMix input is "the timer", TimeCast uses the **Timer Input** list in
+*"App → vMix (Timer Export)"*:
+- **🔍 Auto-detect** (default) — picks the input whose name contains e.g. *TimeCast*. An input
+  created from `TimeCast Timer.gtzip` is detected automatically.
+- Or choose the input yourself from the list (**🔄** refreshes it).
 
-**Solution:**
-- Use a different template
-- Or leave the color fixed (white/black)
+ℹ️ Tally is **information only** — it does not start or stop the timer.
 
 ---
 
-## 💡 Tips & Best Practices
+## ❌ Troubleshooting
 
-### ✅ Good Practices
+### Every field shows the wrong thing, and white/orange/red text sit on top of each other
 
-**1. Use simple names:**
-   - ❌ "My Super Cool Timer Title v2.gtzip"
-   - ✅ "Timer" or "Clock"
+![What the title looks like without Use first row as column names](images/vmix/wrong-result-without-column-names.png)
 
-**2. Test before going live:**
-   - Test the connection before the broadcast
-   - Open both programs 10 minutes early
+**Cause:** *Use first row as column names* is not ticked (Method 1, Step 4).
+The title and the file are fine. **Data Source → Manage → Settings** → tick the box → OK.
 
-**3. Backup Title:**
-   - Create 2 Titles in vMix
-   - If one has issues → use the other
+### The time is frozen, but title/status/message look fine
 
-**4. Static IP (for 2 PCs):**
-   - If vMix on another PC → set static IP
-   - Prevents IP address changes
+**Cause:** the **pause (⏸)** button in vMix's *Data Sources* window is pressed, so vMix stopped
+reading the file. Press it again. Also check that *Update data every* is **1000** ms.
 
----
+### Preview is empty, or shows a column name like `Status`
 
-## 🎥 Example Setup
+Go back to Method 1, Step 4 (the checkbox) and Step 5 (**Column: Auto**).
 
-**Scenario:** Conference with 10 speakers, 15 minutes each.
+### I cannot find `vmix-display.csv` or `TimeCast Timer.gtzip`
 
-**Setup:**
+- They appear in `Documents\TimeCast Pro\` after TimeCast Pro has **started once**.
+- The ready-made title and the CSV require **v12.14.13 or later**. Check your version under
+  **TimeCast™ Pro → About** (Ctrl+I), and update with **Help → Check for Updates**.
+- **Help → System Status** shows the exact path on your computer.
 
-1. **vMix:**
-   - Input 1: Camera
-   - Input 2: PowerPoint
-   - Input 3: Title "Timer" (countdown)
-   - Overlay: Place "Timer" over the camera
+### vMix is on another computer and cannot open the file
 
-2. **TimeCast Pro:**
-   - Import schedule from Google Sheets
-   - vMix Integration: ON
-   - Timer Input: "Timer"
+The CSV is a file on the TimeCast computer. Use **Method 2 (Timer API URL)** instead.
 
-3. **Live:**
-   - Speaker comes on stage → press Play in TimeCast
-   - Timer appears in vMix
-   - At 12 minutes → turns yellow (warning)
-   - At 15 minutes → turns red (finished)
+### The Timer API URL does not work from the vMix computer
+
+- Open the URL in a browser on the vMix computer. If it does not load, it is a network issue,
+  not a vMix issue.
+- Both PCs must be on the same network; allow port **3000** in Windows Firewall on the TimeCast PC.
+- The IP in the URL is the **TimeCast** computer's IP — the Settings panel detects it for you.
+
+### "vMix → App": Auto-Discover finds nothing / status shows Offline
+
+- vMix → Settings → Web Controller → ✅ **Enable Web Controller**.
+- The port in TimeCast must match the one in vMix (usually **8088**).
+- Test in a browser: `http://<vMix-IP>:8088` should open the vMix Web Controller.
 
 ---
 
