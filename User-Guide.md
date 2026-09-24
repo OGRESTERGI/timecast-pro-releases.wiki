@@ -460,7 +460,7 @@ Time | Speaker | Note
 **Warning Times:**
 - Yellow warning: **60 seconds** before the end (default)
 - Red: 0 (event end) and overtime
-- Change it in the **Warning (sec)** field of the admin panel (e.g. `300` for a 5-minute warning)
+- Change it in the **Warning (sec)** field of the admin panel (e.g. `300` for a 5-minute warning), then press the **💾** button next to it — it blinks until the change is saved. Pressing Enter does not save it.
 
 **Auto-Reset:**
 - ✅ Auto-reset after timer expires
