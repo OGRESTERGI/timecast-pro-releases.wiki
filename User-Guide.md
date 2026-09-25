@@ -21,56 +21,31 @@ Complete guide to using TimeCast Pro features.
 
 ## Interface Overview
 
-### Main Window Layout
+### Menus
 
-```
-┌─────────────────────────────────────────┐
-│  📋 Menu Bar (File/Edit/View/Help)     │
-├─────────────────────────────────────────┤
-│  🎯 Event Info Panel                   │
-│  Speaker: John Doe                      │
-│  Title: Keynote Presentation            │
-│  Company: Tech Corp                     │
-├─────────────────────────────────────────┤
-│  ⏱️ Timer Display                      │
-│  [Large countdown: 00:30:00]            │
-├─────────────────────────────────────────┤
-│  📍 Timeline Bar                        │
-│  [Visual timeline with markers]         │
-├─────────────────────────────────────────┤
-│  ▶️ Playback Controls                  │
-│  [Play] [Pause] [Stop] [Reset]         │
-├─────────────────────────────────────────┤
-│  ❓ Questions Panel (collapsible)      │
-│  [Live question submissions]            │
-└─────────────────────────────────────────┘
-```
+**TimeCast™ Pro** (About, Exit) · **Files** (import / export) · **View** (full screen, HDMI timer,
+always on top, reload) · **Help** (System Status, session logs, check for updates, GDPR).
+See [Keyboard Shortcuts](#keyboard-shortcuts).
 
-### Key UI Elements
+### Main screen
 
-**Event Info Panel:**
-- Shows current event details
-- Speaker name, title, company
-- Click to edit inline
+- **Timer preview and controls** — Start / Pause, Reset, −10/−5/−1 and +1/+5/+10 minutes,
+  Next Event, Flash Alert. Next to them: the duration fields, **Warning (sec)** and the **💾** button.
+- **Live event feed** — four lines: **PREVIEW** (the armed marker), **CURRENT EVENT**,
+  **NEXT EVENT** and **AFTER NEXT**.
+- **Timeline** — the day's agenda as markers (see [Timeline & Events](#timeline--events)).
+- **Messages** — the message to the speaker and the saved messages.
+- **QR codes and links** — open the timer on another device, the HDMI timer, the timetable and
+  the **🎛️ Q&A Admin** (where audience questions are managed).
+- **Connected devices** — every screen, phone or tablet connected to TimeCast.
+- **⚙️ Settings** — tabs: Display · Data · Connection · vMix · Yeelight · Companion · License ·
+  Language · Configuration.
 
-**Timer Display:**
-- Large digital countdown
-- Color changes based on time remaining:
-  - 🟢 Green: Normal time
-  - 🟡 Yellow: Warning — the warning threshold (default: last **1 minute** — set in the **Warning (sec)** field)
-  - 🔴 Red: Time expired
+### Timer colours
 
-**Timeline Bar:**
-- Visual representation of the event's schedule
-- Each marker is one agenda item (a talk, a break, a session…)
-- **Press and hold** on the timeline for about 1 second to add a marker (a quick click does nothing)
-- Drag markers to change their time
-
-**Questions Panel:**
-- Toggle on/off with button
-- Real-time question submissions
-- Approve/deny controls
-- Auto-timer feature
+- Normal colour while there is time left
+- 🟠 **Orange** below the warning threshold (**Warning (sec)**, default **60 seconds**)
+- 🔴 **Red** when time is up, and while counting the overtime
 
 ---
 
@@ -196,275 +171,97 @@ Details: [Timeline & Events](#timeline--events).
 
 ## Questions System
 
-### Enabling Questions
+The audience sends questions from their phones (by scanning a QR code); you moderate them in the
+**🎛️ Q&A Admin** page. Full guide: **[Questions System](Questions-System)**.
 
-**Activate API:**
-1. **Menu** → **Settings** → **Questions API**
-2. Click **"Enable API"**
-3. Port: 3000 (default)
-4. Click **"Save"**
+- **Open / close acceptance** with the questions button on the main screen
+  (green = accepting, red = closed). Nothing has to be "enabled" first.
+- **Moderate** in the Q&A Admin (open it from the QR codes and links area):
+  **Approve** · **Reject** · **Display** (show it on the timer screen) · **Hide** ·
+  **Answered** · **Edit** · **Delete**.
+- **Export** the questions to **Excel** or **PDF** from the same page.
 
-**Enable Acceptance:**
-- Toggle button in Questions panel
-- Green = Accepting questions
-- Red = Not accepting
-
-**Note:** Core Mode (post-trial restricted mode) cannot accept questions.
-
-### Receiving Questions
-
-**Automatic:**
-- Questions appear in real-time
-- No manual refresh needed
-- Sound notification (optional)
-
-**Question Display:**
-```
-┌─────────────────────────────────┐
-│ 👤 John Smith (john@email.com) │
-│ ❓ What is the pricing model?  │
-│                                 │
-│ [✅ Approve] [❌ Deny]          │
-│ ⏱️ Auto-timer: 2:30            │
-└─────────────────────────────────┘
-```
-
-### Managing Questions
-
-**Approve Question:**
-- Click **✅ Approve** button
-- Question highlighted in green
-- Auto-timer starts (if enabled)
-
-**Deny Question:**
-- Click **❌ Deny** button
-- Question removed from queue
-
-**Auto-Timer:**
-- Configurable duration (30s - 10min)
-- Countdown starts when approved
-- Visual indicator shows time remaining
-- Settings → Questions → Auto-timer duration
-
-### Archiving Questions
-
-**Manual Archive:**
-- Right-click question
-- Select **"Archive"**
-
-**Auto-Archive:**
-- After auto-timer expires
-- After event ends (optional)
-
-**View Archive:**
-- Click **"Show Archive"** button
-- View all archived questions
-- Export to Excel/PDF
+ℹ️ In Core Mode (after the trial, without a licence) questions cannot be accepted.
 
 ---
 
 ## vMix Integration
 
-### Setup Connection
+Full guide with screenshots: **[vMix Integration](vMix-Integration)**.
 
-**Requirements:**
-- vMix 24 or newer
-- Web Controller enabled in vMix
-- Same network (or same computer)
+- **TimeCast → vMix:** vMix reads the timer from a URL as a Data Source — TimeCast does not push
+  anything into vMix and needs no vMix API for this.
+  - **📊 Full title (CSV URL)** — time, status, event title and message at once, with the
+    ready-made title `TimeCast Timer.gtzip` (v12.14.14+)
+  - **📡 Time only (Text URL)** — just the time, for a title of your own
 
-**TimeCast Pro Settings:**
-1. **Menu** → **Settings** → **vMix**
-2. **IP Address:**
-   - Same computer: `127.0.0.1` or `localhost`
-   - Different computer: vMix machine IP (e.g., `192.168.1.100`)
-3. **Port:** 8088 (default)
-4. **Timer Input Number:** vMix input number (e.g., 5)
-5. Click **"Test Connection"**
-6. Should show **"✅ Connected"**
-
-**See:** [vMix Integration Guide](vMix-Integration) για detailed setup.
-
-### Synced Data
-
-**Automatically synced to vMix:**
-- ⏱️ Timer countdown
-- 👤 Speaker name
-- 🏢 Company name
-- 📋 Event title
-- 🎯 Next event info
-
-**vMix Title Input Setup:**
-1. Add Title input in vMix
-2. Configure Data Sources
-3. Map TimeCast variables:
-   - `Timer` → Headline
-   - `CurrentSpeaker` → Message
-   - `CurrentCompany` → Footer
-   - etc.
-
-### Tally Light Detection
-
-**What is Tally Light?**
-- Detects when vMix input is in Preview/Program
-- TimeCast Pro responds to input status
-- Automatic sync when input goes live
-
-**Tally (information only):**
-- TimeCast shows in the LCD strip whether the timer title is on **Program** (red) or **Preview** (green)
-- It does **not** start, pause or stop the timer
-- Details: [vMix Integration](vMix-Integration)
+  Both URLs are shown in **⚙️ Settings → vMix → "App → vMix"** and work from any computer on the network.
+- **vMix → TimeCast** (needs the vMix Web Controller): the **Video Timer** overlay while a video
+  plays, and **Tally** — the LCD strip shows whether the timer title is on Program or Preview.
+  Tally is information only: it does not start, pause or stop the timer.
 
 ---
 
 ## Google Sheets Import
 
-### Quick Import
+Full guide: **[Google Sheets Integration](Google-Sheets-Integration)**.
 
-**One-Time Import:**
-1. **File** → **Import from Google Sheets**
-2. Paste public CSV URL
-3. Click **"Import"**
-4. Events loaded to timeline
-
-**Auto-Monitor (Live Updates):**
-1. **File** → **Import from Google Sheets**
-2. Paste public CSV URL
-3. ✅ Check **"Monitor for changes"**
-4. Interval: 60 seconds (recommended)
-5. Click **"Import"**
-6. Changes sync automatically every 60 seconds
-
-**See:** [Google Sheets Integration Guide](Google-Sheets-Integration) για detailed setup.
-
-### Required Sheet Format
-
-**Column Headers (Row 1):**
-```
-Time | Title | Note
-```
-or
-```
-Time | Speaker | Note
-```
-
-**Example Data:**
-```
-09:00 | John Doe     | Keynote - Tech Corp
-09:30 | Jane Smith   | Workshop - Innovate
-10:15 | BREAK        | Coffee Break
-```
-
-**Data Format:**
-- **Time:** `HH:MM` (24-hour, e.g., `09:00`, `14:30`) - use `:` not `.`
-- **Title/Speaker:** Text (speaker name or title)
-- **Note:** Text (additional info, company, etc.)
-- **Duration:** Auto-calculated by TimeCast Pro (NO column needed!)
+- Where: **⚙️ Settings → Data** tab → **External Data** (Google Sheets or Excel).
+- Once connected, TimeCast **checks the sheet for changes automatically every 30 seconds** —
+  there is nothing to switch on. Edit the sheet and the timeline follows.
+- Columns: **Time | Speaker | Title | Note | Duration | Section**
+  - **Time** as `HH:MM` (24-hour, e.g. `09:00`, `14:30`)
+  - **Duration** is calculated automatically from the times
+  - **Section** is optional (groups talks into sessions)
+- Start from the template (**⬇️ Download Template** in the Data tab), so the columns are in the right order.
 
 ---
 
 ## Display Options
 
-### HDMI Timer Window
+### HDMI timer (second screen)
 
-**Purpose:**
-- External display for audience/speakers
-- Large countdown timer
-- Clean, minimal design
-- No controls visible
+- **View → Toggle HDMI Timer** or **Ctrl+H**
+- Two separate windows can be used: the **Timer** (for the speaker) and the **Public Display**
+  (for the audience), each on the monitor you choose.
 
-**Enable:**
-- **View** → **Toggle HDMI Timer**
-- Or press **Ctrl+H**
+### LCD strip
 
-**Move to Display:**
-- Windows key + Shift + Left/Right arrows
-- Moves window between displays
+A small status strip on the admin screen (styled like a Stream Deck+ display). It shows, among
+other things, the vMix status (Program / Preview / Offline) and the vMix video timer. It is part
+of the screen — no extra hardware is needed. Not shown in Core Mode.
 
-**Customize:**
-- **Settings** → **HDMI Timer**
-- Font size, color, background
-- Show/hide speaker name
-- Show/hide company
+### Full screen
 
-### LCD Strip Display
-
-**Purpose:**
-- Small external display (e.g., 20x2 character LCD)
-- Shows timer and speaker
-- Physical hardware integration
-
-**Enable:**
-- **Settings** → **LCD Display**
-- ✅ Enable LCD Strip
-- Configure COM port, baud rate
-- Test connection
-
-**Note:** Requires compatible hardware. Core Mode (post-trial) does not support LCD.
-
-### Full Screen Mode
-
-**Enable:**
-- Press **F11**
-- Or **View** → **Full Screen**
-
-**Exit:**
-- Press **F11** or **Esc**
+**F11** or **View → Full Screen**.
 
 ---
 
 ## Settings & Preferences
 
-### General Settings
+**⚙️ Settings** has these tabs:
 
-**Language:**
-- English / Ελληνικά (Greek)
-- Restart required after change
-
-**Theme:**
-- Dark theme (default)
-- Light theme (future feature)
-
-**Startup:**
-- ✅ Auto-restore last session
-- ✅ Start maximized
-- ✅ Start with HDMI Timer
+| Tab | What you set there |
+|---|---|
+| **Display** | Title, logo (position and size), background colour, timer font, show the marker title on the timer; **sound** (sound, volume, play on Timer / Admin / both) |
+| **Data** | External data: Google Sheets or Excel timeline |
+| **Connection** | QR codes and links for other devices |
+| **vMix** | vMix connection, Video Timer, the CSV / Text URLs, Timer Input — see [vMix Integration](vMix-Integration) |
+| **Yeelight** | Bulbs, ON/OFF, brightness — see [Yeelight Integration](Yeelight-Integration) |
+| **Companion** | Download the Stream Deck module — see [Companion Module](Companion-Module) |
+| **License** | Activate / view your licence |
+| **Language** | English / Ελληνικά — changes apply immediately |
+| **Configuration** | Import / export the whole configuration, Recall (auto-backup), Clear All |
 
 ### Timer Settings
 
-**Warning Times:**
-- Yellow warning: **60 seconds** before the end (default)
-- Red: 0 (event end) and overtime
-- Change it in the **Warning (sec)** field on the **main admin screen**, right next to the timer duration (hours / minutes / seconds) — it is **not** inside ⚙️ Settings (e.g. `300` for a 5-minute warning), then press the **💾** button next to it — it blinks until the change is saved. Pressing Enter does not save it.
+The warning threshold and the duration are **not** in ⚙️ Settings — they are on the **main
+screen**, next to the timer:
 
-**Auto-Reset:**
-- ✅ Auto-reset after timer expires
-- ⏱️ Delay: 5 seconds (default)
-
-**Sound Alerts:**
-- ✅ Play sound at warning times
-- ✅ Play sound at timer end
-- Choose custom sound files
-
-### vMix Settings
-
-- IP Address
-- Port (default: 8088)
-- Timer Input Number
-- Tally Light behavior
-- Auto-reconnect on disconnect
-
-### Questions Settings
-
-- API Port (default: 3000)
-- Auto-timer duration (30s - 10min)
-- Auto-archive after expiry
-- Sound notifications
-
-### Google Sheets Settings
-
-- Auto-monitor interval (30-300 seconds)
-- Auto-import on startup
-- Conflict resolution (overwrite/merge)
+- **Warning (sec)** — default **60 seconds**; e.g. `300` for a 5-minute warning
+- Press the **💾** button next to it to save (it blinks until you do — Enter does not save)
+- When time is up the timer turns red and keeps counting the **overtime**; it does not reset by
+  itself.
 
 ---
 
@@ -526,163 +323,74 @@ not available.
 
 ## Advanced Features
 
-### Session Auto-Save
+### Session auto-save and Recall
 
-**How it works:**
-- Auto-saves every 30 seconds
-- Saves to: `%AppData%\sovereign-event-timer\timer-auto-save.json`
-- Restored on next launch
+- TimeCast Pro **auto-saves every 30 seconds** to
+  `%AppData%\sovereign-event-timer\timer-auto-save.json`.
+- To bring the last saved state back (for example after a crash), use **⏮️ Recall** in
+  **⚙️ Settings → Configuration**.
 
-**What is saved:**
-- Timeline events
-- Markers
-- Timer state
-- Window positions
-- vMix settings
+### Save / load the whole conference
 
-### Manual Session Save
+- **Files → Full Conference Export (JSON)** — **Ctrl+S** — saves everything to a `.json` file
+- **Files → Full Conference Import (JSON)** — **Ctrl+O** — loads it back
+- **Files → Import Timeline Only** — **Ctrl+Shift+O** — loads only the timeline
 
-**Save Session:**
-- **File** → **Save Session**
-- Or press **Ctrl+S**
-- Choose location and filename
-- Format: `.tcp` (TimeCast Pro session)
+### Export the timeline
 
-**Load Session:**
-- **File** → **Open Session**
-- Or press **Ctrl+O**
-- Select `.tcp` file
-- All data restored
-
-### Export Options
-
-**Export to Excel:**
-- **File** → **Export** → **Export to Excel**
-- Includes full event timeline
-- Visual timeline chart
-- Speaker list with times
-
-**Export to PDF:**
-- **File** → **Export** → **Export to PDF**
-- Print-ready format
-- Professional layout
-- Includes timeline visualization
+- **⚙️ Settings → Data → 📤 Export Timeline** creates an **Excel** file of the current timeline and
+  opens the folder.
+- Questions are exported to Excel / PDF from the **Q&A Admin** page.
 
 ---
 
 ## Tips & Best Practices
 
-### Before Your Event
+### Before your event
 
-✅ **Test everything 1-2 days before:**
-- Import schedule
-- Test vMix connection
-- Test HDMI Timer display
-- Verify internet connection
+- ✅ Test everything a day before: timeline, HDMI timer, vMix, the phones of a couple of colleagues
+  (QR codes), Yeelight bulbs if used.
+- ✅ Keep a backup: **Files → Full Conference Export (JSON)**.
+- ✅ Check your licence: **TimeCast™ Pro → About** (Ctrl+I).
+- ✅ Help → **System Status** shows internet, licence and relay status in one place.
 
-✅ **Create backup:**
-- Export to Excel
-- Save session file
-- Keep offline copy
+### During your event
 
-✅ **Check license:**
-- Menu → Help → About
-- Verify license is active
-- Check expiration date
+- ⚠️ Do not press **Ctrl+Q** (exits) or **Ctrl+R** (reloads) while live.
+- With Google Sheets, just edit the sheet — TimeCast picks up the changes within 30 seconds.
+- Keep the HDMI timer on its own screen, facing the speaker.
 
-### During Your Event
+### After your event
 
-✅ **Use Auto-monitor** (if Google Sheets):
-- Enable monitoring
-- 60-second interval
-- Real-time schedule updates
-
-✅ **Keep HDMI Timer visible:**
-- Separate display for speakers
-- Large, easy-to-read font
-
-✅ **Monitor questions:**
-- Enable acceptance
-- Use auto-timer feature
-- Archive after answering
-
-### After Your Event
-
-✅ **Export data:**
-- Save session file
-- Export to Excel for records
-- Archive questions
-
-✅ **Disable Auto-monitor:**
-- Stop Google Sheets monitoring
-- Saves bandwidth
+- **Files → Full Conference Export (JSON)** to keep the whole event.
+- **📤 Export Timeline** for an Excel copy of the schedule; export the questions from the Q&A Admin.
 
 ---
 
 ## Common Workflows
 
-### Workflow 1: Conference with Google Sheets
+### Conference with Google Sheets
 
-1. **Preparation:**
-   - Create Google Sheet with speaker schedule
-   - Publish to web (CSV format)
-   - Copy URL
+1. **Preparation:** build the schedule from the template (**⬇️ Download Template**) in a Google
+   Sheet; connect it in **⚙️ Settings → Data**.
+2. **During the event:** edit the sheet whenever the schedule changes — the timeline follows
+   within 30 seconds. Start each talk with **Start**, move on with **Next Event**.
+3. **After:** **Files → Full Conference Export (JSON)**.
 
-2. **Day of Event:**
-   - Open TimeCast Pro
-   - Import from Google Sheets
-   - Enable Auto-monitor (60s interval)
-   - Connect to vMix
+### Small event (manual setup)
 
-3. **During Event:**
-   - Monitor timeline
-   - Approve questions
-   - Let Auto-monitor sync changes
+1. **Preparation:** add a marker for each talk (press and hold on the timeline), then
+   **Files → Full Conference Export (JSON)**.
+2. **Day of the event:** **Files → Full Conference Import (JSON)**, open the HDMI timer (**Ctrl+H**).
+3. **During:** Start / Pause, ±minutes, Next Event.
 
-4. **After Event:**
-   - Export to Excel
-   - Save session
-   - Disable Auto-monitor
+### Live production with vMix
 
-### Workflow 2: Small Event (Manual Setup)
-
-1. **Preparation:**
-   - Create events manually on timeline
-   - Add a marker for each talk (press and hold on the timeline)
-   - Save session
-
-2. **Day of Event:**
-   - Open TimeCast Pro
-   - Load saved session
-   - Connect HDMI Timer display
-
-3. **During Event:**
-   - Play/Pause timer as needed
-   - Monitor countdown
-
-4. **After Event:**
-   - Export to PDF for records
-
-### Workflow 3: Live Stream with vMix
-
-1. **Preparation:**
-   - Setup vMix Title input
-   - Configure Data Sources
-   - Map TimeCast variables
-
-2. **Day of Event:**
-   - Connect TimeCast Pro to vMix
-   - Enable Tally Light detection
-   - Import schedule
-
-3. **During Event:**
-   - Timer syncs to vMix automatically
-   - Tally detection auto-starts timer
-   - Speaker info shown in overlay
-
-4. **After Event:**
-   - Export event data
-   - Save session for future reference
+1. **Preparation:** add the ready-made title and the CSV URL in vMix — see
+   [vMix Integration](vMix-Integration).
+2. **During:** the title in vMix follows the timer by itself (time, status, message). Start and
+   stop the timer from TimeCast or from a Stream Deck ([Companion Module](Companion-Module)).
+   Tally only shows whether the title is on air — it does not start the timer.
 
 ---
 
