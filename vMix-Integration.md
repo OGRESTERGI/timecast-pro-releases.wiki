@@ -1,7 +1,7 @@
 # 🎬 vMix Integration
 
-Show the TimeCast Pro timer inside your vMix production — as a ready-made title with colours
-and speaker messages, or as plain text.
+Show the TimeCast Pro timer inside your vMix production — as a ready-made title with several
+fields at once (time, status, event title, message to the speaker), or as the time only.
 
 ---
 
@@ -17,32 +17,39 @@ That means:
 
 There are two ways to feed the timer to vMix. Pick one:
 
-| | ⭐ Ready-made title (CSV) | Timer API URL |
+| | ⭐ Full title (CSV URL) | Time only (Text URL) |
 |---|---|---|
-| What vMix shows | Event title, time, status, speaker message | The time only |
+| What vMix shows | Several fields at once: time, status, event title, message to the speaker | The time only |
 | Time colour | White → orange → red, automatically | One fixed colour |
 | vMix on the **same** computer | ✅ | ✅ |
-| vMix on **another** computer | ❌ (it reads a local file) | ✅ (works over the network) |
-| Available from | **v12.14.13** | all versions |
+| vMix on **another** computer | ✅ (over the network) | ✅ (over the network) |
+| Available from | **v12.14.14** (v12.14.13: same computer only, via a local file) | all versions |
 
 ---
 
-## ⭐ Method 1 — Ready-made TimeCast title (recommended)
+## ⭐ Method 1 — Full title (CSV URL, recommended)
 
-*Requires TimeCast Pro **v12.14.13 or later**, with vMix on the same computer.*
+*Requires TimeCast Pro **v12.14.14 or later**. Works with vMix on this computer or on any other
+computer on the same network.*
 
-TimeCast Pro writes two things into **`Documents\TimeCast Pro\`**:
-- **`TimeCast Timer.gtzip`** — a ready-made vMix title. You never have to open the Title Designer.
-- **`vmix-display.csv`** — the live data, updated every second.
+You need two things:
+- **The data URL** — `http://<TimeCast-IP>:3000/api/vmix/display.csv`, updated every second.
+  The exact URL, with your IP, is shown in **⚙️ Settings → vMix tab → "App → vMix" →
+  "📊 Full title (CSV)"**.
+- **The ready-made title `TimeCast Timer.gtzip`** — you never have to open the Title Designer.
+  On the TimeCast computer it is in `Documents\TimeCast Pro\`. On another computer, open
+  `http://<TimeCast-IP>:3000/vmix/TimeCast%20Timer.gtzip` in a browser there to download it.
 
-The exact folder is also shown in TimeCast Pro under **Help → System Status**.
+vMix on another computer: both PCs must be on the same network, and Windows Firewall on the
+TimeCast computer must allow port **3000**.
 
-💡 **Inside the app there is an illustrated version of these steps:**
-**⚙️ Settings → vMix tab → "App → vMix" → "📖 Colored timer with message (CSV): step-by-step guide"**.
+💡 **Inside the app there is an illustrated version of these steps, with your URLs filled in:**
+**⚙️ Settings → vMix tab → "App → vMix" → "📖 Step-by-step guide with screenshots"**.
 
 ### Step 1 — Add the title to vMix
 
 **Add Input → Title → Browse** → select **`TimeCast Timer.gtzip`** → **Open → OK**.
+(vMix on another computer: browse to the file you downloaded.)
 
 ![Add Input, Title, Browse to TimeCast Timer.gtzip](images/vmix/01-add-input-title-browse.png)
 
@@ -64,14 +71,15 @@ connected yet.
 In this window:
 - **Update data every 1000 Milliseconds** — leave it at **1000**. A higher value makes vMix lag
   behind the timer.
-- The **pause button (⏸)** next to it stops vMix from reading the file. If it is pressed, the
+- The **pause button (⏸)** next to it stops vMix from reading the data. If it is pressed, the
   **time freezes** while everything else still looks fine — the most common cause of
   "the clock is stuck in vMix".
 - After Step 4 you come back here. This window does not close by itself — close it, then do Step 5.
 
-### Step 4 — Point it at the file, and tick the box
+### Step 4 — Enter the data URL, and tick the box
 
-**Browse** → select **`vmix-display.csv`** (in `Documents\TimeCast Pro\`).
+In **URL/Filename** type the data URL, e.g. `http://192.168.1.50:3000/api/vmix/display.csv`
+(use the one shown in TimeCast's vMix settings — do **not** use Browse).
 
 - ☑️ **Use first row as column names** — **required**
 - ☐ **Convert rows to columns** — leave **unticked**
@@ -99,11 +107,11 @@ Tick ☑️ **Apply to all Fields in this Title**, then **OK**.
 
 ![Data Source window with Column Auto and Apply to all Fields ticked](images/vmix/05-title-editor-data-source-auto-apply-all.png)
 
-✅ **How you know it worked:** the **Preview** box shows a real value, e.g. `ΤΕΛΟΣ ΧΡΟΝΟΥ` or
-`▶️ ΕΚΤΕΛΕΣΗ`. If Preview is empty, or shows a column name such as `Status`, go back to Step 4.
+✅ **How you know it worked:** the **Preview** box shows a real value, e.g. `🚨 TIME UP 🚨` or
+`▶️ RUNNING`. If Preview is empty, or shows a column name such as `Status`, go back to Step 4.
 
 Why one click is enough: every text field in the title has exactly the same name as a column in
-the file, so **Auto** matches them all.
+the data, so **Auto** matches them all.
 
 ### What the title shows
 
@@ -111,13 +119,14 @@ the file, so **Auto** matches them all.
 |---|---|
 | **Title** | The event title from TimeCast |
 | **Time** | Remaining time — **white** normally, **orange** below the warning threshold, **red** when time is up / overtime |
-| **Status** | `▶️ ΕΚΤΕΛΕΣΗ` (running) · `⏸️ ΠΑΥΣΗ` (paused) · `⏹️ ΕΤΟΙΜΟ` (reset, not started) · `⚠️ ΠΡΟΣΟΧΗ - ΛΙΓΟΣ ΧΡΟΝΟΣ` · `🚨 ΤΕΛΟΣ ΧΡΟΝΟΥ 🚨` |
+| **Status** | `▶️ RUNNING` · `⏸️ PAUSED` · `⏹️ READY` (reset, not started) · `⚠️ TIME RUNNING OUT` (below the warning threshold) · `🚨 TIME UP 🚨` |
 | **Message** | The message you send to the speaker (wraps onto several lines, and shrinks to fit if it is very long) |
 
-ℹ️ The status texts are currently always in Greek, whatever the app language.
+ℹ️ The status texts are always in English, whatever the app language (from v12.14.14;
+v12.14.13 wrote them in Greek).
 
 The colour change needs **no vMix API**: the title holds three time fields in the same spot
-(white, orange, red) and the file fills only one of them at a time.
+(white, orange, red) and the data fills only one of them at a time.
 
 The CSV has more columns you can use in your own titles: `TimeLong` (`00:14:33`), `Progress`
 (a text progress bar), `Percent`, `Overtime` (seconds over time).
@@ -132,11 +141,11 @@ already open does **not** change — remove the input and add it again (Steps 1-
 
 ---
 
-## 🌐 Method 2 — Timer API URL (time only, works across the network)
+## 📡 Method 2 — Time only (Text URL)
 
-Use this when vMix runs on a **different computer**, or when you only need the numbers.
+Use this when you only need the numbers, in a title of your own.
 
-1. In TimeCast Pro: **⚙️ Settings → vMix tab → "App → vMix (Timer Export)"**.
+1. In TimeCast Pro: **⚙️ Settings → vMix tab → "App → vMix" → "📡 Time only (Text)"**.
    Copy the **Timer API URL** shown there. It looks like:
    `http://192.168.1.50:3000/api/timer/text`
 2. In vMix: **Add Input → Title** → choose any title with a text field.
@@ -167,21 +176,23 @@ on the network.
 
 ### Video Timer
 
-When a video plays in vMix, TimeCast Pro can show its **remaining time** as a second timer.
-Turn it on with ✅ **Enable vMix Video Timer**.
+When a video plays in vMix, TimeCast Pro shows an **overlay** in the admin panel and on the timer
+display, with the video's **remaining time** and details — so the operator and the speaker know
+what is playing and when it ends. Turn it on with ✅ **Enable vMix Video Timer**.
 
 ### Tally (is the timer on air?)
 
-TimeCast Pro watches whether your timer input is on **Program** (live) or **Preview** in vMix and
-shows it in its status strip.
+TimeCast Pro watches whether your timer title is on **Program** (live — red) or **Preview**
+(green) in vMix and shows it in the LCD strip.
 
-To know which vMix input is "the timer", TimeCast uses the **Timer Input** list in
-*"App → vMix (Timer Export)"*:
-- **🔍 Auto-detect** (default) — picks the input whose name contains e.g. *TimeCast*. An input
-  created from `TimeCast Timer.gtzip` is detected automatically.
-- Or choose the input yourself from the list (**🔄** refreshes it).
+To know which vMix input is "the timer", TimeCast uses the **Timer Input** list at the bottom of
+*"App → vMix"*:
+- **🔍 Auto-detect** (default) — picks the input whose name contains *TimeCast* or *Timer*. An
+  input created from `TimeCast Timer.gtzip` is detected automatically.
+- With several timer titles in vMix, choose the right one from the list (**🔄** refreshes it).
 
-ℹ️ Tally is **information only** — it does not start or stop the timer.
+ℹ️ Timer Input does **not** decide which title receives the data — that is set in each title's
+Data Source inside vMix. Tally is **information only**: it does not start or stop the timer.
 
 ---
 
@@ -192,29 +203,26 @@ To know which vMix input is "the timer", TimeCast uses the **Timer Input** list 
 ![What the title looks like without Use first row as column names](images/vmix/wrong-result-without-column-names.png)
 
 **Cause:** *Use first row as column names* is not ticked (Method 1, Step 4).
-The title and the file are fine. **Data Source → Manage → Settings** → tick the box → OK.
+The title and the data are fine. **Data Source → Manage → Settings** → tick the box → OK.
 
 ### The time is frozen, but title/status/message look fine
 
 **Cause:** the **pause (⏸)** button in vMix's *Data Sources* window is pressed, so vMix stopped
-reading the file. Press it again. Also check that *Update data every* is **1000** ms.
+reading the data. Press it again. Also check that *Update data every* is **1000** ms.
 
 ### Preview is empty, or shows a column name like `Status`
 
 Go back to Method 1, Step 4 (the checkbox) and Step 5 (**Column: Auto**).
 
-### I cannot find `vmix-display.csv` or `TimeCast Timer.gtzip`
+### I cannot find `TimeCast Timer.gtzip`, or the CSV URL does not exist
 
-- They appear in `Documents\TimeCast Pro\` after TimeCast Pro has **started once**.
-- The ready-made title and the CSV require **v12.14.13 or later**. Check your version under
+- On the TimeCast computer the title appears in `Documents\TimeCast Pro\` after TimeCast Pro has
+  **started once**. On another computer, download it from
+  `http://<TimeCast-IP>:3000/vmix/TimeCast%20Timer.gtzip`.
+- The CSV URL requires **v12.14.14 or later**. Check your version under
   **TimeCast™ Pro → About** (Ctrl+I), and update with **Help → Check for Updates**.
-- **Help → System Status** shows the exact path on your computer.
 
-### vMix is on another computer and cannot open the file
-
-The CSV is a file on the TimeCast computer. Use **Method 2 (Timer API URL)** instead.
-
-### The Timer API URL does not work from the vMix computer
+### A URL (CSV or Timer API) does not work from the vMix computer
 
 - Open the URL in a browser on the vMix computer. If it does not load, it is a network issue,
   not a vMix issue.
