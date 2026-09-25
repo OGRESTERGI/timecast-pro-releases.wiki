@@ -10,16 +10,15 @@ The **TimeCast Pro Companion Module** allows you to control TimeCast Pro using:
 - 🎚️ **Elgato Stream Deck** - Physical button controller
 - 🖥️ **Bitfocus Companion** - Control software for production
 - 📱 **Companion Web Interface** - Browser-based control
-- 🎛️ **Any MIDI/OSC Controller** - Custom hardware
 
 ### Key Features
 
-✅ **Playback Control** - Play, Pause, Stop, Reset timer
-✅ **Event Navigation** - Next/Previous event
-✅ **Questions Management** - Approve/Deny questions
-✅ **Status Monitoring** - Timer values, event info
-✅ **Visual Feedback** - Button colors change with state
-✅ **Custom Triggers** - Automate complex workflows
+✅ **Timer control** - Start, Pause, Reset, ±1/5/10 minutes, Next Event
+✅ **Messages** - Load one of 6 saved messages and show/hide it
+✅ **Questions & Quiz** - Open/close acceptance
+✅ **Status on the buttons** - time, markers, messages, speaker photos
+✅ **Visual feedback** - button colours change with the timer state
+✅ **Ready-made presets** - drag and drop onto the Stream Deck
 
 ---
 
@@ -65,7 +64,7 @@ Pro version ships with the matching module.
 **In Companion:**
 1. **Connections** tab → Click **TimeCast Pro** connection
 2. **Configure:**
-   - **IP Address:** `127.0.0.1` (same computer)
+   - **TimeCast Pro Host:** `127.0.0.1` (same computer) or the TimeCast computer's IP
    - **Port:** `3000` (default)
    - Click **"Save"**
 
@@ -80,560 +79,134 @@ Pro version ships with the matching module.
 
 ---
 
-## 🎮 Available Actions
+## 🎮 Actions
 
-### Playback Controls
+Everything below comes from the module itself (Companion → Buttons → add action → TimeCast Pro).
 
-**▶️ Play Timer**
-- Starts countdown timer
-- Same as clicking Play in TimeCast Pro
+### Timer
 
-**⏸️ Pause Timer**
-- Pauses timer at current time
-- Press again to resume
+| Action | What it does |
+|---|---|
+| **Start Timer** | Starts the countdown |
+| **Pause Timer** | Pauses the countdown |
+| **Toggle Play/Pause** | One button for start and pause |
+| **Reset Timer** | **Stops** the timer and puts it back to the full time of the current marker |
+| **Add 1 / 5 / 10 Minutes** | Adds time |
+| **Remove 1 / 5 / 10 Minutes** | Takes time away |
+| **Next Event (Jump to Next Marker)** | Moves to the next marker of the timeline |
 
-**⏹️ Stop Timer**
-- Stops timer
-- Resets to event start time
+ℹ️ There is **no "Stop"** and **no "Previous Event"** action.
 
-**🔄 Reset Timer**
-- Resets timer to current event start
-- Doesn't stop if running
+### Messages to the speaker
 
-**⏩ Next Event**
-- Jumps to next event on timeline
-- Timer resets to new event
+| Action | What it does |
+|---|---|
+| **Load Saved Message 1 … 6** | Loads one of the 6 saved messages |
+| **Toggle Message** | Shows / hides the loaded message on the timer screen |
 
-**⏪ Previous Event**
-- Jumps to previous event
-- Timer resets to previous event
+### Markers, display and alerts
 
----
+| Action | What it does |
+|---|---|
+| **Flash Screen** | Flashes the timer screen — and the Yeelight bulbs, if used (3 times, brightness only) |
+| **HDMI Toggle** | Opens / closes the HDMI timer on the second screen |
 
-### Questions Actions
+### Questions and quiz
 
-**✅ Approve Question**
-- Approves first pending question
-- Moves to approved queue
-- Starts auto-timer (if enabled)
+| Action | What it does |
+|---|---|
+| **Toggle Questions Acceptance** | Opens / closes the audience questions |
+| **Toggle Quiz Acceptance** | Opens / closes quiz voting |
 
-**❌ Deny Question**
-- Denies first pending question
-- Removes from queue
-
-**📋 Approve Specific Question**
-- Specify question ID or index
-- Example: Approve question #3
-
-**🔄 Toggle Acceptance**
-- Toggles "Accept Questions" on/off
-- Same as clicking toggle in TimeCast Pro
+ℹ️ Individual questions are approved or denied in the TimeCast Pro questions screen — there are
+no per-question actions in Companion.
 
 ---
 
-### Display Actions
+## 📊 Feedbacks
 
-**🖥️ Toggle HDMI Timer**
-- Shows/hides HDMI Timer window
-- Same as Ctrl+H in TimeCast Pro
+Feedbacks change a button's look depending on the state of TimeCast Pro.
 
-**📺 Toggle LCD Display**
-- Enables/disables LCD strip display
+| Group | Feedbacks |
+|---|---|
+| **Timer** | Timer Running · Timer Paused (Not Running) · Timer in Warning Period (Orange) · Timer in Overtime (Negative) |
+| **Connection** | TimeCast Connected (Online) |
+| **Messages** | Message 1…6 Loaded (Preview) · Message 1…6 On Air (Program) · Message Visible (On Air) |
+| **Markers** | Marker 1…6 Armed (Yellow – Next Event) · Any Marker Armed · Marker Locked (Green – Start pressed) |
+| **Reset / Start button state** | Reset is SET ACTIVE · Reset is SET ACTIVE (grayed) · Reset Disabled · Reset is GO TO ACTIVE · Pause Disabled · Start Disabled · Start Button Waiting (pulse after SET ACTIVE) |
+| **Locks** | Time Plus / Time Minus Disabled (Quiz Active) · Question on Screen (controls locked) · Restart Grayed (question/quiz in auto mode) |
+| **Questions** | Questions Accepted (Green) · Questions Denied (Red) · Questions Request Notification (Yellow) · Questions Denial Pending (Orange) |
+| **Quiz** | Quiz Accepted (Green) · Quiz Denied (Red) · Quiz Request Notification (Yellow) · Quiz Denial Pending (Orange) |
+| **Speaker photos** | Armed Speaker Photo · Active Speaker Photo (the speaker's photo on the button) |
 
-**🌓 Toggle Clock Mode**
-- Switches between countdown and clock mode
-
----
-
-## 📊 Available Feedbacks
-
-**Feedbacks** change button appearance based on TimeCast Pro state:
-
-### Timer State Feedback
-
-**Timer Running:**
-- Button turns **green** when timer is running
-- Button turns **red** when timer is stopped
-
-**Timer Warning:**
-- Button turns **yellow** at the warning threshold (default: last **1 minute** — set in the **Warning (sec)** field)
-- Button turns **red** when timer expired
-
-### Event Feedback
-
-**Current Event:**
-- Shows event name on button
-- Updates when event changes
-
-**Events Remaining:**
-- Shows count of remaining events
-- Example: "3 events left"
-
-### Questions Feedback
-
-**Pending Questions:**
-- Shows count of pending questions
-- Button turns **blue** when questions waiting
-- Example: "5 questions"
-
-**Questions Accepted:**
-- Button shows **green PNG icon** when accepting questions
-- Button shows **red PNG icon** when not accepting
-- Button shows **yellow "Request!" icon** when someone tries to submit while closed (3-second flash)
-
-### Quiz Feedback
-
-**Quizzes Accepted:**
-- Button shows **green PNG icon** when quiz voting is open
-- Button shows **red PNG icon** when voting is closed
-- Button shows **yellow "Request!" icon** when someone tries to vote while closed (3-second flash)
-
-### Timer Mode Feedbacks (v8.7.0+)
-
-**Reset Button Mode:**
-- `reset_is_reset` — Normal reset mode (blue)
-- `reset_is_set_active` — Armed marker can be set as active (green)
-- `reset_is_set_active_disabled` — SET ACTIVE locked while timer is running (gray)
-
-**Start/Pause Button:**
-- `start_pause_disabled` — Button disabled when viewing a different marker than the active one
+The "Request!" notification appears when someone in the audience tries to send a question or a
+vote while acceptance is closed.
 
 ---
 
-## 📈 Available Variables
+## 📈 Variables
 
-**Variables** display real-time data from TimeCast Pro:
+Use them in button text as `$(timecast:variable_name)` — `timecast` is the connection's label;
+if you renamed the connection, use your label instead.
 
-### Timer Variables
+| Group | Variables |
+|---|---|
+| **Timer** | `timer_hours` · `timer_minutes` · `timer_seconds` · `timer_status` · `timer_bg_color` |
+| **Connection** | `connected` · `connection_icon` |
+| **Messages** | `saved_message_1` … `saved_message_6` · `current_message` · `message_visible` |
+| **Markers** | `event_marker_1` … `event_marker_6` (titles) · `marker_1_display` … `marker_6_display` |
+| **Armed / active marker** | `armed_marker_title` · `armed_marker_time` · `active_marker_title` · `active_marker_time` · `marker_armed` · `marker_locked` · `armed_different` |
+| **Button state** | `reset_button_mode` (reset / set_active / set_active_disabled / go_to_active) · `start_pause_enabled` · `question_display_active` |
+| **Questions** | `questions_total` · `questions_answered` · `questions_remaining` · `questions_acceptance_status` · `questions_denial_pending` |
+| **Quiz** | `quiz_total` · `quiz_pending` · `quiz_completed` · `quiz_remaining` · `quiz_acceptance_status` · `quiz_denial_pending` · `quiz_is_active` |
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `$(timecast:timer)` | Current timer value | `00:25:30` |
-| `$(timecast:timer_seconds)` | Timer in seconds | `1530` |
-| `$(timecast:timer_running)` | Is timer running? | `true` / `false` |
-| `$(timecast:timer_color)` | Current timer color | `green` / `yellow` / `red` |
-
-### Event Variables
-
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `$(timecast:current_speaker)` | Current speaker name | `John Doe` |
-| `$(timecast:current_title)` | Current event title | `Keynote Presentation` |
-| `$(timecast:current_company)` | Current company | `Tech Corp` |
-| `$(timecast:next_speaker)` | Next speaker name | `Jane Smith` |
-| `$(timecast:events_remaining)` | Events left | `3` |
-
-### Questions Variables
-
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `$(timecast:questions_pending)` | Pending questions count | `5` |
-| `$(timecast:questions_approved)` | Approved questions count | `2` |
-| `$(timecast:questions_total)` | Total questions | `7` |
-| `$(timecast:questions_accepting)` | Accepting questions? | `yes` / `no` |
+Example — a button showing the remaining time:
+`$(timecast:timer_minutes):$(timecast:timer_seconds)`
 
 ---
 
-## 🎨 Example Button Configurations
+## 🎨 Ready-made presets
 
-### Example 1: Play/Pause Button
+The quickest way to build a page: **Companion → Buttons → Presets → TimeCast Pro**, then drag a
+preset onto a button. It comes with icon, colours and feedbacks already set.
 
-**Button Setup:**
-1. **Action:** TimeCast Pro → Play/Pause Timer
-2. **Feedback:**
-   - Timer Running → Green background
-   - Timer Stopped → Red background
-3. **Text:** `▶️ PLAY\nPAUSE ⏸️`
-
-**Behavior:**
-- Shows green when timer running
-- Shows red when timer stopped
-- Toggles between play/pause
+Presets include: Toggle Start/Pause · Pause Timer · Reset Timer · Full Timer (HH:MM:SS) · Timer
+Hours / Minutes / Seconds · Add / Remove 1, 5, 10 Minutes · Load Message 1–6 · Toggle Message
+Visibility · Flash Screen · HDMI Toggle · Marker 1–6 titles (display) · Armed Marker · Active Marker ·
+Armed / Active Speaker Photo · TimeCast Connection Status · Total Questions · Got Answer · Total
+Remain · Toggle Questions Acceptance · Toggle Quiz Acceptance · Total Quizzes · Quizzes Remaining ·
+Next Event.
 
 ---
 
-### Example 2: Timer Display Button
+## 🌐 Companion on another computer
 
-**Button Setup:**
-1. **Text:** `⏱️\n$(timecast:timer)`
-2. **Feedback:**
-   - Normal → Green background
-   - Warning threshold reached (default: last minute) → Yellow background
-   - Expired → Red background
-
-**Behavior:**
-- Displays current timer value
-- Changes color based on time remaining
-- No action (display only)
-
----
-
-### Example 3: Current Speaker Button
-
-**Button Setup:**
-1. **Text:**
-   ```
-   👤 $(timecast:current_speaker)
-   🏢 $(timecast:current_company)
-   ```
-2. **Style:** Blue background
-3. **Action:** None (display only)
-
-**Behavior:**
-- Shows current speaker and company
-- Updates automatically when event changes
-
----
-
-### Example 4: Next Event Button
-
-**Button Setup:**
-1. **Action:** TimeCast Pro → Next Event
-2. **Text:**
-   ```
-   ⏩ NEXT
-   $(timecast:next_speaker)
-   ```
-3. **Style:** Purple background
-
-**Behavior:**
-- Shows next speaker name
-- Click to jump to next event
-
----
-
-### Example 5: Questions Counter Button
-
-**Button Setup:**
-1. **Text:** `❓ Questions\n$(timecast:questions_pending)`
-2. **Feedback:**
-   - 0 questions → Gray background
-   - 1+ questions → Blue background
-3. **Action:** None (display only)
-
-**Behavior:**
-- Shows pending questions count
-- Turns blue when questions waiting
-- Visual reminder for moderator
-
----
-
-### Example 6: Approve Question Button
-
-**Button Setup:**
-1. **Action:** TimeCast Pro → Approve First Question
-2. **Text:** `✅\nAPPROVE`
-3. **Feedback:**
-   - Questions pending → Green (enabled)
-   - No questions → Gray (disabled)
-
-**Behavior:**
-- Approves first pending question
-- Grayed out when no questions
-- Provides visual feedback
-
----
-
-## 🎛️ Stream Deck Page Layout Example
-
-### Page 1: Main Controls
-
-```
-┌────┬────┬────┬────┬────┬────┐
-│ ⏱️ │ 👤 │ 📊 │▶️ │⏸️ │⏹️ │
-│TIME│SPK │EVTS│PLAY│PAUS│STOP│
-├────┼────┼────┼────┼────┼────┤
-│ 🔄 │⏩ │⏪ │🖥️ │❓ │✅ │
-│RSET│NEXT│PREV│HDMI│ Q's│APPR│
-└────┴────┴────┴────┴────┴────┘
-```
-
-**Row 1:**
-- Timer display
-- Current speaker
-- Events remaining
-- Play/Pause/Stop controls
-
-**Row 2:**
-- Reset timer
-- Next/Previous event
-- Toggle HDMI Timer
-- Questions count
-- Approve question
-
----
-
-## 🔧 Advanced Configuration
-
-### Custom Presets
-
-**TimeCast Pro module includes presets:**
-
-1. **Companion** → **Buttons** tab
-2. Click empty button slot
-3. **Presets** panel → **TimeCast Pro**
-4. Drag preset to button
-
-**Available Presets:**
-- ▶️ Play/Pause (with feedback)
-- ⏹️ Stop Timer
-- ⏩ Next Event
-- ⏪ Previous Event
-- ⏱️ Timer Display
-- 👤 Current Speaker
-- ❓ Questions Counter
-- ✅ Approve Question
-
----
-
-### Triggers (Automation)
-
-**Example: Auto-start timer when event changes**
-
-**Setup:**
-1. **Triggers** tab → **Add Trigger**
-2. **Condition:**
-   - When: `$(timecast:current_speaker)` changes
-3. **Action:**
-   - TimeCast Pro → Play Timer
-
-**Result:**
-- Timer automatically starts when switching events
-
----
-
-**Example: Alert when timer expires**
-
-**Setup:**
-1. **Triggers** tab → **Add Trigger**
-2. **Condition:**
-   - When: `$(timecast:timer_seconds)` = `0`
-3. **Actions:**
-   - Play sound alert
-   - Flash Stream Deck button red
-   - Send OSC message to other system
-
-**Result:**
-- Automated alert when time's up
-
----
-
-### Multiple TimeCast Pro Instances
-
-**Control multiple rooms/timers:**
-
-**Setup:**
-1. **Connections** → Add multiple TimeCast Pro connections
-2. **Name them:**
-   - "TimeCast Room A" (port 3000)
-   - "TimeCast Room B" (port 3001)
-3. **Create separate pages:**
-   - Page 1: Room A controls
-   - Page 2: Room B controls
-
----
-
-## 🌐 Network Configuration
-
-### Same Computer Setup
-
-**TimeCast Pro and Companion on same PC:**
-
-**Config:**
-- IP: `127.0.0.1` or `localhost`
-- Port: `3000`
-
-**No special configuration needed.**
-
----
-
-### Different Computers Setup
-
-**TimeCast Pro on Computer A, Companion on Computer B:**
-
-**TimeCast Pro (Computer A):**
-1. Note your local IP:
-   - Windows: `ipconfig` → IPv4: `192.168.1.100`
-
-**Companion (Computer B):**
-1. **Connections** → TimeCast Pro
-2. **IP Address:** `192.168.1.100` (Computer A's IP)
-3. **Port:** `3000`
-4. **Save**
-
-**Firewall:**
-- Allow TimeCast Pro through Windows Firewall on Computer A
-- Allow port 3000 inbound
+In the connection settings, set **TimeCast Pro Host** to the IP of the TimeCast computer (for
+example `192.168.1.50`) and **Port** to `3000`. Both computers must be on the same network, and
+Windows Firewall on the TimeCast computer must allow port **3000**.
 
 ---
 
 ## ❌ Troubleshooting
 
-### Connection Failed
+### Connection shows red / Offline
 
-**Problem:** Companion shows red "Connection Failed"
+- TimeCast Pro must be running.
+- Check **Host** and **Port** in the connection settings (`127.0.0.1` / `3000` on the same computer).
+- On another computer: same network, and port 3000 allowed in Windows Firewall on the TimeCast PC.
+  Test it by opening `http://<TimeCast-IP>:3000` in a browser on the Companion computer.
 
-**Causes:**
-- TimeCast Pro not running
-- Wrong IP address
-- Firewall blocking port
+### Buttons or variables do not update, or an action is missing
 
-**Solutions:**
-1. **Check TimeCast Pro:**
-   - Verify app is running
-   - Check API is enabled (Settings → Questions → Enable API)
-
-2. **Verify IP/Port:**
-   - Same computer: `127.0.0.1` port `3000`
-   - Different computer: Check actual IP with `ipconfig`
-
-3. **Test connection:**
-   - Open browser
-   - Visit: `http://127.0.0.1:3000`
-   - Should show TimeCast Pro API page
-
-4. **Firewall:**
-   - Windows Firewall → Allow TimeCast Pro
-   - Allow port 3000 inbound
-
----
-
-### Actions Not Working
-
-**Problem:** Button press doesn't control TimeCast Pro
-
-**Causes:**
-- Connection lost
-- Outdated module version
-- API disabled
-
-**Solutions:**
-1. **Check connection status:**
-   - Companion → Connections → Should be green
-
-2. **Update module:**
-   - Connections → TimeCast Pro → Check for updates
-   - Rebuild module if needed
-
-3. **Restart both apps:**
-   - Close Companion
-   - Close TimeCast Pro
-   - Reopen TimeCast Pro first
-   - Reopen Companion
-
----
-
-### Variables Not Updating
-
-**Problem:** `$(timecast:timer)` shows old value
-
-**Causes:**
-- Connection issue
-- The installed module is older than your TimeCast Pro
-
-**Solutions:**
-1. **Reconnect:**
-   - Companion → Connections → TimeCast Pro
-   - Click "Reconnect"
-
-2. **Reinstall the module that matches your TimeCast Pro:**
-   - TimeCast Pro → **⚙️ Settings → Companion** → **Download Module**
-   - Companion → **Modules** tab → **Install from file** → select the new `.tgz`
-   - Restart Companion
-
----
-
-## 📋 Module Version History
-
-ℹ️ The module ships with TimeCast Pro. The exact version you have is shown in
-**⚙️ Settings → Companion**, next to the Download Module button.
-
-### v1.3.45
-- ✅ PNG icon feedbacks for Questions/Quizzes (Accepted/Denied/Request!)
-- ✅ Quiz mode feedbacks (`quizzes_accepted`, `quizzes_denied`, `quiz_notification`)
-- ✅ Timer mode feedbacks (`reset_is_set_active`, `reset_is_disabled`, `start_pause_disabled`)
-- ✅ New variables: `reset_button_mode`, `start_pause_enabled`
-- ✅ Warning/End colors for quiz and questions timers (not just conference timer)
-- ✅ Armed marker title shows speaker name via `armed_marker_title` variable
-
-### v1.3.0
-- ✅ Added questions management actions
-- ✅ Added auto-timer variables
-- ✅ Improved connection stability
-- ✅ Added custom presets
-
-### v1.2.0
-- ✅ Added event navigation (Next/Previous)
-- ✅ Added HDMI Timer toggle
-- ✅ Added timer color feedback
-
-### v1.1.0
-- ✅ Initial release
-- ✅ Basic playback controls
-- ✅ Timer variables
-- ✅ Connection management
-
----
-
-## 🎓 Best Practices
-
-### Button Organization
-
-✅ **Group related controls:**
-- Playback controls together (Play/Pause/Stop)
-- Event navigation together (Next/Previous)
-- Questions management together (Approve/Deny)
-
-✅ **Use consistent colors:**
-- Green: Positive actions (Play, Approve)
-- Red: Negative actions (Stop, Deny)
-- Blue: Information (Display variables)
-- Purple: Navigation (Next/Previous)
-
-✅ **Add visual feedback:**
-- Use feedbacks to show state
-- Button changes color = immediate confirmation
-
-### Performance Tips
-
-✅ **Limit variable polling:**
-- Don't use 100+ variable buttons
-- Impacts Companion performance
-- Use variables only where needed
-
-✅ **Use triggers wisely:**
-- Too many triggers = slow system
-- Combine conditions when possible
-
-### Multi-Room Setup
-
-✅ **Separate pages per room:**
-- Page 1: Room A
-- Page 2: Room B
-- Page 3: Master control (both rooms)
-
-✅ **Clear naming:**
-- "Room A: Play Timer"
-- "Room B: Next Event"
-- Avoids confusion
+The installed module is probably older than your TimeCast Pro:
+1. TimeCast Pro → **⚙️ Settings → Companion** → **Download Module**
+2. Companion → **Modules** tab → **Install from file** → select the new `.tgz`
+3. Restart Companion
 
 ---
 
 ## 📞 Support
 
-**Companion Module Issues?**
-
-📧 **Email:** support@timecast.eu
-📖 **Companion Docs:** [Bitfocus Documentation](https://bitfocus.io/companion/docs)
-🐛 **Report Bug:** [GitHub Issues](https://github.com/OGRESTERGI/timecast-pro-releases/issues)
-
-**Include in support request:**
-- TimeCast Pro version
-- Companion version
-- Module version
-- Connection error messages
-- Screenshots
-
----
-
-**Next:** [Yeelight Integration →](Yeelight-Integration)
+- **[Troubleshooting Guide](Troubleshooting)**
+- **[FAQ](FAQ)**
+- **Email:** support@timecast.eu

@@ -196,10 +196,10 @@ Common issues and solutions for TimeCast Pro.
 2. **Check markers**:
    - Timeline shows all markers
    - Timer counts to **next marker**
-   - Remove unwanted markers (right-click → Delete)
+   - Remove unwanted markers (double-click the marker → 🗑️ Delete)
 
 3. **Disable Clock Mode** (if enabled):
-   - Menu → **View** → Uncheck **"Clock Mode"**
+   - Untick **"Clock Display"** on the main screen
    - Returns to countdown timer mode
 
 ---

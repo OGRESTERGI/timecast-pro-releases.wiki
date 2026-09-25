@@ -111,38 +111,38 @@ Complete guide to using TimeCast Pro features.
 
 ## Timer Controls
 
-### Playback Buttons
+### Buttons on the main screen
 
-**▶️ Play:**
-- Starts countdown timer
-- Timer counts to next marker
-- Keyboard: **Space** or **Ctrl+Space**
+| Button | What it does |
+|---|---|
+| **▶️ / ⏸️ Start / Pause** | One button: starts the countdown, press again to pause, again to continue |
+| **🔄 Reset** | **Stops** the timer and puts it back to the full time of the current marker |
+| **−10 / −5 / −1** and **+1 / +5 / +10** | Take away or add minutes, also while the timer runs |
+| **⏭️ Next Event** | Moves to the next marker of the timeline |
+| **⚡ Flash Alert** | Flashes the timer screen (and the Yeelight bulbs, if used) to get the speaker's attention |
 
-**⏸️ Pause:**
-- Pauses timer at current time
-- Resume with Play button
-- Keyboard: **Space** or **Ctrl+Space**
+⚠️ There are **no keyboard shortcuts** for these buttons (see [Keyboard Shortcuts](#keyboard-shortcuts)).
+Reset **stops** a running timer — it is not a "restart while running".
 
-**⏹️ Stop:**
-- Stops timer
-- Resets to event start time
-- Keyboard: **Ctrl+S**
+### When you are looking at a different marker
 
-**🔄 Reset:**
-- Resets timer to selected event start
-- Doesn't stop timer if running
+If you select another marker on the timeline while one is active, the Reset button changes role:
+- **Set as active event** — makes the selected marker the active one. Available only when the
+  timer is **stopped** (Pause or Reset first); while it runs the button is greyed out.
+- **Go to the running marker** — brings the view back to the marker that is running.
 
-### Timer Modes
+Start / Pause is also greyed out while you look at a different marker, so the wrong speaker's
+time cannot be started by mistake.
 
-**Countdown Mode (Default):**
-- Counts down from start time
-- Shows time remaining
-- Example: 00:30:00 → 00:29:59 → ...
+### Countdown and overtime
 
-**Clock Mode:**
-- Shows real-time clock
-- Syncs with system time
-- Toggle: **View** → **Clock Mode**
+- The timer counts down the **duration of the active marker** (e.g. 30:00 → 29:59 → …).
+- At the warning threshold (**Warning (sec)**, default 60 s) it changes to the warning colour.
+- At 0:00 it turns red and keeps counting the **overtime**.
+
+### Clock Display
+
+Tick **Clock Display** on the main screen to show the current time of day instead of the countdown.
 
 ---
 
@@ -309,13 +309,10 @@ Details: [Timeline & Events](#timeline--events).
 - TimeCast Pro responds to input status
 - Automatic sync when input goes live
 
-**Enable Tally:**
-1. **Settings** → **vMix** → **Tally Light**
-2. ✅ Check **"Enable Tally Detection"**
-3. Select behavior:
-   - **Auto-start timer** when input goes to Program
-   - **Pause timer** when input goes to Preview
-   - **Stop timer** when input goes offline
+**Tally (information only):**
+- TimeCast shows in the LCD strip whether the timer title is on **Program** (red) or **Preview** (green)
+- It does **not** start, pause or stop the timer
+- Details: [vMix Integration](vMix-Integration)
 
 ---
 
@@ -473,48 +470,57 @@ Time | Speaker | Note
 
 ## Keyboard Shortcuts
 
-### Playback Control
+These are the shortcuts of the TimeCast Pro menus (the same key combinations are shown next to
+each menu item).
+
+⚠️ **There are no keyboard shortcuts for Play / Pause / Reset of the timer** — use the buttons on
+the main screen, or a Stream Deck via the [Companion Module](Companion-Module).
+
+### TimeCast™ Pro menu
 
 | Shortcut | Action |
 |----------|--------|
-| **Space** | Play/Pause timer |
-| **Ctrl+Space** | Play/Pause timer (alternative) |
-| **Ctrl+S** | Stop timer |
-| **Ctrl+R** | Reset timer |
+| **Ctrl+I** | About TimeCast™ Pro |
+| **Ctrl+Q** | **Exit** — closes the application |
 
-### View Control
+### Files menu
 
 | Shortcut | Action |
 |----------|--------|
-| **F11** | Toggle full screen |
-| **Ctrl+H** | Toggle HDMI Timer window |
-| **Ctrl+Up** | Move window up (multi-monitor) |
-| **Ctrl+Down** | Move window down (multi-monitor) |
+| **Ctrl+O** | Full Conference Import (JSON) |
+| **Ctrl+S** | Full Conference Export (JSON) |
+| **Ctrl+Shift+O** | Import Timeline Only |
+| **Ctrl+Shift+Delete** | Clear All (asks for confirmation) |
 
-### File Operations
-
-| Shortcut | Action |
-|----------|--------|
-| **Ctrl+O** | Open session file |
-| **Ctrl+S** | Save session |
-| **Ctrl+Shift+O** | Import from Google Sheets |
-| **Ctrl+E** | Export to Excel |
-
-### Window Management
+### View menu
 
 | Shortcut | Action |
 |----------|--------|
-| **F12** | Open Developer Tools (password protected) |
-| **Esc** | Close current dialog |
-| **Ctrl+W** | Close current window |
+| **F11** | Full screen |
+| **Ctrl+Up** | Maximize the window |
+| **Ctrl+Down** | Minimize the window |
+| **Ctrl+H** | Toggle the HDMI Timer (second screen) |
+| **Ctrl+T** | Always on Top |
+| **Ctrl+R** | **Reload** the admin page |
 
-### Questions Panel
+### Help menu
 
 | Shortcut | Action |
 |----------|--------|
-| **Ctrl+Q** | Toggle Questions panel |
-| **Ctrl+A** | Approve selected question |
-| **Ctrl+D** | Deny selected question |
+| **Ctrl+P** | Data Protection (GDPR) |
+
+### Other
+
+| Shortcut | Action |
+|----------|--------|
+| **Esc** | Close the open dialog |
+| **F12** | Developer tools — password protected, for support use only |
+
+⚠️ **Careful during a live event:** **Ctrl+Q** exits the application and **Ctrl+R** reloads the
+page. Neither of them controls the timer.
+
+ℹ️ In Core Mode (after the trial, without a licence) the import/export shortcuts and Reload are
+not available.
 
 ---
 

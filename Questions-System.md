@@ -159,11 +159,6 @@ Please check your connection and try again.
 3. Auto-timer starts (if enabled)
 4. Question highlighted in green
 
-**Method 2: Keyboard Shortcut**
-1. Select question (click on it)
-2. Press **Ctrl+A**
-3. Question approved
-
 **What Happens:**
 - Question moved to approved queue
 - Timer starts (configurable duration)
@@ -176,11 +171,6 @@ Please check your connection and try again.
 1. Click **❌ Deny** next to question
 2. Question removed from queue
 3. Confirmation dialog (optional)
-
-**Method 2: Keyboard Shortcut**
-1. Select question
-2. Press **Ctrl+D**
-3. Question denied
 
 **What Happens:**
 - Question removed from panel
