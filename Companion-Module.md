@@ -34,26 +34,31 @@ The **TimeCast Pro Companion Module** allows you to control TimeCast Pro using:
 
 **Supported Version:**
 - Companion v3.0 or newer required
-- TimeCast Pro module: v1.3.45 (latest)
+- TimeCast Pro module: the version that comes with your TimeCast Pro — shown next to the
+  **Download Module** button (for example `timecast-pro-companion-1.3.103.tgz`)
 
-### Step 2: Download TimeCast Pro Module
+### Step 2: Download and install the TimeCast Pro module
 
-**Method 1: Auto-Download (Recommended)**
-1. Open Companion app
-2. Click **"Connections"** tab
-3. Click **"Add Connection"**
-4. Search: **"TimeCast Pro"**
-5. Click **"Add"**
-6. Module downloads automatically
+⚠️ The TimeCast Pro module is **not** in Bitfocus Companion's built-in module list — searching
+for "TimeCast Pro" inside Companion will not find it. It is downloaded **from TimeCast Pro itself**.
 
-**Method 2: Manual Download**
-1. Visit: [TimeCast Pro Releases](https://github.com/OGRESTERGI/timecast-pro-releases/releases)
-2. Download: `timecast-pro-companion-module-v1.3.0.zip`
-3. Extract to Companion modules folder:
-   ```
-   C:\ProgramData\Bitfocus\Companion\module-local-dev\
-   ```
-4. Restart Companion
+**Download (in TimeCast Pro):**
+1. **⚙️ Settings → Companion** tab
+2. Click **Download Module** — you get a `.tgz` file (e.g. `timecast-pro-companion-1.3.103.tgz`)
+3. The **Installation Guide** button next to it shows the same steps inside the app
+
+**Companion on another computer?** Open this address in a browser on that computer to download
+the module there: `http://<TimeCast-IP>:3000/api/companion/download-module`
+
+**Install (in Companion):**
+1. Open **Bitfocus Companion**
+2. Go to the **Modules** tab → **Install from file**
+3. Select the `.tgz` file
+4. The module installs automatically
+5. Add buttons from **TimeCast Pro**
+
+💡 When you update TimeCast Pro, download the module again from the same place — each TimeCast
+Pro version ships with the matching module.
 
 ### Step 3: Configure Connection
 
@@ -524,24 +529,26 @@ The **TimeCast Pro Companion Module** allows you to control TimeCast Pro using:
 
 **Causes:**
 - Connection issue
-- Module needs rebuild
+- The installed module is older than your TimeCast Pro
 
 **Solutions:**
 1. **Reconnect:**
    - Companion → Connections → TimeCast Pro
    - Click "Reconnect"
 
-2. **Rebuild module:**
-   - Close Companion
-   - Navigate to: `C:\ProgramData\Bitfocus\Companion\module-local-dev\timecast-pro-1.3.0\`
-   - Run: `npm run build`
-   - Reopen Companion
+2. **Reinstall the module that matches your TimeCast Pro:**
+   - TimeCast Pro → **⚙️ Settings → Companion** → **Download Module**
+   - Companion → **Modules** tab → **Install from file** → select the new `.tgz`
+   - Restart Companion
 
 ---
 
 ## 📋 Module Version History
 
-### v1.3.45 (Latest)
+ℹ️ The module ships with TimeCast Pro. The exact version you have is shown in
+**⚙️ Settings → Companion**, next to the Download Module button.
+
+### v1.3.45
 - ✅ PNG icon feedbacks for Questions/Quizzes (Accepted/Denied/Request!)
 - ✅ Quiz mode feedbacks (`quizzes_accepted`, `quizzes_denied`, `quiz_notification`)
 - ✅ Timer mode feedbacks (`reset_is_set_active`, `reset_is_disabled`, `start_pause_disabled`)
