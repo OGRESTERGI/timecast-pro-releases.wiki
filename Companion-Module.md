@@ -51,7 +51,7 @@ the module there: `http://<TimeCast-IP>:3000/api/companion/download-module`
 
 **Install (in Companion):**
 1. Open **Bitfocus Companion**
-2. Go to the **Modules** tab → **Install from file**
+2. Go to the **Modules** tab → **Import module package** (the yellow button — not "Import offline module bundle", which is for Bitfocus' own module bundles)
 3. Select the `.tgz` file
 4. The module installs automatically
 5. Add buttons from **TimeCast Pro**
@@ -200,7 +200,7 @@ Windows Firewall on the TimeCast computer must allow port **3000**.
 
 The installed module is probably older than your TimeCast Pro:
 1. TimeCast Pro → **⚙️ Settings → Companion** → **Download Module**
-2. Companion → **Modules** tab → **Install from file** → select the new `.tgz`
+2. Companion → **Modules** tab → **Import module package** → select the new `.tgz`
 3. Restart Companion
 
 ---
