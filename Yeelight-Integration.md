@@ -21,8 +21,9 @@ The colours follow the timer automatically:
 - The colours are fixed; they cannot be changed from the app.
 - The bulbs change only when the timer **state** changes, not every second.
 
-**Flash:** pressing **Flash Alert** in TimeCast Pro also makes the selected bulbs flash
-**3 times** (between your brightness and almost off), then they return to their colour.
+**Flash:** the **Flash** button in TimeCast Pro — or the **Flash** button of the Companion module —
+also makes the selected bulbs flash **3 times**. Only the brightness changes (between your
+brightness and almost off); the colour stays the same.
 
 ---
 
