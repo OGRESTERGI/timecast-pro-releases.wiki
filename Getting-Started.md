@@ -100,7 +100,7 @@ See **[License Activation](License-Activation)** for detailed guide.
 **Timer Display:**
 - Large digital countdown
 - Color-coded based on time remaining
-- Automatically changes at marker points
+- Changes colour at the warning threshold (**Warning (sec)**, default 60 s) and when time is up
 
 ---
 
@@ -112,17 +112,18 @@ See **[License Activation](License-Activation)** for detailed guide.
    - Speaker: "John Doe"
    - Duration: 30 minutes
    
-2. **Add Markers:**
-   - 00:25 - Yellow warning (5 min left)
-   - 00:30 - Red end marker
+2. **Set a 5-minute warning** (optional — the default is 1 minute):
+   - Type `300` in the **Warning (sec)** field on the main screen
+   - Press the **💾** button next to it (it blinks until saved)
+   - There is no separate "warning marker" — the warning comes from this setting
 
 3. **Start Timer:**
    - Click **Play ▶️**
    - Timer counts down from 30:00
    
 4. **Monitor:**
-   - Timer changes to yellow at 25 min
-   - Timer changes to red at 30 min
+   - Timer changes to the warning colour when 5:00 remain (at 25 min)
+   - Timer changes to red at 0:00, then counts the overtime
    - Optional: Sound alerts
 
 ---

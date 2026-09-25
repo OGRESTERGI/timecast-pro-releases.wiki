@@ -240,11 +240,11 @@ When a question is **approved**, an automatic countdown timer starts:
 3. **Timer Behavior:**
    - ✅ **Auto-start on approve** (default)
    - ⏸️ **Manual start** (click to start)
-   - 🔄 **Auto-reset after expiry**
+   - ⏱️ **After 0:00 it keeps counting overtime** until you hide the question, cancel it or show the next one
    - 📁 **Auto-archive after expiry**
 
 4. **Warnings:**
-   - ⚠️ Yellow warning at: 30 seconds remaining
+   - ⚠️ Warning at: **60 seconds** remaining (fixed for the questions timer)
    - 🔴 Red warning at: 0 seconds (expired)
    - 🔔 Sound alert (optional)
 

@@ -61,10 +61,10 @@ Complete guide to using TimeCast Pro features.
   - 🔴 Red: Time expired
 
 **Timeline Bar:**
-- Visual representation of event duration
-- Markers show time points
-- Click to add markers
-- Drag markers to adjust time
+- Visual representation of the event's schedule
+- Each marker is one agenda item (a talk, a break, a session…)
+- **Press and hold** on the timeline for about 1 second to add a marker (a quick click does nothing)
+- Drag markers to change their time
 
 **Questions Panel:**
 - Toggle on/off with button
@@ -78,45 +78,34 @@ Complete guide to using TimeCast Pro features.
 
 ### Creating Events
 
-**Method 1: Click Timeline**
-1. Click anywhere on timeline bar
-2. Marker appears at clicked position
-3. Adjust time by dragging marker
+**Method 1: On the timeline**
+1. **Press and hold** on the timeline bar for about **1 second** at the time you want
+   (a quick click does nothing — this prevents markers being created by accident)
+2. The **Create Marker** dialog opens, with the time already filled in
+3. Fill in the details:
+   - **Time** (`HH:MM`) and **Duration** (minutes)
+   - **Speaker**
+   - **Title**
+   - **Notes**
+   - **Section** (optional — groups talks into sessions)
+4. Save
 
-**Method 2: Import from Google Sheets**
-1. **File** → **Import from Google Sheets**
-2. Paste CSV URL
-3. Click **Import**
-4. All events loaded automatically
-
-**Method 3: Manual Entry**
-1. Right-click timeline
-2. Select **"Add Event"**
-3. Fill in details:
-   - Time
-   - Speaker name
-   - Title
-   - Company
-   - Duration
+**Method 2: Import from Google Sheets or Excel**
+- **⚙️ Settings → Data** tab → **External Data**
+- See **[Google Sheets Integration](Google-Sheets-Integration)** for the template and steps
 
 ### Editing Events
 
-**Quick Edit:**
-- Click on event info panel
-- Type directly to edit
-- Press Enter to save
+- **Double-click** a marker → the **Edit Marker** dialog opens → change any field → Save
+- Or **drag** the marker left/right to change its time
+- While the timer is running, the current and the next marker cannot be dragged, so the running
+  schedule is not changed by accident
 
-**Full Edit Dialog:**
-- Right-click event on timeline
-- Select **"Edit Event"**
-- Modify all fields
-- Click **Save**
+ℹ️ Right-click on a marker does nothing — use double-click.
 
 ### Deleting Events
 
-- Right-click event on timeline
-- Select **"Delete Event"**
-- Confirm deletion
+- **Double-click** the marker → **🗑️ Delete** in the Edit Marker dialog → confirm
 
 ---
 
@@ -159,61 +148,49 @@ Complete guide to using TimeCast Pro features.
 
 ## Markers & Time Points
 
-### Marker Types
+### What a marker is
 
-**🟢 Start Marker (Green):**
-- Event start time
-- Automatically created
-- Cannot be deleted (can be moved)
+Every marker is **one agenda item** — it has a time, a duration, a speaker, a title, notes and an
+optional section. There are no separate "start", "warning" or "end" marker kinds:
+- The **start** of the timeline is a setting (**🕘 Start:** next to the timeline).
+- The **end** is calculated automatically from the markers.
+- The **warning colour** of the timer comes from the **Warning (sec)** setting (default 60 seconds),
+  not from a marker — see [Timer Settings](#timer-settings).
 
-**🔵 Custom Marker (Blue):**
-- User-created time points
-- For notes, milestones
-- Example: "Q&A starts at 25:00"
+### Automatic marker icons
 
-**🟡 Warning Marker (Yellow):**
-- Time warning (e.g., 5 min left)
-- Changes timer color to yellow
-- Common: 5 minutes before end
+TimeCast Pro picks an **icon** for each marker from words in its **title or notes** (English or
+Greek). You do not choose it — just write a normal title:
 
-**🔴 End Marker (Red):**
-- Event end time
-- Timer stops or resets here
-- Automatically created for each event
+| Icon | Words in the title/notes (examples) |
+|---|---|
+| 🚀 | opening, welcome, kick-off |
+| 🎤 | speech, keynote, talk |
+| 📈 | presentation, demo, showcase |
+| ❓ | questions, Q&A, discussion |
+| ☕ | break, coffee |
+| 🍽️ | lunch |
+| 🍷 | dinner, cocktail, reception |
+| 📊 | workshop, hands-on, training |
+| 🗳️ | voting, poll, decision |
+| 🧠 | quiz, game, competition |
+| 🎵 | music, entertainment, show |
+| 👥 | networking, mixer, socializing |
+| 🏆 | awards, ceremony |
+| 🎯 | closing, wrap-up, conclusion |
+| ⚠️ | important, urgent |
+| ⌛ | anything else |
 
-### Adding Markers
+ℹ️ The icon is only a visual label — it does not change how the timer behaves. When a speaker
+photo is set, the photo is shown instead of the icon.
 
-**Quick Add:**
-1. Click on timeline bar
-2. Marker appears at clicked position
-3. Drag to adjust time
+### Adding, editing and deleting markers
 
-**Precise Add:**
-1. Right-click timeline
-2. Select **"Add Marker"**
-3. Enter exact time: `HH:MM:SS`
-4. Choose marker type (Start/Custom/Warning/End)
-5. Click **Add**
+- **Add:** press and hold on the timeline for about 1 second → Create Marker dialog
+- **Edit:** double-click the marker, or drag it to a new time
+- **Delete:** double-click the marker → **🗑️ Delete**
 
-### Editing Markers
-
-**Drag to Move:**
-- Click and drag marker left/right
-- Time updates in real-time
-
-**Precise Edit:**
-- Right-click marker
-- Select **"Edit Marker"**
-- Enter exact time
-- Click **Save**
-
-### Deleting Markers
-
-- Right-click marker
-- Select **"Delete Marker"**
-- Confirm deletion
-
-**Note:** Start markers cannot be deleted (only moved).
+Details: [Timeline & Events](#timeline--events).
 
 ---
 
@@ -665,7 +642,7 @@ Time | Speaker | Note
 
 1. **Preparation:**
    - Create events manually on timeline
-   - Add markers (start, warning, end)
+   - Add a marker for each talk (press and hold on the timeline)
    - Save session
 
 2. **Day of Event:**
