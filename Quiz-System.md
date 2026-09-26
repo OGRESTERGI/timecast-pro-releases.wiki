@@ -36,9 +36,13 @@ The **Quiz / Poll System** lets you run real-time multiple-choice polls during y
 3. Click **"Add Question"**
 
 **Option B: Import from Google Sheets**
-1. Prepare a Google Sheet with columns: Question | Option A | Option B | Option C | Option D
-2. Publish the sheet as CSV (File → Share → Publish to web)
-3. Quiz Admin → **"Import from Google Sheets"** → Paste URL
+1. Start from the quiz template (make a copy of it) — the labels are in **column A**
+   (Question, Type, Option A–G, Correct, Time Limit, Points, Image URL) and **each column
+   is one quiz**
+2. Google Sheets → **Share** → **Anyone with the link** → **Viewer**, and copy the sheet's
+   **normal link** (`.../spreadsheets/d/<long ID>/edit...`) — a "Publish to web" link does
+   **not** work
+3. Quiz Admin → **"Import from Google Sheets"** → paste the link
 
 ### Step 3: Choose Voting Mode
 

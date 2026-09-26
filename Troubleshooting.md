@@ -332,97 +332,46 @@ Common issues and solutions for TimeCast Pro.
 - "Cannot download CSV file"
 
 **Causes:**
-- Sheet not published to web
-- Wrong URL format
-- Private/restricted sheet
+- A "Publish to web" link was used (TimeCast Pro cannot read it)
+- The sheet is not shared
+- The data is not on the first tab
 
 **Solutions:**
 
-1. **Verify URL format**:
-   - Correct: `https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv`
-   - Must end with `/pub?output=csv`
+1. **Use the sheet's normal link**: `https://docs.google.com/spreadsheets/d/<long ID>/edit...`
+   - ❌ Not a "Publish to web" link (`.../d/e/2PACX-.../pub?output=csv`)
+2. **Share it**: Google Sheets → **Share** → **Anyone with the link** → **Viewer**
+3. **First tab**: TimeCast reads the first tab of the sheet
 
-2. **Publish to web**:
-   - Google Sheets → **File** → **Share** → **Publish to web**
-   - Format: **Comma-separated values (.csv)**
-   - Click **"Publish"**
-   - Copy the URL
-
-3. **Test URL in browser**:
-   - Paste URL in browser address bar
-   - Should download a .csv file
-   - If 404 error → sheet not published
-
-**See:** [Google Sheets Integration Guide](Google-Sheets-Integration) για step-by-step setup.
+**See:** [Google Sheets Integration Guide](Google-Sheets-Integration) for step-by-step setup.
 
 ---
 
-### Problem: "Invalid CSV format"
-
-**Symptoms:**
-- Import fails with format error
-- "Missing required columns"
-
-**Causes:**
-- Wrong column headers
-- Missing columns
-- Empty rows
+### Problem: Some rows are not imported
 
 **Solutions:**
 
-1. **Check column headers** (first row):
+1. **Column order** (first row = headers):
    ```
-   Time | Duration | Speaker | Title | Company
+   Time | Speaker | Title | Note | Duration | Section
    ```
-   - Must be exact (case-insensitive)
-   - All 5 columns required
+   - **Duration** is calculated automatically — leave it empty
+   - Speaker, Note and Section can be empty
+2. **Each row needs a Time and a Title** (column C) — rows without a Title are skipped
+3. **Time format**: `HH:MM` with a colon (`13:30`, not `13.30`)
 
-2. **Check data format**:
-   - **Time**: `HH:MM` format (e.g., `09:00`, `14:30`)
-   - **Duration**: Number only (e.g., `30`, `45`)
-   - **Speaker**: Text
-   - **Title**: Text
-   - **Company**: Text (can be empty)
-
-3. **Remove empty rows**:
-   - Delete any blank rows between events
-   - First row = headers
-   - Data starts from row 2
-
-**See:** [Google Sheets Integration Guide](Google-Sheets-Integration) για examples.
+Tip: start from the template — **⚙️ Settings → Data → ⬇️ Download Template**.
 
 ---
 
-### Problem: Auto-monitor not updating
-
-**Symptoms:**
-- Changed Google Sheet but TimeCast Pro not updating
-- Old data still showing
-
-**Causes:**
-- Auto-monitor disabled
-- Long interval (slow updates)
-- Google Sheets cache
+### Problem: Changes in the sheet do not appear
 
 **Solutions:**
 
-1. **Check Auto-monitor enabled**:
-   - Look for status: **"📡 Monitoring: ..."** in bottom bar
-   - If missing → not enabled
-
-2. **Enable Auto-monitor**:
-   - Menu → **File** → **Import from Google Sheets**
-   - ✅ Check **"Monitor for changes"**
-   - Interval: 60 seconds
-   - Click **"Import"**
-
-3. **Manual refresh**:
-   - Menu → **File** → **Import from Google Sheets**
-   - Click **"Refresh Now"**
-
-4. **Wait for interval**:
-   - Default: 60 seconds
-   - Changes appear after next check
+1. **Wait up to 30 seconds** — TimeCast checks the sheet automatically every 30 seconds
+2. **Press 🔄 Refresh** in **⚙️ Settings → Data** to check now
+3. **Check you are still connected** — after **🔌 Disconnect** there are no more updates;
+   press **🔗 Connect** again
 
 ---
 
