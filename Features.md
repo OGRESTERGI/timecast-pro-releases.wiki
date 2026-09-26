@@ -3,7 +3,7 @@
 ## Core Timer Features
 
 ### Professional Display
-- **Customizable colors** - Full RGB color picker for text, background, and warning colors
+- **Custom background colour and timer font** - The state colours are fixed: normal, 🟠 orange at the warning threshold, 🔴 red when time is up
 - **Multiple fonts** - Choose from system fonts or custom typography
 - **Scalable size** - Adjust font size with + / - buttons
 - **Countdown with overtime** - Counts down, then keeps running past zero in a
@@ -21,31 +21,33 @@
 ## Integration Features
 
 ### vMix Integration
-- **JSON API connection** - Direct communication with vMix
-- **Tally monitoring** - Automatically detect which input is live
-- **Timer input selection** - Choose specific vMix input for timer overlay
-- **Real-time synchronization** - Instant updates between TimeCast and vMix
+- **Full title (CSV URL)** - vMix reads time, status, event title and message to the speaker from a URL, with a ready-made title (`TimeCast Timer.gtzip`) — no Title Designer needed
+- **Time only (Text URL)** - Just the time, for a title of your own
+- **Works across the network** - vMix can run on another computer
+- **Video timer** - Remaining time of a video playing in vMix, shown as an overlay in TimeCast
+- **Tally** - Shows whether the timer title is on Program or Preview (information only)
 - **Auto-discovery** - Find vMix instances on your network
 
 ### Google Sheets Integration
 - **Import timeline** - Load your event schedule from spreadsheets
-- **3-column format**: Time | Speaker/Title | Note
+- **Columns**: Time | Speaker | Title | Note | Duration | Section
 - **Auto-calculate durations** - TimeCast computes time differences
 - **Real-time monitoring** - Detect changes in your spreadsheet
-- **One-click connection** - Just paste your share link
+- **One-click connection** - Paste the sheet's normal link (shared as "Anyone with the link") and press Connect — checked for changes every 30 seconds
 
 ### Bitfocus Companion Module
 - **Stream Deck integration** - Physical button control
 - **Custom feedbacks** - Visual status on your Stream Deck
-- **Remote control** - Start, stop, reset timer remotely
+- **Remote control** - Start, pause, reset, add/remove time, next event, saved messages, flash, HDMI, questions/quiz acceptance
 - **Variable support** - Display timer values on buttons
-- **Easy installation** - Download directly from TimeCast Pro
+- **Easy installation** - Download from TimeCast Pro (Settings → Companion), import in Companion with **Import module package**
 
 ### Yeelight RGB Bulbs
 - **Auto-discovery** - Find bulbs on your network
 - **Color control** - Change bulb colors based on timer status
 - **Brightness adjustment** - Control light intensity
-- **Warning indicators** - Flash lights when time is running out
+- **Timer colours** - Green running · orange at the warning threshold · red when time is up · blue when paused
+- **Flash** - The Flash button (in TimeCast or Companion) makes the bulbs flash 3 times
 - **Multiple bulb support** - Control several bulbs simultaneously
 
 ---
@@ -64,11 +66,11 @@
 
 ### Questions Management
 - **Auto-timer** - Automatically track Q&A session duration
-- **Priority controls** - Manage question queue
+- **Moderation** - Approve, reject, display, hide, mark answered, edit, delete; filters and sorting
 - **Real-time sync** - All clients see the same queue
-- **Accept/Deny toggle** - Control when questions are shown to moderators (questions always arrive in queue regardless)
+- **Accept/Deny toggle** - Open or close the audience form; when closed, the moderator sees a "Request" notification if someone tries to send
 - **Remote voting via QR** - Audience submits from any device via QR code (available during trial & with Pro license)
-- **Session codes** - 8-character codes (e.g. `ZCYAHREW`), valid 7 days
+- **Remote sessions** - Valid for 7 days; "Generate New QR" starts a new session and deletes all questions
 - **Mode isolation** - Questions mode locks conference timer controls for clean separation
 
 ### Quiz / Poll System
@@ -82,7 +84,7 @@
 
 ### Session Auto-Save
 - **Automatic state preservation** - Like vMix's session continuity
-- **Restore on restart** - Pick up where you left off
+- **Auto-save every 30 seconds** - Restore the last state with **⏮️ Recall** (Settings → Configuration)
 - **Settings persistence** - Remember your preferences
 - **No data loss** - Your configuration is always saved
 
@@ -92,15 +94,14 @@
 
 ### Excel Integration
 - **Import timeline** - Load schedules from .xlsx files
-- **Export reports** - Save event data to Excel
+- **Export Timeline** - Save the current timeline as an Excel file
 - **Template download** - Get the correct format instantly
-- **Multi-sheet support** - Work with complex spreadsheets
+- **Live monitoring** - Edit and save the Excel file; TimeCast picks up the changes (📂 Open file opens it)
 
 ### PDF Reports
-- **Event statistics** - Comprehensive timing analysis
-- **Timeline visualization** - Graphical representation of your event
+- **Questions report** - Statistics per speaker and company, with the conference timeline (from the Q&A Admin)
+- **Quiz report** - Results of the quizzes (from the Quiz Admin)
 - **Pagination support** - Properly formatted multi-page reports
-- **Professional layout** - Ready for stakeholder presentation
 
 ### AI-Powered Features
 - **Company name normalization** - Intelligent name formatting
@@ -126,7 +127,6 @@
 - **F12 DevTools** - Password protected access
 - **Console logging** - Detailed operation logs
 - **Error handling** - Enterprise-grade error management
-- **Git integration** - Version control built-in
 
 ---
 
@@ -228,8 +228,9 @@ SpeakerTabs is an integrated module that provides **live electronic speaker name
 - **Recall support** - Full photo restore after timeline Recall (⏮️)
 
 ### Access URLs (shared port 3000)
-- **Control panel**: `http://localhost:3000/speakertabs-control`
-- **Display overlay**: `http://localhost:3000/speakertabs-overlay`
+- **Control panel**: `http://localhost:3000/speakertabs-admin.html`
+- **Display**: `http://localhost:3000/speakertabs.html`
+- **Single name plate (SpeakerCard)**: `http://localhost:3000/speakertabs-display.html`
 
 ---
 
@@ -332,4 +333,4 @@ For detailed setup instructions, see [Installation](Installation) and [User Guid
 
 ---
 
-**Version:** 12.14.3 | **Last Updated:** September 2026
+**Last Updated:** September 2026
