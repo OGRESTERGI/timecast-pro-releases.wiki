@@ -24,17 +24,16 @@ This guide will help you install and configure TimeCast Pro for the first time.
 
 ## 🔑 Step 2: License Activation
 
-On first launch, you'll see the trial/activation dialog.
-
 ### Option A: Start Trial (30 Days)
 1. Trial begins **automatically** on first launch
 2. No registration or email required
 3. Full features available for 30 days
 
 ### Option B: Activate License
-1. Click **"Activate License"**
+1. **⚙️ Settings → License** tab
+   (or **TimeCast™ Pro → About** (Ctrl+I) → **Activate License**, which opens the same place)
 2. Enter your **License Key** (format: `TC-2025-XXXXXXXX`)
-3. Click **"Activate"**
+3. Click **🚀 Activate License**
 4. License validated online
 
 **Where to get a license?**
@@ -47,60 +46,47 @@ See **[License Activation](License-Activation)** for detailed guide.
 
 ## ⏱️ Step 3: Create Your First Timer
 
-### Basic Timer Setup
-1. **Start Application** - You'll see the main admin panel
-2. **Timeline View** - This is where your events appear
-3. **Add Event** - Click timeline or use **"Add Event"** button
+The timer always counts down the **duration of the active marker** — every marker is one item
+of your agenda (a talk, a break…).
 
 ### Quick Timer Test
-1. Click anywhere on the **Timeline Bar**
-2. A marker appears with current time
-3. Click **Play ▶️** button (bottom center)
+1. **Press and hold** on the timeline bar for about **1 second** at the time you want
+2. The **Create Marker** dialog opens — enter a title and a **Duration** (minutes), then save
+3. Click **▶** (Start) under the timer preview
 4. Timer starts counting down!
 
 **Controls:**
-- **▶️ Play** - Start timer
-- **⏸️ Pause** - Pause timer
-- **⏹️ Stop** - Stop and reset
-- **🔄 Reset** - Reset to event start time
+- **▶ / ⏸** - Start / Pause
+- **⏮ Reset** - Stops the timer and puts it back to the full time of the current marker
+- **−10 / −5 / −1** and **+1 / +5 / +10** - Take away or add minutes, also while it runs
+- **➡️ Next Event** - Moves to the next marker
+
+ℹ️ There are no keyboard shortcuts for Start / Pause / Reset — use the buttons (or Companion).
 
 ---
 
 ## 📊 Step 4: Understanding the Interface
 
 ### Main Sections
+- **Timer preview and controls** - What the audience sees, with the buttons above
+- **Live Event Timeline** - The agenda of the day with its markers, and the
+  **CURRENT EVENT / NEXT EVENT / AFTER NEXT** lines
+- **Messages** - Send a message to the speaker's screen
+- **⚙️ Settings** - Display, Data (Excel / Google Sheets), vMix, Yeelight, Companion, License…
 
-```
-┌─────────────────────────────────────────┐
-│  📋 Menu Bar (File/Edit/View/Help)     │
-├─────────────────────────────────────────┤
-│  🎯 Event Info & Controls              │
-├─────────────────────────────────────────┤
-│  ⏱️ Timer Display (HH:MM:SS)           │
-├─────────────────────────────────────────┤
-│  📍 Timeline with Markers              │
-├─────────────────────────────────────────┤
-│  ❓ Questions Panel (optional)         │
-└─────────────────────────────────────────┘
-```
-
-### Key UI Elements
-
-**Timeline Bar:**
-- Visual representation of event duration
-- Click to add markers
-- Drag markers to adjust time
-
-**Marker Types:**
-- 🟢 **Green** - Event start
-- 🔵 **Blue** - Custom marker
-- 🟡 **Yellow** - Warning time
-- 🔴 **Red** - Event end
+### Markers
+- **Add:** press and hold on the timeline for about 1 second
+- **Edit:** double-click the marker, or drag it to a new time
+- **Delete:** double-click the marker → **🗑️ Delete**
+- **Icons** are chosen automatically from the title (☕ break, 🍽️ lunch, 🎤 speech,
+  ❓ questions, 🚀 opening, 🎯 closing…)
 
 **Timer Display:**
 - Large digital countdown
-- Color-coded based on time remaining
-- Changes colour at the warning threshold (**Warning (sec)**, default 60 s) and when time is up
+- Changes to orange at the warning threshold (**Warning (sec)**, default 60 s)
+- Turns red when time is up, and keeps counting the overtime
+
+See the **[User Guide](User-Guide)** for everything in detail.
 
 ---
 
@@ -124,7 +110,7 @@ See **[License Activation](License-Activation)** for detailed guide.
 4. **Monitor:**
    - Timer changes to the warning colour when 5:00 remain (at 25 min)
    - Timer changes to red at 0:00, then counts the overtime
-   - Optional: Sound alerts
+   - Optional: a sound when time is up (⚙️ Settings → Display → Sound)
 
 ---
 
