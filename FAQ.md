@@ -92,7 +92,7 @@ Both license types:
 
 **Online (Normal):**
 - All features available
-- License validated every 24 hours
+- License checked with the server when online
 
 **Offline (Grace Period):**
 - ✅ All features work
@@ -128,7 +128,7 @@ Both license types:
 | **OS** | Windows 10/11 (64-bit) |
 | **RAM** | 8GB minimum (16GB recommended) |
 | **CPU** | Intel i5 or equivalent |
-| **Storage** | 500MB free space |
+| **Storage** | ~1 GB free (the portable app unpacks ~750 MB to the TEMP folder at every start) |
 | **Internet** | Required for license activation |
 
 **Important:** TimeCast Pro will crash on systems with less than 8GB RAM.
@@ -161,15 +161,11 @@ Both license types:
 
 ### Q: Does TimeCast Pro work with vMix?
 
-**A:** Yes! Full integration via vMix Web Controller API.
+**A:** Yes. vMix reads the timer from TimeCast through a **Data Source** (a URL) — TimeCast does not push anything into vMix.
 
-**Features:**
-- ✅ Real-time timer sync
-- ✅ Speaker name sync
-- ✅ Company name sync
-- ✅ Event title sync
-- ✅ Tally Light detection
-- ✅ Automatic input selection
+- **📊 Full title (CSV URL)** — time, status, event title and message to the speaker at once, with the ready-made title (v12.14.14+)
+- **📡 Time only (Text URL)** — just the time
+- Optional **vMix → TimeCast**: video timer overlay and Tally (on-air light) — these use the vMix Web Controller
 
 **See:** [vMix Integration Guide](vMix-Integration)
 
@@ -177,27 +173,19 @@ Both license types:
 
 ### Q: Which vMix versions are supported?
 
-**A:** vMix 24 and newer.
-
-**Requirements:**
-- vMix Web Controller must be enabled
-- Default port: 8088
-- Works with all vMix editions (Basic, HD, 4K, Pro)
+**A:** Any vMix edition whose titles have **Data Source** (Title Editor → Data Source). The vMix Web Controller (port 8088) is needed **only** for the optional video timer and Tally.
 
 ---
 
 ### Q: Can TimeCast Pro and vMix run on different computers?
 
-**A:** Yes!
+**A:** Yes. Both URLs (CSV and Text) work over the network:
 
-**Setup:**
-- TimeCast Pro on Computer A
-- vMix on Computer B
-- Same local network required
-- Use vMix computer's IP address (e.g., `192.168.1.100`)
-- Port: 8088 (default)
+- Use the URLs shown in **⚙️ Settings → vMix → "App → vMix"** — they already contain the TimeCast computer's IP
+- Same local network; Windows Firewall on the **TimeCast** computer must allow port **3000**
+- The ready-made title can be downloaded on the vMix computer from `http://<TimeCast-IP>:3000/vmix/TimeCast%20Timer.gtzip`
 
-**See:** [vMix Integration Guide](vMix-Integration) για network setup.
+**See:** [vMix Integration Guide](vMix-Integration)
 
 ---
 
@@ -205,14 +193,12 @@ Both license types:
 
 ### Q: How do I import events from Google Sheets?
 
-**A:** Publish your sheet to web, then import the CSV URL.
+**A:**
+1. In Google Sheets: **Share → Anyone with the link can view**
+2. Copy the sheet's normal link (`https://docs.google.com/spreadsheets/d/...`)
+3. TimeCast Pro → **⚙️ Settings → Data** → External Data → paste it and connect
 
-**Quick Steps:**
-1. Google Sheets → **File** → **Share** → **Publish to web**
-2. Format: **CSV**
-3. Copy URL
-4. TimeCast Pro → **File** → **Import from Google Sheets**
-5. Paste URL → **Import**
+Start from the template (**⬇️ Download Template** in the Data tab).
 
 **See:** [Google Sheets Integration Guide](Google-Sheets-Integration)
 
@@ -220,30 +206,16 @@ Both license types:
 
 ### Q: Can TimeCast Pro auto-update from Google Sheets?
 
-**A:** Yes! Enable **Auto-monitor** feature.
-
-**How it works:**
-- Checks Google Sheet every 60 seconds (default)
-- Automatically imports changes
-- No manual refresh needed
-- Perfect for live events with changing schedules
-
-**Enable:**
-- File → Import from Google Sheets
-- ✅ Check "Monitor for changes"
-- Set interval (30-300 seconds)
+**A:** Yes — automatically. Once connected, TimeCast checks the sheet for changes **every 30 seconds**; there is nothing to switch on. Edit the sheet and the timeline follows.
 
 ---
 
 ### Q: Is my Google Sheet data private?
 
-**A:** No, "Publish to web" makes it **public**.
+**A:** Only partly. With **"Anyone with the link can view"**, anyone who has the link can open the sheet.
 
-**Important:**
-- Anyone with the URL can view it
-- Don't include sensitive data (emails, phone numbers, etc.)
-- Only include event schedule information
-- Consider using a private sheet for internal notes
+- Don't put sensitive data in it (emails, phone numbers, etc.)
+- Keep only the event schedule there
 
 ---
 
@@ -259,7 +231,7 @@ Both license types:
 - ✅ Approve/deny controls
 - ✅ Filters & sorting (pending / approved / rejected / answered)
 - ✅ Export to Excel / PDF
-- ✅ Remote QR voting (Pro license)
+- ✅ Remote QR (trial or Pro license)
 
 **Setup:**
 - Open the **Questions Admin** panel
@@ -271,28 +243,24 @@ Both license types:
 
 ---
 
-### Q: What is "Remote QR Voting" for Questions?
+### Q: What is the "Remote QR" for Questions?
 
-**A:** With a Pro license, audience anywhere in the world can submit questions by scanning a QR code — no need to be on the same WiFi.
+**A:** During the trial or with a Pro license, the audience can send questions from anywhere — no need to be on the same WiFi — by scanning the Remote QR.
 
-**How it works:**
-- Questions are relayed through **timecast.eu** servers
-- A unique 8-character session code is created (e.g. `ZCYAHREW`)
-- Session is valid for **7 days**; generating a new QR invalidates the old one
-- The session survives app restarts automatically
+- Questions are relayed through **timecast.eu**
+- The QR opens `timecast.eu/questions/<session code>`
+- A session is valid for **7 days**; **Generate New QR** starts a new session and **deletes all existing questions**
+- The session survives app restarts
 
-**Requirements:** Active Pro license.
+**Requirements:** active trial or Pro license, and internet on the TimeCast computer.
 
 ---
 
 ### Q: Can I customize the question submission form?
 
-**A:** The hosted submission form (both local and remote) includes:
-- Name field
-- Organization field (optional)
-- Question text area
+**A:** You choose **which fields are required**. The form has: Name, Company, Department, E-Mail, **Question to** (a speaker or "General question"), Subject and the question text. In the Q&A Admin tick the required ones under *Required participant info*.
 
-The form is mobile-friendly and works on any smartphone browser.
+The form is mobile-friendly and works in any smartphone browser.
 
 ---
 
@@ -308,7 +276,7 @@ The form is mobile-friendly and works on any smartphone browser.
 - Audience votes via QR code or URL
 - Countdown timer with +/- adjustment
 - Google Sheets import for questions
-- Remote voting relay via timecast.eu (Pro license)
+- Remote voting relay via timecast.eu (trial or Pro license)
 
 **See:** [Quiz / Poll System Guide](Quiz-System)
 
@@ -318,7 +286,7 @@ The form is mobile-friendly and works on any smartphone browser.
 
 **A:**
 
-| | Questions Mode (B) | Quiz Mode (C) |
+| | Questions | Quiz |
 |---|---|---|
 | **Purpose** | Audience Q&A management | Live multiple-choice polls |
 | **Admin panel** | Questions Admin | Quiz Admin |
@@ -386,38 +354,19 @@ See the [Troubleshooting guide](Troubleshooting) for the full explanation.
 
 ### Q: Can I export my event data?
 
-**A:** Yes! Multiple export options.
+**A:** Yes:
 
-**Export to Excel:**
-- File → Export → Export to Excel
-- Includes full event timeline
-- Speaker names, companies, times
-- Visual timeline representation
-
-**Export to PDF:**
-- File → Export → Export to PDF
-- Print-ready format
-- Professional layout
-
-**Export to Google Sheets:**
-- File → Export → Export to Google Sheets
-- Creates new sheet with event data
+- **Whole conference:** **Files → Full Conference Export (JSON)** — **Ctrl+S** (load it back with **Ctrl+O**)
+- **Timeline as Excel:** **⚙️ Settings → Data → 📤 Export Timeline**
+- **Questions:** Excel / PDF from the **Q&A Admin**
 
 ---
 
 ### Q: Does TimeCast Pro auto-save?
 
-**A:** Yes! Auto-save every 10 seconds.
+**A:** Yes — **every 30 seconds** to `timer-auto-save.json` (in `%AppData%\sovereign-event-timer`).
 
-**What is saved:**
-- Event timeline
-- Markers
-- Settings
-- Window positions
-- vMix configuration
-
-**Manual save:**
-- File → Save Session (or Ctrl+S)
+To bring the last saved state back (e.g. after a crash): **⏮️ Recall** in **⚙️ Settings → Configuration**.
 
 ---
 
@@ -425,12 +374,7 @@ See the [Troubleshooting guide](Troubleshooting) for the full explanation.
 
 ### Q: Can I change the interface language?
 
-**A:** Yes, Greek and English supported.
-
-**Change language:**
-- Menu → Settings → Language
-- Select: **Ελληνικά** or **English**
-- Restart application
+**A:** Yes — **⚙️ Settings → Language**: **Ελληνικά** or **English**. The change applies immediately.
 
 **Note:** Core Mode (post-trial fallback) is English only.
 
@@ -438,36 +382,22 @@ See the [Troubleshooting guide](Troubleshooting) for the full explanation.
 
 ### Q: Can I customize the timer colors?
 
-**A:** Not currently in the UI, but planned for future release.
+**A:** You can set the **background colour** and the **timer font** in **⚙️ Settings → Display**. The state colours are fixed:
 
-**Current color scheme:**
-- Green: Event start
-- Blue: Custom markers
-- Yellow: Warning time
-- Red: Event end
+- Normal colour while there is time left
+- 🟠 Orange below the warning threshold (**Warning (sec)**, default 60 s)
+- 🔴 Red when time is up and during overtime
 
 ---
 
 ## 🔧 Technical Questions
 
-### Q: What happens to my data when I uninstall?
+### Q: What happens to my data if I delete the program?
 
-**A:** Settings and license data remain.
+**A:** TimeCast Pro is a **portable** exe — there is nothing to uninstall. Deleting the exe does **not** delete your data:
 
-**Preserved:**
-- License activation
-- Trial status
-- Application settings
-- Saved sessions
-
-**Location:**
-```
-C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
-```
-
-**Complete removal:**
-- Uninstall application
-- Manually delete AppData folder
+- Trial / licence status, settings and the auto-saved session stay in `%AppData%\sovereign-event-timer\`
+- Files you exported stay where you saved them
 
 ---
 
@@ -487,21 +417,11 @@ C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 
 ### Q: Can I use TimeCast Pro with OBS?
 
-**A:** Not directly, but workarounds exist.
+**A:** Yes:
 
-**Option 1: Window Capture**
-- OBS → Add Source → Window Capture
-- Select TimeCast Pro HDMI Timer window
-
-**Option 2: Display Capture**
-- OBS → Add Source → Display Capture
-- Select external display with HDMI Timer
-
-**Option 3: Browser Source** (requires custom development)
-- Create web-based timer overlay
-- Use TimeCast Pro API
-
-**Note:** Direct OBS integration not available (vMix only).
+- **Browser Source (recommended):** OBS → Add Source → **Browser** → the URL of the timer page — the one opened by **🌐 Open Timer** in the QR codes and links area (e.g. `http://<TimeCast-IP>:3000/timer.html`)
+- **Window Capture:** capture the HDMI timer window
+- **Display Capture:** capture the external display that shows the HDMI timer
 
 ---
 
@@ -546,9 +466,9 @@ C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 - 📚 Documentation updates
 
 **How to update:**
-- Download latest version from [Releases Page](https://github.com/OGRESTERGI/timecast-pro-releases/releases/latest)
-- Install over existing version
-- License transfers automatically
+- **Help → Check for Updates**, or download the latest exe from the [Releases Page](https://github.com/OGRESTERGI/timecast-pro-releases/releases/latest)
+- It is a portable exe: just use the new file instead of the old one
+- Licence and settings are kept (they are stored in AppData, not in the exe)
 
 ---
 
@@ -562,7 +482,6 @@ C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 - ✅ All settings preserved
 - ✅ Sessions restored
 
-**Exception:** Major version changes (e.g., v6 → v7) may require reactivation (rarely happens).
 
 ---
 
@@ -576,15 +495,15 @@ C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 1. ✅ Test setup 1-2 days before
 2. ✅ Import event schedule
 3. ✅ Test vMix integration
-4. ✅ Backup event data (Export to Excel)
+4. ✅ Backup: Files → Full Conference Export (Ctrl+S)
 5. ✅ Check internet connection
 6. ✅ Verify license is active
 
 **During Event:**
-1. ✅ Enable Google Sheets Auto-monitor (if using)
+1. ✅ With Google Sheets: just edit the sheet — changes arrive within 30 seconds
 2. ✅ Keep HDMI Timer on separate display
 3. ✅ Monitor questions in real-time
-4. ✅ Use Ctrl+Up/Down to manage windows
+4. ⚠️ Do not press Ctrl+Q (exits) or Ctrl+R (reloads) while live
 5. ✅ Keep vMix connection active
 
 **After Event:**
@@ -606,11 +525,9 @@ C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 - ✅ Disable Windows updates during event
 - ✅ Keep TimeCast Pro on SSD (faster loading)
 
-**Application Settings:**
-- ✅ Restart app before major events
-- ✅ Clear cache periodically
-- ✅ Use 60-second interval for Google Sheets (not 30)
-- ✅ Disable animations if experiencing lag
+**Application:**
+- ✅ Restart the app before major events
+- ✅ At least 8 GB RAM (the app can crash on 4 GB systems)
 
 ---
 
@@ -648,5 +565,5 @@ C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 
 ---
 
-**Version:** 12.14.3 | **Last Updated:** September 2026
+**Last Updated:** September 2026
 **© 2026 Sovereign Event Systems**
