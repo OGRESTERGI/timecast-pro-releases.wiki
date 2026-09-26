@@ -142,7 +142,7 @@ Manage all your licenses at: **[timecast.eu/account](https://timecast.eu/account
 - Activate with license key
 - Full features restored
 
-**Option 2: Continue with Core Mode**
+**Option 2: Go with Core (Core Mode)**
 - This is a restricted fallback mode, NOT a separate product
 - Available only after the 30-day trial expires
 - You can activate a license at any time to restore full features
@@ -198,13 +198,13 @@ In **⚙️ Settings → License** the remaining offline time is shown as `DD:HH
 **Solution:**
 1. **Option A:** Deactivate from other machine
    - Open TimeCast Pro on old PC
-   - Deactivate license
+   - **⚙️ Settings → License → 🔓 Deactivate Machine**
    - Activate on new PC
 
 2. **Option B:** Use Customer Portal
-   - Login at [timecast.eu/account](https://timecast.eu/account)
-   - View machines
-   - Deactivate old machine
+   - Sign in at [timecast.eu/account](https://timecast.eu/account)
+   - Under your license: **🖥️ Activated Machines**
+   - **🔒 Deactivate** the old machine
    - Retry activation
 
 3. **Option C:** Contact support

@@ -28,7 +28,7 @@ TimeCast Pro uses a **subscription-based licensing model** with machine-based ac
 - **Availability**: Only after 30-day trial expires without license activation
 - **Duration**: Free forever once activated
 - **Features**: Basic timer only
-- **How to access**: When trial expires → Grace Period dialog → Choose "Continue with Core Mode"
+- **How to access**: When trial expires → "Trial Period Expired" dialog at startup → **⚙️ Go with Core**
 - Limited functionality:
   - No markers
   - No settings customization
@@ -61,7 +61,7 @@ Contact support@timecast.eu for custom quotes.
 3. Open TimeCast Pro
 4. Go to **Settings → License** tab
 5. Enter your license key
-6. Click **Activate**
+6. Click **🚀 Activate License**
 7. License tied to your machine
 
 ### Machine Fingerprint
@@ -81,7 +81,8 @@ Your license is tied to a unique hardware fingerprint:
 - Easily switch between machines
 
 ### Switching Devices
-1. On current PC: **Deactivate License**
+1. On current PC: **⚙️ Settings → License → 🔓 Deactivate Machine**
+   (or from the Customer Portal, if you no longer have that PC)
 2. On new PC: **Enter same license key**
 3. Click **Activate**
 4. New PC is now active

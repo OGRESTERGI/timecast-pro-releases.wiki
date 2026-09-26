@@ -6,10 +6,10 @@ Common issues and solutions for TimeCast Pro.
 
 ## 🚨 License & Activation Issues
 
-### Problem: "License key not found"
+### Problem: "Invalid license"
 
 **Symptoms:**
-- Error message: "License key not found in database"
+- Error message: "Invalid license"
 - Activation fails immediately
 
 **Causes:**
@@ -23,7 +23,7 @@ Common issues and solutions for TimeCast Pro.
    - Open your purchase email
    - Select the license key: `TC-2025-XXXXXXXX`
    - Right-click → Copy
-   - Paste into TimeCast Pro activation dialog
+   - Paste into **⚙️ Settings → License → License Key**
 
 2. **Check for spaces**:
    - License format: `TC-2025-XXXXXXXX` (no spaces)
@@ -41,10 +41,10 @@ Common issues and solutions for TimeCast Pro.
 
 ---
 
-### Problem: "Maximum machines reached"
+### Problem: "License already active on another machine"
 
 **Symptoms:**
-- Error message: "This license is already activated on another machine"
+- Error message: "This license key is already active on another machine…"
 - Can't activate on new computer
 
 **Causes:**
@@ -55,16 +55,15 @@ Common issues and solutions for TimeCast Pro.
 
 **Option A: Deactivate from old machine**
 1. Open TimeCast Pro on old PC
-2. Menu → **Help** → **About TimeCast Pro**
-3. Click **"Deactivate License"**
+2. **⚙️ Settings → License**
+3. Click **🔓 Deactivate Machine**
 4. Return to new PC and activate
 
 **Option B: Use Customer Portal**
-1. Login at [timecast.eu/account](https://timecast.eu/account)
-2. Find your license
-3. Click **"View Machines"**
-4. Click **"Deactivate"** next to old machine
-5. Return to new PC and activate
+1. Sign in at [timecast.eu/account](https://timecast.eu/account)
+2. Under your license, find the old PC in **🖥️ Activated Machines**
+3. Click **🔒 Deactivate** next to it
+4. Return to new PC and activate
 
 **Option C: Contact support**
 - If you lost access to old machine
@@ -598,7 +597,7 @@ A frozen window ("Not Responding") is recorded too. Wait about 30 seconds first 
 **Fastest route: use Help → 📧 Send Error Report inside the app.** It sends your version, system details and the session logs automatically, so you do not have to collect anything by hand.
 
 **If you email us instead, include:**
-- TimeCast Pro version (Help → About)
+- TimeCast Pro version (**TimeCast™ Pro → About**, Ctrl+I)
 - Operating System version
 - Description of problem
 - Screenshots (if applicable)

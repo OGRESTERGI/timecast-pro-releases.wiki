@@ -23,10 +23,12 @@ Quick answers to common questions about TimeCast Pro.
 
 **Grace Period (5 minutes):**
 - All features still work
-- Dialog appears: "Trial Expired"
-- Two options:
-  - ✅ **Activate License** - Enter license key → full Pro features restored
-  - 🟣 **Continue with Core Mode** - Restricted fallback mode
+- Dialog appears at startup: "Trial Period Expired", with a 5:00 countdown
+- Options:
+  - 🔑 **Enter License Key** → full Pro features restored
+  - 🛒 **Buy License**
+  - ⚙️ **Go with Core** - Restricted fallback mode (Core Mode)
+  - 🚪 **Exit**
 
 **Core Mode (available only after trial expires):**
 - This is NOT a separate product — it's a restricted mode within the same application
