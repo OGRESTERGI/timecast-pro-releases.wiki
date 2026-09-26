@@ -1,23 +1,23 @@
 # 🗳️ Quiz / Poll System Guide
 
-Complete guide to running live audience polls with TimeCast Pro.
+Complete guide to running live audience quizzes and polls with TimeCast Pro.
 
 ---
 
 ## 📖 Overview
 
-The **Quiz / Poll System** lets you run real-time multiple-choice polls during your event. Audience members vote by scanning a QR code or visiting a URL, and results are displayed live on screen.
+The audience votes from their phones by scanning a QR code; you run everything from the
+**Quiz & Poll Manager** (Quiz Admin), and the results are shown live on screen.
 
 ### Key Features
 
-✅ **Live Multiple-Choice Polls** - Create questions with up to 4+ answer options
-✅ **QR Code Voting** - Audience votes from any smartphone (local or remote)
-✅ **Live Results Display** - Animated bar charts update in real-time
-✅ **Auto-Timer with +/- Controls** - Adjust poll duration on the fly
-✅ **Google Sheets Import** - Load quiz questions from a spreadsheet
-✅ **Accept/Deny Toggle** - Control when voting is open
-✅ **Mode Isolation** - Quiz mode cleanly separates from conference timer (Mode C)
-✅ **Remote QR Voting** - Internet-based voting relay via timecast.eu (available during trial & with Pro license)
+✅ **Four types** - Quiz (with correct answer), Poll (opinion), Rating (1-5 stars), Word Cloud (free text)
+✅ **QR Code Voting** - From any smartphone: on the same network (local) or over the internet (remote)
+✅ **Live Results** - Update in real time while votes come in
+✅ **Timer per question** - Default 2 minutes, or an individual time per question; +1 / −1 minute while voting
+✅ **Leaderboard** - Points for correct answers (100-500 per question)
+✅ **Google Sheets Import** - Load the questions from a spreadsheet
+✅ **Reports** - Statistics per question, Excel and PDF export
 
 ---
 
@@ -25,165 +25,153 @@ The **Quiz / Poll System** lets you run real-time multiple-choice polls during y
 
 ### Step 1: Open Quiz Admin
 
-1. Open **TimeCast Pro**
-2. From the main menu, open the **Quiz Admin** panel
+**⚙️ Settings → Connection → Quiz QRs** → open the **Quiz Admin** link (it can also be opened on a
+tablet or another PC by scanning its QR code).
 
-### Step 2: Create a Quiz Question
+### Step 2: Create the Questions
 
 **Option A: Manual Entry**
-1. Type your question in the question field
-2. Add answer options (A, B, C, D...)
-3. Click **"Add Question"**
+1. Click **➕ Add Manual**
+2. Choose the **Type**, write the **Question** and the **Options**
+   (for a Quiz, click the circle next to the correct answer)
+3. Optional: **Time Limit** (minutes, 0 = use the default), **Points**, **Image URL**
+4. Click **Save**
 
 **Option B: Import from Google Sheets**
-1. Start from the quiz template (make a copy of it) — the labels are in **column A**
+1. Start from the quiz template (**⬇️ Template**, make a copy of it) — the labels are in **column A**
    (Question, Type, Option A–G, Correct, Time Limit, Points, Image URL) and **each column
    is one quiz**
 2. Google Sheets → **Share** → **Anyone with the link** → **Viewer**, and copy the sheet's
    **normal link** (`.../spreadsheets/d/<long ID>/edit...`) — a "Publish to web" link does
    **not** work
-3. Quiz Admin → **"Import from Google Sheets"** → paste the link
+3. Quiz Admin → **📊 Quiz Import** → paste the link → **🔗 Connect & Import**
+
+While connected, changes in the sheet are picked up automatically (every 30 seconds, or
+**🔄 Refresh**). Edit / Delete of single questions is done in the sheet, not in Quiz Admin.
 
 ### Step 3: Choose Voting Mode
 
-**Local Mode (no license required):**
-```
-http://[YOUR-IP]:3000/quiz
-```
-- Audience must be on the same WiFi/LAN
+In the **🌐 Remote Voting QR** box of Quiz Admin:
 
-**Remote QR Mode (available during trial or with Pro license):**
-- Click **"🌐 Remote Voting QR"**
-- Click **"Generate New QR"**
-- Display the QR on screen
+- **🌐 Remote** (during the trial or with a license, needs internet): the audience votes at
+  `https://timecast.eu/vote/<session code>` from any network, including mobile data
+- **📍 Local**: the audience must be on the same Wi-Fi / LAN as TimeCast Pro
+  (`http://<your IP>:3000/quiz-vote.html`)
 
-### Step 4: Start the Poll
+Show the QR code on screen (**⚙️ Settings → Connection → Quiz QRs**, or the Public Display).
 
-1. Select the question you want to run
-2. Set the timer duration (e.g., 60 seconds)
-3. Click **"Quizzes Accepted"** toggle (turns green)
-4. Timer starts → audience can vote
-5. Results appear live in **quiz-results** overlay
+### Step 4: Run a Question
+
+1. In the main TimeCast window, press **Quizzes Accepted** (the acceptance button next to
+   *Questions Accepted*)
+2. In Quiz Admin, press **▶️ Start Voting** on the question
+3. The timer runs; the audience votes; results update live
+4. Voting stops when the time ends, or with **⏹️ Stop Voting**
+5. When you have finished with the quiz, press **Quizzes Denied** in the main window
+
+⚠️ **Start Voting** works only while **Quizzes Accepted** is on — otherwise a message says that
+quizzes are not being accepted.
 
 ---
 
 ## 🖥️ Results Display
 
-Open the **Quiz Results** page to show live results:
+- **📺 View Results** in Quiz Admin, or
+- **Public Display Source → Quiz** in the main window, or
+- open `http://localhost:3000/quiz-results.html` (from another device: `http://<your IP>:3000/quiz-results.html`)
 
-```
-http://localhost:3000/quiz-results
-```
-
-**Features:**
-- Animated bar chart showing vote percentages
-- Live updates as votes come in
-- Countdown timer visible to audience
-- Clean, projection-ready design
-
-**In vMix / OBS:**
-- Add as Browser Source: `http://localhost:3000/quiz-results`
-- Recommended resolution: 1920×1080
+**In vMix / OBS:** add it as a Browser Source, e.g. `http://localhost:3000/quiz-results.html`
+at 1920×1080.
 
 ---
 
-## ⏱️ Timer Controls
+## ⏱️ Voting Time
 
-During an active quiz, the timer can be adjusted without stopping the poll:
+| Setting / button | What it does |
+|---|---|
+| **⏱️ Default Voting Time** (Quiz Actions) | Time per question — default **2 minutes** |
+| **Individual times** | Use the **Time Limit** of each question instead |
+| **+1 / −1** (next to the TIMER) | Add or remove a minute while voting runs |
 
-| Button | Action |
-|--------|--------|
-| **▶️ Start** | Begin countdown |
-| **⏸️ Pause** | Freeze timer (voting continues) |
-| **🔄 Reset** | Restart timer to original duration |
-| **➕ (+1 min)** | Add 1 minute to remaining time |
-| **➖ (-1 min)** | Remove 1 minute from remaining time |
-
-**Note:** The +/- adjustments are reflected in real-time on the quiz-results page and in Bitfocus Companion.
+The changes are shown on the results page and in Bitfocus Companion.
 
 ---
 
 ## 🌐 Remote Voting via QR Code
 
-### How it Works
+1. Remote mode creates a **session**; its QR code leads to `timecast.eu/vote/<code>`
+2. The votes reach your TimeCast Pro in real time
+3. The session is valid for **7 days**, or until you create a new one
 
-During the **30-day trial** or with a **Pro license**, voting is relayed through **timecast.eu** so anyone with internet access can participate:
+**🔄 Generate New QR** creates a new session. Before that, a dialog warns that it will
+**clear all statistics** (votes and participant data), **reset the leaderboard** and require the
+remote audience to **scan again**. Your questions are kept. Export Excel / PDF first if you need
+the results.
 
-1. Click **"Generate New QR"** in Quiz Admin
-2. A unique **Session Code** is created (e.g., `ZCYAHREW`)
-3. Audience visits: `timecast.eu/vote/ZCYAHREW`
-4. Votes are relayed to your TimeCast Pro in real-time
-
-### Session Rules
-
-- Sessions are valid for **7 days**
-- Generating a new QR **invalidates** the previous one
-- Sessions survive app restarts — no need to regenerate
-- Expiry countdown shown in admin: "Expires 3d 8h 12m"
-
-### Without Trial or License (Core Mode)
-
-If the app is in Core Mode (post-trial, no license):
-- Remote QR mode is automatically disabled
-- System falls back to **local network mode**
-- Local URL is shown instead of QR code
+**Without trial or license (Core Mode):** remote voting is not available; quiz acceptance is
+disabled in Core Mode.
 
 ---
 
-## 🎛️ Mode Isolation (Mode C)
+## 🎛️ While Quizzes Are Accepted
 
-When **Quizzes Accepted** is active, TimeCast Pro enters **Quiz Mode (Mode C)**:
+- ⛔ **Start / Pause** and **Reset** of the conference timer are locked — press **Quizzes Denied** first
+- ⛔ **Questions** acceptance is switched off automatically (only one of the two at a time);
+  a question that is on screen is hidden
+- **Quizzes Denied** stops any running vote and unlocks the timer controls
+- When the conference timer runs a marker normally, acceptance is switched off automatically
 
-- ⛔ **Timer controls locked** (Play/Pause, Reset, Next Event grayed out)
-- ⛔ **No active marker** shown on the conference timeline
-- ✅ **Markers can be freely edited** — won't affect the admin preview during the poll
-- ✅ **Questions mode (Mode B) is automatically disabled** — only one mode at a time
+---
 
-When the poll ends (Quizzes Denied):
-- Conference timer controls are restored
-- Previously active marker is restored
-- Application returns to Mode A (normal operation)
+## 👤 Participants
+
+- **👤 Required Fields** (Quiz Actions): Name, Company, Dept, Email — or none
+- **🏆 Leaderboard (Top 5)**, and **View All** for the full list
+- Counters for **📍 Local voters** and **🌐 Online voters**
 
 ---
 
 ## 📊 Best Practices
 
 **Before the event:**
-- ✅ Test full voting flow (submit test vote, verify results appear)
-- ✅ Pre-load all quiz questions
-- ✅ Set up quiz-results as a browser source in vMix/OBS
-- ✅ Verify QR code works on a mobile device
+- ✅ Test the full flow with a phone (Quizzes Accepted → Start Voting → vote → results)
+- ✅ Prepare all questions in advance
+- ✅ Set up the results page as a Browser Source in vMix / OBS if needed
+- ✅ Check the QR code on a phone that is **not** on your Wi-Fi (mobile data) if you use Remote mode
 
 **During the event:**
-- ✅ Display QR code on screen 30 seconds before opening voting
-- ✅ Use +/- buttons to extend time if audience needs more time
-- ✅ Keep an eye on incoming vote count in the admin panel
+- ✅ Show the QR code a little before you start voting
+- ✅ Use **+1** if the audience needs more time
+- ✅ Watch the voter counters in Quiz Admin
 
-**After the poll:**
-- ✅ Click "Quizzes Denied" to close voting and return to conference timer
-- ✅ Screenshot or export results if needed
+**After the quiz:**
+- ✅ **Quizzes Denied** to return to the conference timer
+- ✅ **📤 Export Excel** / **📄 Export PDF** for the results
 
 ---
 
 ## ❌ Troubleshooting
 
+### "Start Voting" shows "Quizzes are currently not being accepted"
+
+Press **Quizzes Accepted** in the main TimeCast window first.
+
 ### Votes not appearing
 
-1. Check that **"Quizzes Accepted"** toggle is green
-2. Verify the audience is using the correct URL or QR code
-3. Check internet connection (for remote voting mode)
+1. Check that voting is running for that question (**▶️ Start Voting**, timer counting)
+2. Local mode: the phones must be on the **same network** as TimeCast Pro
+3. Remote mode: TimeCast Pro needs internet
 
-### QR code not working
+### No remote QR code
 
-1. Generate a new QR (click "Generate New QR")
-2. Verify you are in trial period or have an active license (Settings → License)
-3. Check that the session hasn't expired (7-day limit)
+1. Check that you are in the trial period or have an active license (⚙️ Settings → License)
+2. Check the internet connection of the TimeCast computer
+3. Press **🔄 Generate New QR** (this clears the statistics — see above)
 
 ### Results page not updating
 
-1. Refresh the quiz-results page
-2. Verify TimeCast Pro is running on port 3000
-3. Check browser console for errors
+1. Refresh the results page
+2. Check that TimeCast Pro is running (the page is served on port 3000)
 
 ---
 
@@ -197,4 +185,4 @@ When the poll ends (Quizzes Denied):
 
 **Next:** [Questions System →](Questions-System)
 
-**Version:** 12.14.3 | **Last Updated:** September 2026
+**Last Updated:** September 2026
