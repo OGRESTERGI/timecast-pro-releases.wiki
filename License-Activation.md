@@ -10,7 +10,6 @@ Learn how to activate, manage, and troubleshoot your TimeCast Pro license.
 |------|----------|----------|-------|
 | **Trial** | 30 days | 1 | Free |
 | **Standard** | 1 Year | 1 | Purchase at timecast.eu |
-| **Lifetime** | Forever | 1 | Purchase at timecast.eu |
 
 **Note:** One license = one computer at a time. You can deactivate and transfer to another machine.
 
@@ -59,7 +58,7 @@ Check activation status:
    ```
    ✅ Licensed to: Your Name
    📧 Email: your@email.com
-   📅 Expires: DD MMM YYYY (or "Never" for lifetime)
+   📅 Expires: DD MMM YYYY
    💻 Machine: 1/1
    ```
 

@@ -57,15 +57,12 @@ Quick answers to common questions about TimeCast Pro.
 
 **A:** Check current pricing at [timecast.eu](https://timecast.eu)
 
-**License Types:**
-- **Standard (1 Year)** - Annual subscription
-- **Lifetime** - One-time payment, never expires
+**License:** a **1-year subscription** (annual licences only).
 
-Both license types:
 - ✅ Full features unlocked
-- ✅ One machine at a time
-- ✅ Can deactivate and transfer to another PC
-- ✅ Free updates during license period
+- ✅ Unlimited computers, but **one active at a time**
+- ✅ Deactivate on one PC and activate on another
+- ✅ Free updates during the licence period
 
 ---
 
