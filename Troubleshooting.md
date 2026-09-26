@@ -446,16 +446,12 @@ Common issues and solutions for TimeCast Pro.
    - Click to enable (should turn green)
    - Core Mode (post-trial): Feature disabled — activate license to enable
 
-2. **Check API settings**:
-   - Menu → **Settings** → **Questions API**
-   - Verify port number (default: 3000)
-   - Click **"Test API"**
+2. **Check the QR / network**:
+   - **Local QR**: the phone must be on the same network as the TimeCast computer
+   - **Remote QR**: the TimeCast computer needs internet and a trial or licence
+   - **Help → System Status** shows internet, licence and relay status in one place
 
-3. **Test with browser**:
-   - Open browser
-   - Visit: `http://localhost:3000/questions`
-   - Should show JSON with questions
-   - If error → API not running
+3. **Open the Q&A Admin** (🎛️ Open Q&A Admin) — new questions appear there under *Pending approval*
 
 4. **Restart application**:
    - Close TimeCast Pro

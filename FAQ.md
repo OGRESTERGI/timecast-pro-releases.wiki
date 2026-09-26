@@ -257,8 +257,8 @@ Both license types:
 - ✅ Real-time submission
 - ✅ Auto-timer (configurable)
 - ✅ Approve/deny controls
-- ✅ Priority queue
-- ✅ Archive system
+- ✅ Filters & sorting (pending / approved / rejected / answered)
+- ✅ Export to Excel / PDF
 - ✅ Remote QR voting (Pro license)
 
 **Setup:**
@@ -589,9 +589,8 @@ C:\Users\YourName\AppData\Roaming\sovereign-event-timer\
 
 **After Event:**
 1. ✅ Export event data
-2. ✅ Save session (Ctrl+S)
-3. ✅ Disable Auto-monitor
-4. ✅ Archive questions
+2. ✅ Files → Full Conference Export (Ctrl+S)
+3. ✅ Export the questions (Excel / PDF) from the Q&A Admin
 
 **See:** [Getting Started Guide](Getting-Started) για detailed workflow.
 
