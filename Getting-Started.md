@@ -16,7 +16,7 @@ This guide will help you install and configure TimeCast Pro for the first time.
 3. Optionally create a desktop shortcut (right-click → Send to → Desktop)
 
 **System Requirements:**
-- Windows 10/11 (64-bit)
+- Windows 11 (64-bit) — Windows 10 may work but is not officially supported
 - 8GB RAM minimum (16GB recommended)
 - Internet connection (for license activation)
 

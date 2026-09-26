@@ -5,8 +5,9 @@
 TimeCast Pro is a **portable application** - no installation required!
 
 ### Step 1: Download
-1. Go to [timecast.eu](https://timecast.eu)
-2. Click **Download** button
+1. Go to [timecast.eu](https://timecast.eu) or the
+   [Releases page](https://github.com/OGRESTERGI/timecast-pro-releases/releases/latest)
+2. Download **TimeCast Pro ConferenceTimer-vX.X.X.exe**
 3. Save the `.exe` file to your preferred location
 
 ### Step 2: Run
@@ -21,13 +22,14 @@ That's it! No installation wizard, no registry changes, no admin rights needed.
 ## Recommended Setup
 
 ### Folder Location
-Create a dedicated folder:
-```
-C:\TimeCast Pro\
-  ├── TimeCast Pro ConferenceTimer.exe
-  ├── TimeCast-Template.xlsx (auto-created)
-  └── settings.json (auto-created)
-```
+Put the `.exe` wherever you like (e.g. `C:\TimeCast Pro\`). Nothing is written next to it —
+TimeCast Pro keeps its data here:
+
+| Where | What |
+|---|---|
+| `%APPDATA%\sovereign-event-timer\` | Settings, auto-save, trial / license status, session logs |
+| `Documents\TimeCast Pro\` | Files you may need: vMix display file, Questions / Quiz exports |
+| `Documents\TimeCast Exports\` | Timeline exported to Excel |
 
 ### Desktop Shortcut
 Right-click the `.exe` → Send to → Desktop (create shortcut)
@@ -40,10 +42,11 @@ Run TimeCast Pro → Right-click taskbar icon → Pin to taskbar
 ## First Launch
 
 ### What Happens
-1. **Splash screen** appears (loading indicator)
-2. **Trial activation** - 30-day trial starts automatically
-3. **Main window** opens
-4. **Settings** load from defaults or previous session
+1. A **"Please wait…"** picture appears within about 1–2 seconds while the app unpacks
+2. The **splash screen** appears (loading indicator)
+3. **Trial activation** - 30-day trial starts automatically
+4. The **main window** opens
+5. Your previous session can be restored with **⏮️ Recall** (⚙️ Settings → Configuration)
 
 ### Trial Period
 - **Duration**: 30 days
@@ -85,17 +88,16 @@ Allow TimeCast Pro through firewall:
 3. Allow an app through firewall
 4. Add TimeCast Pro
 
-**Required Ports:**
-- **3000** - Web server (admin interface)
-- **8088** - vMix API (optional)
-- **55443** - Yeelight discovery (optional)
+**Ports:**
+- **3000** (TCP, incoming) - TimeCast web server: phones, tablets, other PCs, vMix Data Source URLs
+- **8088** (TCP, outgoing) - vMix's own API on the vMix computer (optional)
+- **1982** (UDP) and **55443** (TCP) - Yeelight discovery and control (optional)
 
 ### Local Network Access
 To access TimeCast from other devices:
-1. Open Settings (gear icon)
-2. Go to **Connection** tab
-3. Note your IP address
-4. Other devices connect via browser to `http://YOUR_IP:3000`
+1. Open **⚙️ Settings → Connection**
+2. Scan a QR code or copy a link (timer, admin panel, timetable…)
+3. Other devices on the same network open it in their browser (`http://YOUR_IP:3000/...`)
 
 ---
 
@@ -106,16 +108,13 @@ To access TimeCast from other devices:
 - **Monitor 2**: Timer display (HDMI to projector/screen)
 
 ### Setup Steps
-1. Connect second monitor
-2. In TimeCast: **View → Toggle HDMI Timer**
-3. Drag timer window to second monitor
-4. Click **Fullscreen** button or press F11
+1. Connect the second monitor (the list of screens updates by itself)
+2. In TimeCast: **View → Toggle HDMI Timer** (**Ctrl+H**), or **📺 Open HDMI Timer** in
+   ⚙️ Settings → Connection, where you can also pick the screen
+3. Two separate windows can be used: the **Timer** (for the speaker) and the **Public Display**
+   (for the audience), each on the monitor you choose
 
-### Window Memory
-TimeCast remembers:
-- Window positions
-- Monitor assignments
-- Fullscreen states
+The chosen screens are kept in the saved session and come back with **⏮️ Recall** / JSON import.
 
 ---
 
@@ -127,9 +126,9 @@ No activation needed - all features available for 30 days.
 ### After Purchase
 1. You receive license key via email
 2. Open TimeCast Pro
-3. Click **Settings** → **License** tab
+3. **⚙️ Settings → License** tab
 4. Enter license key
-5. Click **Activate**
+5. Click **🚀 Activate License**
 
 ### License Details
 - **Duration**: 1 year subscription
@@ -142,21 +141,21 @@ No activation needed - all features available for 30 days.
 ## Updating TimeCast Pro
 
 ### Automatic Notification
-- TimeCast checks for updates on startup
-- Notification appears if new version available
+- TimeCast checks for updates 30 seconds after startup, then every 6 hours
+- When a new version exists, the menu item **Check for Updates** becomes
+  **🔴 New Version Available vX.X.X**
 
 ### Manual Update
-1. Download new `.exe` from timecast.eu
+1. Download the new `.exe` from timecast.eu or the Releases page
 2. Close current TimeCast Pro
 3. Replace old `.exe` with new one
 4. Run new version
 5. Settings are preserved
 
 ### Settings Preservation
-Your settings survive updates:
-- Timer configurations
-- Color schemes
-- Connection settings
+Settings live in `%APPDATA%\sovereign-event-timer\`, not in the `.exe`, so they survive updates:
+- Display settings, language
+- The last auto-saved session (**⏮️ Recall**)
 - License remains active
 
 ---
@@ -167,14 +166,17 @@ Since TimeCast Pro is portable:
 1. Close the application
 2. Delete the `.exe` file
 3. Delete the folder (if you created one)
-4. Optional: Delete settings from AppData
+4. Optional: Delete the data folders
 
 ### Complete Removal
-To remove all traces:
+To remove all traces, delete:
 ```
-Delete: %APPDATA%\TimeCast Pro\
+%APPDATA%\sovereign-event-timer\
+Documents\TimeCast Pro\
+Documents\TimeCast Exports\
 ```
-This removes cached settings and preferences.
+⚠️ If you have an active license, **deactivate** it first (⚙️ Settings → License →
+**🔓 Deactivate Machine**) so that you can activate it on another computer.
 
 ---
 
@@ -182,7 +184,7 @@ This removes cached settings and preferences.
 
 ### App Won't Start
 - **Check RAM**: Need 8 GB minimum
-- **Check Windows**: Need Windows 11
+- **Check Windows**: Windows 11 (64-bit); Windows 10 may work but is not officially supported
 - **Try Admin**: Right-click → Run as Administrator
 - **Check Antivirus**: Add exception
 
@@ -211,19 +213,16 @@ This removes cached settings and preferences.
 - Response: Within 24-48 hours
 - Include: Error messages, screenshots
 
-### Community
-- GitHub Wiki: Documentation and guides
-- Regular updates with new features
 
 ---
 
 ## Next Steps
 
 After installation:
-1. **Explore interface** - Click around, discover features
-2. **Watch tutorials** - Check timecast.eu for guides
-3. **Try integrations** - Connect to vMix or Google Sheets
-4. **Customize** - Adjust colors, fonts, settings
-5. **Test everything** - Use full trial period to evaluate
+1. **[Getting Started](Getting-Started)** - Your first timer in a few minutes
+2. **[User Guide](User-Guide)** - Everything in detail
+3. **Try integrations** - [vMix](vMix-Integration), [Google Sheets](Google-Sheets-Integration)
+4. **Customize** - Background colour, font, logo, sound
+5. **Test everything** - Use the full trial period to evaluate
 
 Enjoy your 30-day trial! 🎉
