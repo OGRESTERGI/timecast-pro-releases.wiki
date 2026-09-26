@@ -55,9 +55,12 @@ Run TimeCast Pro → Right-click taskbar icon → Pin to taskbar
 - **No registration** needed
 
 ### After Trial
-When your 30-day trial expires, a grace period dialog appears with two options:
-- **Activate License** - Enter your license key to continue with all features
-- **Continue with Core Mode** - Free but restricted (basic timer only, no markers, no settings, English only)
+When your 30-day trial expires, a **"Trial Period Expired"** dialog appears at every startup, with a
+5-minute countdown:
+- **🔑 Enter License Key** - Continue with all features
+- **🛒 Buy License**
+- **⚙️ Go with Core** - Free but restricted (basic timer only, no markers, no settings, English only)
+- **🚪 Exit**
 
 ---
 

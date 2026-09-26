@@ -9,9 +9,10 @@ Learn how to activate, manage, and troubleshoot your TimeCast Pro license.
 | Type | Duration | Machines | Price |
 |------|----------|----------|-------|
 | **Trial** | 30 days | 1 | Free |
-| **Standard** | 1 Year | 1 | Purchase at timecast.eu |
+| **Standard** | 1 Year | Any number of PCs, **one active at a time** | Purchase at timecast.eu |
 
-**Note:** One license = one computer at a time. You can deactivate and transfer to another machine.
+**Note:** Install on as many computers as you like; the license is active on one at a time.
+Deactivate it on one PC to activate it on another.
 
 ---
 
@@ -21,46 +22,37 @@ Learn how to activate, manage, and troubleshoot your TimeCast Pro license.
 
 After purchasing from [timecast.eu](https://timecast.eu):
 
-1. Check your **email inbox**
-2. Subject: *"Your TimeCast Pro License Key"*
+1. Check your **email inbox** (and the spam folder)
+2. Subject: *"Your TimeCast Pro License Key & Customer Portal Access"*
+   (or *"Your New TimeCast Pro License Key"* if you already have a customer account)
 3. License format: `TC-2025-XXXXXXXX`
 
-**Example:**
-```
-License Key: TC-2025-A3F7B2C9
-Email: your@email.com
-Password: xxxxxxxx (for customer portal)
-```
+The first email also contains the **password of the Customer Portal**. Customers who already have
+an account keep their existing password.
 
 ---
 
 ### Step 2: Activate in TimeCast Pro
 
-**On First Launch:**
-1. Click **"Activate License"** button
-2. Enter your **License Key**
-3. Click **"Activate"**
+1. **⚙️ Settings → License** tab
+   (or **TimeCast™ Pro → About** (Ctrl+I) → **Activate License**, which opens the same place)
+2. Enter your **License Key** — copy-paste it from the email
+3. Click **🚀 Activate License**
 4. ✅ Success! App is now licensed
 
-**After Installation:**
-1. Menu → **Help** → **About TimeCast Pro**
-2. Click **"Activate License"** button
-3. Enter license key
-4. Click **"Activate"**
+After the trial has expired, the startup dialog has a **🔑 Enter License Key** button as well.
 
 ---
 
 ### Step 3: Verify Activation
 
 Check activation status:
-1. Menu → **Help** → **About TimeCast Pro**
-2. You should see:
-   ```
-   ✅ Licensed to: Your Name
-   📧 Email: your@email.com
-   📅 Expires: DD MMM YYYY
-   💻 Machine: 1/1
-   ```
+1. **TimeCast™ Pro → About** (Ctrl+I)
+2. You should see **✅ Licensed Product**, with the owner, **Expires in N days** and your
+   license key
+
+The same status is shown in **⚙️ Settings → License → 📄 Current License Status**
+(**🔄 Refresh Status** checks again).
 
 ---
 
@@ -74,17 +66,16 @@ Check activation status:
 ### How to Deactivate
 
 **Method 1: From Application (Recommended)**
-1. Menu → **Help** → **About TimeCast Pro**
-2. Click **"Deactivate License"** button
+1. **⚙️ Settings → License** tab
+2. Click **🔓 Deactivate Machine**
 3. Confirm deactivation
 4. ✅ License released (can activate on another PC)
 
-**Method 2: From Customer Portal**
-1. Login at [timecast.eu/account](https://timecast.eu/account)
-2. View your licenses
-3. Click **"View Machines"** for specific license
-4. Click **"Deactivate"** next to machine
-5. ✅ Machine deactivated remotely
+**Method 2: From Customer Portal** — when you no longer have the old PC at hand
+1. Sign in at [timecast.eu/account](https://timecast.eu/account)
+2. Under each license you see its **🖥️ Activated Machines**
+3. Click **🔒 Deactivate** next to the machine and confirm
+4. ✅ Machine deactivated remotely
 
 **Method 3: Contact Support**
 - If you lost access to the machine
@@ -105,19 +96,15 @@ Manage all your licenses at: **[timecast.eu/account](https://timecast.eu/account
 - See active machines
 
 **Machine Management:**
-- View activated computers
+- View activated computers, with the date they were last seen
 - Deactivate machines remotely
-- Check last seen timestamps
 
-**License Lookup:**
-- Search by license key
-- Search by email
-- Search by machine fingerprint
+**Download:** the latest TimeCast Pro
 
 ### Login Credentials
 
 **Email:** Your purchase email  
-**Password:** Sent in welcome email
+**Password:** Sent in the email with your first license key
 
 **Forgot Password?**
 - Visit [timecast.eu/account](https://timecast.eu/account)
@@ -132,21 +119,21 @@ Manage all your licenses at: **[timecast.eu/account](https://timecast.eu/account
 - **Duration:** 30 days (full features)
 - **Machines:** 1 computer
 - **Features:** All features unlocked
-- **Offline:** 7-day grace period
+- **Starts:** automatically on first launch — no registration, no email
 
 ### How Trial Works
 
 **Day 0-30:**
 - ✅ All features available
-- ✅ Online validation every 24 hours
-- ✅ Can work offline for 7 days
 
 **Day 30 (Trial Expires):**
-- ⏰ 5-minute grace period
-- Dialog appears: "Trial Expired"
+- At every startup a **"Trial Period Expired"** dialog appears, with a **5:00** countdown —
+  the app closes when it reaches zero
 - Options:
-  - ✅ **Activate License** - Enter license key
-  - 🟣 **Continue with Core Mode** - Limited features
+  - 🔑 **Enter License Key**
+  - 🛒 **Buy License**
+  - ⚙️ **Go with Core** - Limited features (Core Mode)
+  - 🚪 **Exit**
 
 ### After Trial Expires
 
@@ -174,7 +161,8 @@ Manage all your licenses at: **[timecast.eu/account](https://timecast.eu/account
 
 ### What is Grace Period?
 
-If you lose internet connection (or server is down), TimeCast Pro allows **7 days of offline operation**.
+This is about an **activated license** (not the trial). If you lose internet connection (or the
+server is down), TimeCast Pro allows **7 days of offline operation**.
 
 **How It Works:**
 1. License validated online successfully
@@ -184,18 +172,16 @@ If you lose internet connection (or server is down), TimeCast Pro allows **7 day
 5. After 7 days → must reconnect to verify
 
 **Grace Period Countdown:**
-```
-📱 Offline Mode - Grace Period Active
-⏰ Time Remaining: 06:14:32:18 (DD:HH:MM:SS)
-```
+In **⚙️ Settings → License** the remaining offline time is shown as `DD:HH:MM:SS`
+(e.g. `06:14:32:18`).
 
 ---
 
 ## ❌ Troubleshooting Activation Issues
 
-### Error: "License key not found"
+### Error: "Invalid license"
 
-**Cause:** Typo in license key or invalid key
+**Cause:** Typo in the license key, or the license is not active
 
 **Solution:**
 1. Copy-paste license key (don't type manually)
@@ -205,9 +191,9 @@ If you lose internet connection (or server is down), TimeCast Pro allows **7 day
 
 ---
 
-### Error: "Maximum machines reached"
+### Error: "This license key is already active on another machine…"
 
-**Cause:** License already activated on another computer
+**Cause:** The license is active on another computer (one active at a time)
 
 **Solution:**
 1. **Option A:** Deactivate from other machine
@@ -236,9 +222,9 @@ If you lose internet connection (or server is down), TimeCast Pro allows **7 day
    - Open browser → visit timecast.eu
    - If site loads → internet is OK
 
-2. **Check Firewall:**
-   - Windows Firewall → Allow TimeCastPro.exe
-   - Antivirus → Whitelist TimeCast Pro
+2. **Check Firewall / Antivirus:**
+   - TimeCast Pro must be able to reach `https://timecast.eu`
+   - Antivirus or company proxy → allow TimeCast Pro
 
 3. **Retry Later:**
    - Server might be temporarily down
@@ -256,8 +242,8 @@ If you lose internet connection (or server is down), TimeCast Pro allows **7 day
 
 **Solution:**
 1. **Check Expiration:**
-   - Menu → Help → About
-   - See "Expires: DD MMM YYYY"
+   - **TimeCast™ Pro → About** (Ctrl+I)
+   - See "Expires in N days" / "Expired N days ago"
 
 2. **Renew License:**
    - Visit [timecast.eu](https://timecast.eu)
@@ -265,7 +251,6 @@ If you lose internet connection (or server is down), TimeCast Pro allows **7 day
    - New license key sent via email
 
 3. **Contact Support:**
-   - Expired recently? Ask for extension
    - Email: support@timecast.eu
 
 ---
@@ -283,7 +268,7 @@ If you lose internet connection (or server is down), TimeCast Pro allows **7 day
 ### What NOT to Do
 
 ❌ **Share license key** - Violates terms of service  
-❌ **Use on multiple PCs** - Only 1 machine at a time  
+❌ **Run on several PCs at once** - The license is active on one machine at a time  
 ❌ **Crack/bypass licensing** - Illegal and blocks updates  
 
 ---

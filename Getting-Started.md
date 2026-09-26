@@ -127,13 +127,13 @@ Now that you have TimeCast Pro running:
 ## ❓ Common First-Time Questions
 
 **Q: Can I use TimeCast Pro offline?**
-A: Yes! After initial activation, you can use it offline for 7 days (grace period).
+A: Yes. An activated license works offline for up to 7 days after the last online check. Remote features (e.g. the online Questions / Quiz QR codes) need internet.
 
 **Q: How many computers can I activate?**
-A: One license = one computer at a time. You can deactivate and move to another PC.
+A: Install on as many as you like; the license is active on one computer at a time. Deactivate it (⚙️ Settings → License) to move it to another PC.
 
 **Q: What happens after trial expires?**
-A: You get a 5-minute grace period, then you choose: **Activate License** (full features) or **Continue with Core Mode** (restricted basic timer). Core Mode is not a separate product — it's a fallback option within the same app.
+A: At startup a dialog gives you 5 minutes to choose: **🔑 Enter License Key** (full features), **🛒 Buy License**, or **⚙️ Go with Core** (Core Mode — restricted basic timer). Core Mode is not a separate product — it's a fallback option within the same app.
 
 **Q: Can I test vMix integration during trial?**
 A: Yes! All features are available during the 30-day trial.
