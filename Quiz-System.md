@@ -28,6 +28,11 @@ The audience votes from their phones by scanning a QR code; you run everything f
 **⚙️ Settings → Connection → Quiz QRs** → open the **Quiz Admin** link (it can also be opened on a
 tablet or another PC by scanning its QR code).
 
+**🌐 Language (v12.14.16+):** the Quiz & Poll Manager has its **own** selector, under its title —
+**English / Ελληνικά**. It is remembered on each device and does not change the language of the
+main admin or of the Q&A Admin. Switching it never interrupts a running vote. The quiz
+**PDF / Excel reports stay in English**.
+
 ### Step 2: Create the Questions
 
 **Option A: Manual Entry**
@@ -38,7 +43,7 @@ tablet or another PC by scanning its QR code).
 4. Click **Save**
 
 **Option B: Import from Google Sheets**
-1. Start from the quiz template (**⬇️ Template**, make a copy of it) — the labels are in **column A**
+1. Start from the quiz template (**⬇️ Template**, inside the Google Sheets import box; make a copy of it) — the labels are in **column A**
    (Question, Type, Option A–G, Correct, Time Limit, Points, Image URL) and **each column
    is one quiz**
 2. Google Sheets → **Share** → **Anyone with the link** → **Viewer**, and copy the sheet's
@@ -102,6 +107,11 @@ The changes are shown on the results page and in Bitfocus Companion.
 1. Remote mode creates a **session**; its QR code leads to `timecast.eu/vote/<code>`
 2. The votes reach your TimeCast Pro in real time
 3. The session is valid for **7 days**, or until you create a new one
+
+**When the session expires** (v12.14.16+), the QR code is replaced by **⏰ Session expired, create new** —
+in the Quiz Admin and on the results screen (projector) — so nobody scans a code that no longer
+works. Press **🔄 Generate New QR**. A new session is **never created automatically**, because it
+clears the statistics and the leaderboard. (The message may appear a few hours after the 7 days.)
 
 **🔄 Generate New QR** creates a new session. Before that, a dialog warns that it will
 **clear all statistics** (votes and participant data), **reset the leaderboard** and require the

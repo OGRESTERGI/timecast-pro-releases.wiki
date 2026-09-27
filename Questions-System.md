@@ -114,6 +114,9 @@ During the **30-day trial** or with a **Pro license**, the audience can send que
 - Questions travel through the **timecast.eu** relay server.
 - The QR opens a hosted form at `timecast.eu/questions/<session code>`.
 - A session stays active for **7 days**, or until you create a new QR.
+- **When it expires**, the relay stops accepting questions, and (v12.14.16+) the Q&A Admin and the QR display
+  page show **⏰ Session expired, create new** instead of the QR. Press **🔄 Generate New QR**
+  (it deletes the old questions — export them first if you need them).
 
 **Setup:** in the Q&A Admin choose **🌐 Remote Questions QR** and show the QR to the audience.
 
@@ -149,7 +152,8 @@ the licence / trial and the relay sessions in one place.
 ### The form does not open on a phone
 
 - **Local QR:** same network; Windows Firewall on the TimeCast computer must allow port **3000**.
-- **Remote QR:** the session may have expired (7 days) or a new QR was created — show the
+- **Remote QR:** if the Q&A Admin shows **⏰ Session expired, create new**, the 7-day session
+  has ended — press **🔄 Generate New QR**. Otherwise a new QR may have been created — show the
   current QR.
 
 ### The question timer does not start

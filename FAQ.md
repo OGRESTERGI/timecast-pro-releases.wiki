@@ -250,6 +250,7 @@ Start from the template (**⬇️ Download Template** in the Data tab).
 - The QR opens `timecast.eu/questions/<session code>`
 - A session is valid for **7 days**; **Generate New QR** starts a new session and **deletes all existing questions**
 - The session survives app restarts
+- After 7 days the QR is replaced by **⏰ Session expired, create new** (same for the Quiz voting QR)
 
 **Requirements:** active trial or Pro license, and internet on the TimeCast computer.
 
@@ -374,6 +375,9 @@ To bring the last saved state back (e.g. after a crash): **⏮️ Recall** in **
 ### Q: Can I change the interface language?
 
 **A:** Yes — **⚙️ Settings → Language**: **Ελληνικά** or **English**. The change applies immediately.
+
+The **Quiz & Poll Manager** has its own selector (🌐, under its title), remembered on each device.
+Quiz PDF / Excel reports are in English.
 
 **Note:** Core Mode (post-trial fallback) is English only.
 
