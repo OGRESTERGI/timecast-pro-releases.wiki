@@ -256,6 +256,21 @@ Start from the template (**⬇️ Download Template** in the Data tab).
 
 ---
 
+### Q: What happens to the QR codes if the internet goes down during the event?
+
+**A:** Nothing is lost (v13.2+). The online Questions and Quiz sessions stay valid — they end only
+after 7 days or with **🔄 Generate New QR** (do not press it to fix a connection problem).
+
+- **Venue network works, no internet:** the projector switches automatically to the **📍 Local QR**
+  (within ~20 seconds) so people in the room can continue, and returns to the **same** online QR
+  when the internet is back.
+- **The TimeCast computer is off the network** (cable unplugged / Wi-Fi off, v13.3+): the projector
+  **keeps the online QR**, because people with mobile data can still use it. The admin pages show
+  **⚠️ No network — possibly Wi-Fi and/or network cable disconnected**.
+- Questions sent online while TimeCast was offline arrive in the Q&A Admin when it reconnects.
+
+---
+
 ### Q: Can I customize the question submission form?
 
 **A:** You choose **which fields are required**. The form has: Name, Company, Department, E-Mail, **Question to** (a speaker or "General question"), Subject and the question text. In the Q&A Admin tick the required ones under *Required participant info*.

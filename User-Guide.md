@@ -333,7 +333,10 @@ not available.
 ### Save / load the whole conference
 
 - **Files → Full Conference Export (JSON)** — **Ctrl+S** — saves everything to a `.json` file
-- **Files → Full Conference Import (JSON)** — **Ctrl+O** — loads it back
+- **Files → Full Conference Import (JSON)** — **Ctrl+O** — loads it back. ⚠️ It **replaces** the current
+  timeline, messages and quizzes. **Success** appears only if everything was imported; otherwise
+  **⚠️ Import incomplete** lists exactly what was not imported (and stays on screen until you press OK).
+  Configurations with many quiz images or speaker photos (well over 10 MB) are supported (v13.1+).
 - **Files → Import Timeline Only** — **Ctrl+Shift+O** — loads only the timeline
 
 ### Export the timeline

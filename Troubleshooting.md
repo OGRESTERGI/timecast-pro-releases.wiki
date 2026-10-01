@@ -398,6 +398,12 @@ Tip: start from the template — **⚙️ Settings → Data → ⬇️ Download 
    - **Local QR**: the phone must be on the same network as the TimeCast computer
    - **Remote QR**: the TimeCast computer needs internet and a trial or licence
    - **Help → System Status** shows internet, licence and relay status in one place
+   - **⚠️ No connection to timecast.eu** (Q&A Admin / Quiz Admin): TimeCast Pro has no internet. The
+     projector shows the **📍 Local QR** automatically and the same online QR returns with the connection.
+   - **⚠️ No network — possibly Wi-Fi and/or network cable disconnected**: the TimeCast computer is off
+     the network. Reconnect the cable / Wi-Fi; the projector keeps the online QR meanwhile.
+   - Do **not** press **🔄 Generate New QR** for a connection problem — it deletes the questions and
+     replaces a QR that is still valid.
 
 3. **Open the Q&A Admin** (🎛️ Open Q&A Admin) — new questions appear there under *Pending approval*
 

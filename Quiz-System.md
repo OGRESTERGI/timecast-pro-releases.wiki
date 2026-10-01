@@ -111,7 +111,7 @@ The changes are shown on the results page and in Bitfocus Companion.
 **When the session expires** (v12.14.16+), the QR code is replaced by **⏰ Session expired, create new** —
 in the Quiz Admin and on the results screen (projector) — so nobody scans a code that no longer
 works. Press **🔄 Generate New QR**. A new session is **never created automatically**, because it
-clears the statistics and the leaderboard. (The message may appear a few hours after the 7 days.)
+clears the statistics and the leaderboard.
 
 **🔄 Generate New QR** creates a new session. Before that, a dialog warns that it will
 **clear all statistics** (votes and participant data), **reset the leaderboard** and require the
@@ -120,6 +120,21 @@ the results.
 
 **Without trial or license (Core Mode):** remote voting is not available; quiz acceptance is
 disabled in Core Mode.
+
+### 📶 If the internet drops during the event (v13.2+)
+
+The online session is **never** lost because of a connection problem. It ends only after
+**7 days** or when you press **🔄 Generate New QR**. **Do not press Generate New QR** to "fix" a
+connection problem — wait, and the **same** QR comes back by itself.
+
+| Situation | What the projector shows | What the operator sees in the Quiz Admin |
+|---|---|---|
+| Venue Wi-Fi / network works, **no internet** | the **📍 Local QR**, automatically (within ~20 seconds), so people in the room can keep voting | ⚠️ **No connection to timecast.eu** … the projector switches to the Local QR |
+| The TimeCast computer is **completely off the network** (cable unplugged, Wi-Fi off) — v13.3+ | the **online QR stays**: no phone could reach a Local QR, but people with **mobile data** can still use the online one | ⚠️ **No network — possibly Wi-Fi and/or network cable disconnected** |
+| The connection comes back | the **same online QR** again, automatically | ✅ … (internet OK) |
+
+A question that is started **while TimeCast Pro has no internet** cannot be sent to timecast.eu —
+it is answered on the local voting page only.
 
 ---
 
@@ -176,7 +191,10 @@ Press **Quizzes Accepted** in the main TimeCast window first.
 
 1. Check that you are in the trial period or have an active license (⚙️ Settings → License)
 2. Check the internet connection of the TimeCast computer
-3. Press **🔄 Generate New QR** (this clears the statistics — see above)
+3. If the Quiz Admin shows **⚠️ Cannot reach timecast.eu** or **⚠️ No network**, do **not** press
+   Generate New QR — the session is still there and the same QR returns with the connection
+   (see [If the internet drops](#-if-the-internet-drops-during-the-event-v132))
+4. Only if there is no session at all: press **🔄 Generate New QR** (this clears the statistics — see above)
 
 ### Results page not updating
 
