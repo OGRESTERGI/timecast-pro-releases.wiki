@@ -141,11 +141,15 @@ The online session is **never** lost because of a connection problem. It ends on
 **7 days** or when you press **🔄 Generate New QR**. **Do not press Generate New QR** to "fix" a
 connection problem — wait, and the **same** QR comes back by itself.
 
-| Situation | What the projector shows | What the operator sees in the Q&A Admin |
-|---|---|---|
-| Venue Wi-Fi / network works, **no internet** | the **📍 Local QR**, automatically (within ~20 seconds), so people in the room can keep sending questions | ⚠️ **No connection to timecast.eu** … the projector switches to the Local QR |
-| The TimeCast computer is **completely off the network** (cable unplugged, Wi-Fi off) — v13.3+ | the **online QR stays**: no phone could reach a Local QR, but people with **mobile data** can still use the online one | ⚠️ **No network — possibly Wi-Fi and/or network cable disconnected** |
-| The connection comes back | the **same online QR** again, automatically | ✅ … (internet OK) |
+- **The venue Wi-Fi / network works but there is no internet:** the projector automatically shows
+  the **📍 Local QR** (within ~20 seconds), so people in the room can keep sending questions over the venue
+  network. The Q&A Admin shows **⚠️ No connection to timecast.eu**.
+- **The TimeCast computer is completely off the network** (cable unplugged, Wi-Fi off — v13.3+): the
+  projector **keeps the online QR**, because no phone could reach a Local QR but people with
+  **mobile data** can still use the online one. The Q&A Admin shows
+  **⚠️ No network — possibly Wi-Fi and/or network cable disconnected**.
+- **The connection comes back:** the projector shows the **same online QR** again, automatically,
+  and the Q&A Admin shows **(internet OK)**.
 
 Questions sent through the online QR while TimeCast Pro was offline are kept on timecast.eu and
 appear in the Q&A Admin as soon as the connection returns.
