@@ -58,7 +58,8 @@ See [Keyboard Shortcuts](#keyboard-shortcuts).
    (a quick click does nothing — this prevents markers being created by accident)
 2. The **Create Marker** dialog opens, with the time already filled in
 3. Fill in the details:
-   - **Time** (`HH:MM`) and **Duration** (minutes)
+   - **Time** (`HH:MM`) and **Duration** (minutes). Since v13.5 you can also type `13.30`, `13,30`
+     or just `1330` / `930` — it becomes `13:30` / `09:30`. The same works in **Edit Marker**.
    - **Speaker**
    - **Title**
    - **Notes**

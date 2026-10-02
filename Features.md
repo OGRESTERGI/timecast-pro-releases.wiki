@@ -312,6 +312,7 @@ investigated even when the app closed without showing an error.
 - **Automatic crash detection** - A session that did not close cleanly is marked `-CRASHED` on the next start
 - **Freeze detection** - "Not Responding" states and failed internal processes are recorded
 - **Memory tracking** - A reading every 30 seconds, which distinguishes a gradual leak from a one-off crash
+- **Network and QR events (v13.5+)** - When the local network or the internet is lost or comes back, what the projectors showed, which online sessions existed, when online questions stopped and resumed, and how many Quiz votes were recovered after an outage — written only when something changes
 - **One-click reporting** - Help → 📧 Send Error Report attaches the relevant logs automatically, including an older crash rather than only the most recent one
 - **Separate retention** - Crashed and normal sessions are kept independently, so ordinary use never overwrites a crash report
 

@@ -353,6 +353,8 @@ Shortcut: press `Win + R`, paste `%AppData%\sovereign-event-timer` and press Ent
 ### Q: The app crashed — how do I report it?
 
 **A:** Reopen TimeCast Pro and use Menu → **Help** → **📧 Send Error Report**.
+If there is no internet at that moment, the report is saved on the computer (v13.5+) — send it again later,
+or email the `error-report-….json` file from **Help → 🗂️ Open Session Logs** to support.
 
 TimeCast Pro writes a detailed log for every session. If a session ends unexpectedly, its log is marked as crashed and the error report attaches it automatically — including an **older** crash, not only the most recent one. You do not need to find or attach any files yourself.
 

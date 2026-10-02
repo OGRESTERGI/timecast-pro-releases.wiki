@@ -397,7 +397,11 @@ Tip: start from the template — **⚙️ Settings → Data → ⬇️ Download 
 2. **Check the QR / network**:
    - **Local QR**: the phone must be on the same network as the TimeCast computer
    - **Remote QR**: the TimeCast computer needs internet and a trial or licence
-   - **Help → System Status** shows internet, licence and relay status in one place
+   - **Help → System Status** shows internet, licence and relay status in one place. Since v13.5 it also
+     shows what the projector shows right now for Quiz and Questions (online QR, 📍 Local QR during an
+     internet outage, online QR kept when the computer is off the network), an **expired** session (red),
+     📍 Local chosen in the Q&A Admin, and Quiz votes still waiting to be collected after an outage.
+     The local network address it shows is exactly the one in the 📍 Local QR codes.
    - **⚠️ No connection to timecast.eu** (Q&A Admin / Quiz Admin): TimeCast Pro has no internet. The
      projector shows the **📍 Local QR** automatically and the same online QR returns with the connection.
    - **⚠️ No internet — Local QR for now** (Q&A Admin, v13.4+): the page switched to Local only because of
@@ -558,6 +562,13 @@ TimeCast Pro keeps a **detailed log of every session**, so a crash is never lost
 The report automatically includes the log of the session that crashed, along with your version and system details. You do not need to find or attach any files yourself.
 
 > **Tip:** It also attaches an **older** crash, not only the most recent one. So if the app crashed yesterday and you only think to report it today, the useful log is still sent.
+
+**No internet when you send it? (v13.5+)** Nothing is lost:
+
+- A blue **📤 Sending error report…** appears at once. Pressing the menu again while it is sending shows **Already sending** — it does not send twice.
+- Without internet the report is **saved on the computer** as `error-report-<date-time>.json` in the logs folder (**Help → 🗂️ Open Session Logs**). Send it again when the connection is back, or email that file to support.
+- The message says why it failed: no internet connection; a secure-connection problem (usually a wrong date/time on the computer, or an antivirus / company firewall that inspects secure connections — the internet itself may be working); or a connection that broke while sending (the report may or may not have arrived).
+- The report also includes the network and QR status at that moment.
 
 ### Finding the log files yourself
 
