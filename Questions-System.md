@@ -154,6 +154,14 @@ connection problem — wait, and the **same** QR comes back by itself.
 Questions sent through the online QR while TimeCast Pro was offline are kept on timecast.eu and
 appear in the Q&A Admin as soon as the connection returns.
 
+**Local because of the connection vs. Local by choice (v13.4+):**
+
+- If the Q&A Admin switches to **📍 Local** by itself because there is no internet (for example when
+  TimeCast Pro is **started without internet**), it shows **⚠️ No internet — Local QR for now** and
+  returns to the **same online QR automatically** when the connection is back.
+- If **you** press **📍 Local**, that is your choice: it stays Local, even when the internet is fine,
+  until you press **🌐 Remote** again.
+
 The status line under the session in the Q&A Admin is **measured**: "(internet OK)" appears only
 when TimeCast Pro has actually reached timecast.eu.
 

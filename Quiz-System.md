@@ -140,6 +140,12 @@ connection problem — wait, and the **same** QR comes back by itself.
 A question that is started **while TimeCast Pro has no internet** cannot be sent to timecast.eu —
 it is answered on the local voting page only.
 
+**Online votes are not lost (v13.4+).** Phones keep voting on timecast.eu until the question's time
+runs out, even while TimeCast Pro is offline. If the question ends while TimeCast Pro has no internet,
+its online votes — with the participants' details and the leaderboard points — are collected
+**automatically** as soon as the connection returns, even if TimeCast Pro was closed and reopened in
+between. Results, Statistics, PDF and Excel then include them. Nothing needs to be pressed.
+
 ---
 
 ## 🎛️ While Quizzes Are Accepted

@@ -268,6 +268,10 @@ after 7 days or with **🔄 Generate New QR** (do not press it to fix a connecti
   **keeps the online QR**, because people with mobile data can still use it. The admin pages show
   **⚠️ No network — possibly Wi-Fi and/or network cable disconnected**.
 - Questions sent online while TimeCast was offline arrive in the Q&A Admin when it reconnects.
+- Quiz votes sent online while TimeCast was offline are collected automatically when it reconnects
+  (v13.4+) — even if the question already ended, and even if TimeCast Pro was restarted in between.
+- If TimeCast Pro is started **without internet**, the Q&A Admin and the projector switch to the
+  online QR by themselves as soon as the internet appears (v13.4+).
 
 ---
 

@@ -400,6 +400,8 @@ Tip: start from the template — **⚙️ Settings → Data → ⬇️ Download 
    - **Help → System Status** shows internet, licence and relay status in one place
    - **⚠️ No connection to timecast.eu** (Q&A Admin / Quiz Admin): TimeCast Pro has no internet. The
      projector shows the **📍 Local QR** automatically and the same online QR returns with the connection.
+   - **⚠️ No internet — Local QR for now** (Q&A Admin, v13.4+): the page switched to Local only because of
+     the connection; it returns to the same online QR by itself. Do not press Generate New QR.
    - **⚠️ No network — possibly Wi-Fi and/or network cable disconnected**: the TimeCast computer is off
      the network. Reconnect the cable / Wi-Fi; the projector keeps the online QR meanwhile.
    - Do **not** press **🔄 Generate New QR** for a connection problem — it deletes the questions and
