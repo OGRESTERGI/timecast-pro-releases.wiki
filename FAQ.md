@@ -181,7 +181,7 @@ Quick answers to common questions about TimeCast Pro.
 **A:** Yes. Both URLs (CSV and Text) work over the network:
 
 - Use the URLs shown in **⚙️ Settings → vMix → "App → vMix"** — they already contain the TimeCast computer's IP
-- Same local network; Windows Firewall on the **TimeCast** computer must allow port **3000**
+- Same local network; Windows Firewall on the TimeCast computer must allow TimeCast Pro: click **Allow** in the Windows prompt when it starts ([details](Troubleshooting#problem-phones-or-other-computers-cannot-connect))
 - The ready-made title can be downloaded on the vMix computer from `http://<TimeCast-IP>:3000/vmix/TimeCast%20Timer.gtzip`
 
 **See:** [vMix Integration Guide](vMix-Integration)

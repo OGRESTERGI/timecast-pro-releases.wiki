@@ -90,16 +90,10 @@ Common issues and solutions for TimeCast Pro.
    - Visit [timecast.eu](https://timecast.eu)
    - If site loads → internet OK
 
-2. **Check firewall**:
-   - **Windows Firewall:**
-     - Settings → Privacy & Security → Windows Security
-     - Firewall & network protection
-     - Allow an app through firewall
-     - Add **TimeCast Pro ConferenceTimer.exe**
-
-   - **Antivirus:**
-     - Add TimeCast Pro to whitelist
-     - Check if antivirus blocked connection
+2. **Check company firewall / proxy / antivirus**:
+   - Windows Firewall does not block TimeCast Pro's outgoing connections to the licence server; a company
+     firewall, proxy or antivirus may.
+   - **Help → System Status** → **Internet** shows whether timecast.eu can be reached, and how fast.
 
 3. **Retry activation**:
    - Wait 5 minutes
@@ -277,8 +271,7 @@ Common issues and solutions for TimeCast Pro.
    - If not loading → vMix Web Controller not enabled
 
 6. **Firewall settings**:
-   - Allow vMix through Windows Firewall
-   - Allow TimeCast Pro through Windows Firewall
+   - On the **vMix** computer: allow vMix through Windows Firewall (TimeCast Pro connects *to* vMix)
 
 **See:** [vMix Integration Guide](vMix-Integration) για detailed setup.
 
@@ -395,7 +388,8 @@ Tip: start from the template — **⚙️ Settings → Data → ⬇️ Download 
    - Core Mode (post-trial): Feature disabled — activate license to enable
 
 2. **Check the QR / network**:
-   - **Local QR**: the phone must be on the same network as the TimeCast computer
+   - **Local QR**: the phone must be on the same network as the TimeCast computer, and Windows Firewall
+     must allow TimeCast Pro — see [Phones or other computers cannot connect](Troubleshooting#problem-phones-or-other-computers-cannot-connect)
    - **Remote QR**: the TimeCast computer needs internet and a trial or licence
    - **Help → System Status** shows internet, licence and relay status in one place. Since v13.5 it also
      shows what the projector shows right now for Quiz and Questions (online QR, 📍 Local QR during an
@@ -417,6 +411,39 @@ Tip: start from the template — **⚙️ Settings → Data → ⬇️ Download 
    - Close TimeCast Pro
    - Reopen
    - Check Questions panel
+
+---
+
+## 📶 Network Access Issues
+
+### Problem: Phones or other computers cannot connect
+
+**Symptoms:**
+- The 📍 Local QR code does not open on phones — while the TimeCast computer itself opens it fine
+- vMix, Companion or a tablet on another computer cannot reach TimeCast Pro
+
+**Why:** TimeCast Pro is a portable app: it runs from a new temporary folder at every start, so
+**Windows Firewall asks every time** whether to allow it on the network. Windows pre-selects the type of
+the network you are on — leave it as it is and click **Allow**.
+
+Phones are blocked when:
+- **Cancel** was clicked in that Windows prompt, or a different network type was ticked
+- The computer joined another network **after** TimeCast Pro started — e.g. started at the office, then
+  connected to the venue Wi‑Fi, which Windows usually treats as **Public**
+
+**Solutions:**
+1. **Close and reopen TimeCast Pro**, and click **Allow** in the Windows prompt.
+2. Since v13.6, TimeCast Pro **warns you** when Windows Firewall blocks phones, and **Help → System Status**
+   shows it in the **Phones → this PC** row, together with the network type.
+3. Phone and computer must be on the **same network** (same router / Wi‑Fi). Guest Wi‑Fi networks often
+   keep devices apart from each other — use the main network.
+4. "Allow an app through firewall" in Windows Security does **not** help: the app's path changes at every start.
+5. Company computers: an IT policy or another firewall / antivirus may block it (System Status lists another
+   installed firewall). Ask IT to allow incoming TCP 3000–3009 from the local network.
+
+**Port:** TimeCast Pro uses port **3000**. If another program already uses it, TimeCast Pro starts on the
+next free port (up to 3009), tells you at startup, and System Status shows the port in use — update Companion,
+vMix URLs and bookmarks for that session, or close the other program and restart TimeCast Pro.
 
 ---
 

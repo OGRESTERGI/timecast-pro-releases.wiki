@@ -82,17 +82,16 @@ Some antivirus may flag the app:
 
 ## Network Setup
 
-### Firewall Configuration
-Allow TimeCast Pro through firewall:
-
-**Windows Defender Firewall:**
-1. Open Windows Security
-2. Firewall & network protection
-3. Allow an app through firewall
-4. Add TimeCast Pro
+### Firewall
+When TimeCast Pro starts, Windows asks whether to allow it on the network — leave the network type that
+Windows pre-selects and click **Allow**. It asks at **every** start, because the portable app runs from a new
+temporary folder each time (so "Allow an app through firewall" in Windows Security does not help).
+If phones cannot connect, see [Troubleshooting → Phones or other computers cannot connect](Troubleshooting#problem-phones-or-other-computers-cannot-connect).
 
 **Ports:**
-- **3000** (TCP, incoming) - TimeCast web server: phones, tablets, other PCs, vMix Data Source URLs
+- **3000** (TCP, incoming) - TimeCast web server: phones, tablets, other PCs, vMix Data Source URLs.
+  If another program already uses 3000, TimeCast Pro takes the next free port (up to 3009), tells you at
+  startup, and shows it in **Help → System Status**
 - **8088** (TCP, outgoing) - vMix's own API on the vMix computer (optional)
 - **1982** (UDP) and **55443** (TCP) - Yeelight discovery and control (optional)
 

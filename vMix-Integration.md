@@ -40,8 +40,7 @@ You need two things:
   On the TimeCast computer it is in `Documents\TimeCast Pro\`. On another computer, open
   `http://<TimeCast-IP>:3000/vmix/TimeCast%20Timer.gtzip` in a browser there to download it.
 
-vMix on another computer: both PCs must be on the same network, and Windows Firewall on the
-TimeCast computer must allow port **3000**.
+vMix on another computer: both PCs must be on the same network, and Windows Firewall on the TimeCast computer must allow TimeCast Pro: click **Allow** in the Windows prompt when it starts ([details](Troubleshooting#problem-phones-or-other-computers-cannot-connect)).
 
 💡 **Inside the app there is an illustrated version of these steps, with your URLs filled in:**
 **⚙️ Settings → vMix tab → "App → vMix" → "📖 Step-by-step guide with screenshots"**.
@@ -157,8 +156,7 @@ The URL returns only the time, e.g. `14:33`, or `+1:05` when the speaker is in o
 While a Questions or Quiz timer is running, it shows that timer instead of the main one.
 
 Tips:
-- Both computers must be on the **same network**, and Windows Firewall on the TimeCast PC must
-  allow port **3000**.
+- Both computers must be on the **same network**, and Windows Firewall on the TimeCast computer must allow TimeCast Pro: click **Allow** in the Windows prompt when it starts ([details](Troubleshooting#problem-phones-or-other-computers-cannot-connect)).
 - Test the URL in a browser on the vMix computer first — you should see the time as plain text.
 
 ---
@@ -226,7 +224,7 @@ Go back to Method 1, Step 4 (the checkbox) and Step 5 (**Column: Auto**).
 
 - Open the URL in a browser on the vMix computer. If it does not load, it is a network issue,
   not a vMix issue.
-- Both PCs must be on the same network; allow port **3000** in Windows Firewall on the TimeCast PC.
+- Both PCs must be on the same network; Windows Firewall on the TimeCast computer must allow TimeCast Pro: click **Allow** in the Windows prompt when it starts ([details](Troubleshooting#problem-phones-or-other-computers-cannot-connect)).
 - The IP in the URL is the **TimeCast** computer's IP — the Settings panel detects it for you.
 
 ### "vMix → App": Auto-Discover finds nothing / status shows Offline

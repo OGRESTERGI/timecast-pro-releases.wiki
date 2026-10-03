@@ -65,7 +65,7 @@ Pro version ships with the matching module.
 1. **Connections** tab → Click **TimeCast Pro** connection
 2. **Configure:**
    - **TimeCast Pro Host:** `127.0.0.1` (same computer) or the TimeCast computer's IP
-   - **Port:** `3000` (default)
+   - **Port:** `3000` (default — if another program uses it, TimeCast Pro takes the next free port up to `3009`, tells you at startup, and shows it in **Help → System Status**)
    - Click **"Save"**
 
 **Status:**
@@ -75,7 +75,7 @@ Pro version ships with the matching module.
 **Troubleshooting:**
 - Ensure TimeCast Pro is running
 - Check IP address is correct
-- Verify port 3000 is not blocked
+- On another computer: Windows Firewall on the TimeCast computer must allow TimeCast Pro: click **Allow** in the Windows prompt when it starts ([details](Troubleshooting#problem-phones-or-other-computers-cannot-connect))
 
 ---
 
@@ -183,7 +183,7 @@ Next Event.
 
 In the connection settings, set **TimeCast Pro Host** to the IP of the TimeCast computer (for
 example `192.168.1.50`) and **Port** to `3000`. Both computers must be on the same network, and
-Windows Firewall on the TimeCast computer must allow port **3000**.
+Windows Firewall on the TimeCast computer must allow TimeCast Pro: click **Allow** in the Windows prompt when it starts ([details](Troubleshooting#problem-phones-or-other-computers-cannot-connect)).
 
 ---
 
@@ -193,8 +193,9 @@ Windows Firewall on the TimeCast computer must allow port **3000**.
 
 - TimeCast Pro must be running.
 - Check **Host** and **Port** in the connection settings (`127.0.0.1` / `3000` on the same computer).
-- On another computer: same network, and port 3000 allowed in Windows Firewall on the TimeCast PC.
-  Test it by opening `http://<TimeCast-IP>:3000` in a browser on the Companion computer.
+- On another computer: same network, and Windows Firewall on the TimeCast computer must allow TimeCast Pro: click **Allow** in the Windows prompt when it starts ([details](Troubleshooting#problem-phones-or-other-computers-cannot-connect)).
+  Test it by opening `http://<TimeCast-IP>:3000` in a browser on the Companion computer; if it does not
+  open, check **Help → System Status** on the TimeCast computer.
 
 ### Buttons or variables do not update, or an action is missing
 
