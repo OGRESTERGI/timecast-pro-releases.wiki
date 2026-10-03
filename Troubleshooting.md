@@ -437,8 +437,12 @@ Phones are blocked when:
    shows it in the **Phones → this PC** row, together with the network type.
 3. Phone and computer must be on the **same network** (same router / Wi‑Fi). Guest Wi‑Fi networks often
    keep devices apart from each other — use the main network.
-4. "Allow an app through firewall" in Windows Security does **not** help: the app's path changes at every start.
-5. Company computers: an IT policy or another firewall / antivirus may block it (System Status lists another
+4. **Venue Wi‑Fi without internet:** iPhones and iPads open the 📍 Local QR normally, but some Android phones
+   (e.g. Samsung) stop connecting to the local network as soon as the Wi‑Fi has no internet — the page says
+   "refused to connect", although TimeCast Pro is fine. Nothing in TimeCast Pro can change this; prefer a venue
+   Wi‑Fi **with** internet, where the online QR also works with mobile data.
+5. "Allow an app through firewall" in Windows Security does **not** help: the app's path changes at every start.
+6. Company computers: an IT policy or another firewall / antivirus may block it (System Status lists another
    installed firewall). Ask IT to allow incoming TCP 3000–3009 from the local network.
 
 **Port:** TimeCast Pro uses port **3000**. If another program already uses it, TimeCast Pro starts on the
