@@ -105,7 +105,6 @@
 
 ### AI-Powered Features
 - **Company name normalization** - Intelligent name formatting
-- **Multi-language support** - Works with Greek (ΓΕΜΗ) and French (INSEE)
 - **Smart suggestions** - Learn from your data patterns
 
 ---
