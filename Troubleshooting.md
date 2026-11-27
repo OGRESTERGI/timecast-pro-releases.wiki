@@ -632,6 +632,17 @@ Shortcut: press `Win + R`, paste `%AppData%\sovereign-event-timer\logs` and pres
 
 Repeated identical messages are collapsed to keep the file small, and are marked with a count of how many were suppressed. **Errors are never filtered out.**
 
+### If the main window turns white or blank (v14.4+)
+
+TimeCast Pro **reloads the window by itself** about a second later — your markers, timer and settings are kept,
+because they live in the app, not in the window. This happens automatically up to 3 times in 5 minutes; if it
+keeps happening, the window stays as it is and you can reload it yourself with **View → Reload** (Ctrl+R).
+
+The most common cause is **not** TimeCast Pro itself but the computer running out of memory (another program, or
+Windows itself, using too much). The session log then records the computer's memory at that moment and the
+programs using the most, and **📧 Send Error Report** includes it — so support can see the cause straight away.
+If it happens often: restart the computer before the event and close programs you do not need.
+
 ### If the app freezes rather than closes
 
 A frozen window ("Not Responding") is recorded too. Wait about 30 seconds first — a large Google Sheets import or a slow network call can block the window temporarily and then recover on its own. If it does not recover, close it from Task Manager and send an error report on the next start: the freeze will be in the log.

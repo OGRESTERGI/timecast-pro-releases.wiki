@@ -312,6 +312,8 @@ investigated even when the app closed without showing an error.
 - **Freeze detection** - "Not Responding" states and failed internal processes are recorded
 - **Memory tracking** - A reading every 30 seconds, which distinguishes a gradual leak from a one-off crash
 - **Network and QR events (v13.5+)** - When the local network or the internet is lost or comes back, what the projectors showed, which online sessions existed, when online questions stopped and resumed, and how many Quiz votes were recovered after an outage — written only when something changes
+- **Self-recovering main window (v14.4+)** - If the window turns white, it reloads by itself; the computer's memory at that moment is logged and included in the error report
+- **Stays awake (v14.4+)** - No sleep, no screen off, no screen saver while TimeCast Pro is open; a warning at startup when Windows is waiting to restart for updates
 - **One-click reporting** - Help → 📧 Send Error Report attaches the relevant logs automatically, including an older crash rather than only the most recent one
 - **Separate retention** - Crashed and normal sessions are kept independently, so ordinary use never overwrites a crash report
 

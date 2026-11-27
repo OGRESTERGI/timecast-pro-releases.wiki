@@ -522,6 +522,7 @@ Quiz PDF / Excel reports are in English.
 4. ✅ Backup: Files → Full Conference Export (Ctrl+S)
 5. ✅ Check internet connection
 6. ✅ Verify license is active
+7. ✅ Restart the computer, then **Pause updates** in Windows Update for the days of the event
 
 **During Event:**
 1. ✅ With Google Sheets: just edit the sheet — changes arrive within 30 seconds
@@ -546,12 +547,40 @@ Quiz PDF / Excel reports are in English.
 **System Optimization:**
 - ✅ Close unnecessary apps during event
 - ✅ Use wired internet (not WiFi)
-- ✅ Disable Windows updates during event
+- ✅ Pause Windows updates for the days of the event — see the next question
 - ✅ Keep TimeCast Pro on SSD (faster loading)
 
 **Application:**
 - ✅ Restart the app before major events
 - ✅ At least 8 GB RAM (the app can crash on 4 GB systems)
+
+---
+
+### Q: Will the computer sleep, turn the screen off or restart during the event?
+
+**A (v14.4+):** **Sleep and screen off — no.** While TimeCast Pro is open, Windows does not put the computer to
+sleep, does not turn the screens off (laptop screen, projector, HDMI timer) and does not start the screen saver,
+even during a long break with nobody touching the computer. Everything returns to your normal Windows settings as
+soon as you close TimeCast Pro.
+
+> On company computers, the IT department can lock the screen after a period of inactivity with its own policy.
+> TimeCast Pro cannot override that — ask IT to exclude the event computer.
+
+**Restart for Windows updates — TimeCast Pro cannot prevent it, but it warns you.** If Windows is waiting to
+restart to finish installing updates, TimeCast Pro shows this at startup:
+
+> *Windows is waiting to restart to finish installing updates*
+
+Windows may then restart on its own outside your "active hours" — for example during an event that runs late,
+or on a computer left on since the night before. **Before the event:**
+
+1. Restart the computer (so the pending update finishes)
+2. **Settings → Windows Update → Pause updates** for the days of the event
+
+Pausing alone is not enough: it does not finish an update that is already waiting for a restart.
+
+**Check it any time:** **Help → System Status** → **Windows** shows *Sleep / screen off* (blocked while TimeCast
+Pro runs) and *Windows Update* (restart pending or not, and whether updates are paused).
 
 ---
 

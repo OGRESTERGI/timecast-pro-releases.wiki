@@ -48,6 +48,12 @@ Q&A Admin (*Required participant info*).
 When a question is on screen, the form shows it as **📺 Currently Discussing**, and the audience
 can **Upvote** it.
 
+**Language (v14.4+):** each participant picks the form's language on their own phone, from **24 languages**
+(the official EU languages — Greek, English, French, German, Spanish, Italian and the rest). The choice is
+remembered on that phone, and every message of the form follows it — including "please fill in the
+required fields" and the browser's own hints for an empty field or a wrong e-mail address. Questions arrive in the
+Q&A Admin exactly as typed, whatever language the form was in.
+
 ---
 
 ## 🎛️ Moderating in the Q&A Admin

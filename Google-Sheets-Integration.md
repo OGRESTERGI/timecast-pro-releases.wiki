@@ -112,6 +112,9 @@ When you import this schedule:
 - Format: `HH:MM` (24-hour) - use colon (:) not period (.)
 - Examples: `09:00`, `14:30`, `18:45`
 - **Important:** Always use `:` separator (e.g., `13:30` not `13.30`)
+- **One day per sheet:** a timeline covers one day, `00:00`–`23:59`. A program that continues after midnight
+  is not supported — TimeCast Pro warns you, because order and times after `00:00` may be wrong. For a
+  multi-day event, use **one sheet (or Excel file) per day**.
 
 ✅ **Speaker** (column B):
 - The speaker's name - shown before the title everywhere in the app
