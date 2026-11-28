@@ -558,10 +558,12 @@ Quiz PDF / Excel reports are in English.
 
 ### Q: Will the computer sleep, turn the screen off or restart during the event?
 
-**A (v14.4+):** **Sleep and screen off — no.** While TimeCast Pro is open, Windows does not put the computer to
-sleep, does not turn the screens off (laptop screen, projector, HDMI timer) and does not start the screen saver,
-even during a long break with nobody touching the computer. Everything returns to your normal Windows settings as
-soon as you close TimeCast Pro.
+**A (v14.4+):** **Screen off and screen saver — no.** While TimeCast Pro is open, Windows does not turn the screens
+off (laptop screen, projector, HDMI timer) and does not start the screen saver, even during a long break with
+nobody touching the computer. Everything returns to your normal Windows settings as soon as you close TimeCast Pro.
+
+> For a long event, keep the laptop plugged in and check **Settings → System → Power & battery** so that sleep is
+> not set to a short time.
 
 > On company computers, the IT department can lock the screen after a period of inactivity with its own policy.
 > TimeCast Pro cannot override that — ask IT to exclude the event computer.
